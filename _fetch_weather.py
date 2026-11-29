@@ -186,6 +186,9 @@ TEAM_CITY = {
     '芬洛': 'Venlo', '哥伦布': 'Columbus',
     # 2026-11-26 补充：亚冠乙/欧罗巴缺失映射（淡宾尼士主场在新加坡；奥林匹亚=卢布尔雅那；比尔森=比尔森）
     '淡宾尼士': 'Singapore', '奥林匹亚': 'Ljubljana', '比尔森': 'Plzen',
+    # 2026-11-29 补充：韩职/荷甲/西甲/瑞超缺失映射（仁川=仁川文鹤；海牙=海牙；巴伦西亚=梅斯塔利亚）
+    '仁川联': 'Incheon', '海牙': 'Den Haag', '巴伦西亚': 'Valencia',
+    '佐加顿斯': 'Stockholm',
 }
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
@@ -266,6 +269,8 @@ CITY_ZH = {
     'Middlesbrough': '米德尔斯堡', 'Guimaraes': '吉马良斯', 'Funchal': '丰沙尔',
     'Cottbus': '科特布斯', 'Volendam': '福伦丹', 'Elversberg': '埃弗斯堡',
     'Sheffield': '谢菲尔德',
+    # 2026-11-29 补充
+    'Incheon': '仁川', 'Den Haag': '海牙', 'Valencia': '瓦伦西亚',
 }
 
 GRADE_TXT = {
