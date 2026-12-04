@@ -841,3 +841,16 @@
 - ⚠️ **新坑（重要）**：matlas/data/ 的 `hongcai.json`（停在 11-27）与 `odds_ticks.json`（停在 11-21）被 11:29 的定时同步作业漏更 → import 后单场页缺红彩/盘口曲线。修法：`cp jinbet/{hongcai,odds_ticks,intel}.json matlas/data/` 再重跑 `import_jinbet.py`（data 属数据非源码，可 cp；勿改 matlas 源码）。
 - matlas：import **80 日 / 1117 场 / 赛果 1087**（今日 23 场回填 0）；restore dry-run 77 格 odds_ticks（11-14 等）→ --apply 后复核 0；build --strict（1806 文件、红线 0、槽位 16=已接线 14）；publish 产物 `b1a8219a7d`，main 由 publish 自动同步（另有 11:29 定时导入 `5e20536280`）。
 - 备注：`_update_index.py` 已改为动态读 matches_data.json（日期/场次/联赛自动），**不必再每日手改四元组**——历史记忆里那条「仍写死」已过期。
+
+## 2026-12-03（12:00 常规流水线 + matlas 同步）— 全链跑通，4 场（亚冠乙1/英超1/意大利杯1/荷兰杯1）
+- 步骤0：`git show 63fe3195:update_odds_net.py`（3410 行 / `变更判定`=3）；`[DEDUP-ALIGN]` 235/314（备份 `_hist_backup_2026-12-03`）、赛果 4074 条 0 新增 0 更新、ODDS 回填 0 新增/3891 更新；无陈旧 batch；master HEAD `63fe3195` 全程未变。
+- 4 场：001 阿德莱德vs巴吞联（1X2 由比分盘反推）、002 热刺vs富勒姆、003 尤文图斯vs萨索洛、004 阿贾克斯vs登博思；赔率 4/4、H2H≥3 场 1/4、排名 1/4 → 冷启动 B✗ 3 场 → 1 档：比分精选 3=002 1-1/003 2-0/004 3-0（001 未入选），**大胆档 0 场**；串关 方向A 1.91/46.6% + 信心A 40.30/1.71% + 冷门A 44.95/1.74%；红线 grep 0。
+- 链路：5 关键词各 4/4（市场混合(/比分矩阵对齐发布1X2/Platt/Kalman/动态校准）；头条口径变更 4 场；DRIFT 仍 league_baselines（亚冠精英111%/日联赛杯80%/德乙50%，非今日）。
+- 复盘 12-02（11 场）：方向 7/11=**64%**、单点 5/11=45%、双档 4/11=36%、半全 3/11=27%（双档 45%）、总进球 5/11=45%、λ偏差 **+0.05**；前日串关 方向 A/B 全中、信心 B 全中、冷门 A 挂。不触发重拟合。
+- 4.6：74 天 pk 57.77→58.18 / bd 25.34→30.47（holdout 20.21→28.96），**旋钮逐字未变**（仅 `_meta.tuned_at`）→ 保持现有参数；文件变更故重跑报告（166634 字符不变）并入库。
+- 发布 gh-pages `d81f3b5a → a94117e9`（报告+复盘+参数+红彩/情报/天气/裁判/体彩榜/赛果）；master 无脚本改动未推。⚠️ rebase 冲突：index.html/odds_data.json（云端 02:14 自动作业）取本地新值（count 3512 vs 3510）；未跟踪 `odds_history/2026-11-25.json` 挡住 rebase，先移走再变基。ls-remote 核验，线上报告/复盘/索引均 200。
+- 天气：首跑即 **4/4**（未补任何映射，罕见）；裁判 26 篇无当日对阵命中；伤停 26 队（德甲12/荷甲14）；军情 0 场（lineupstoday 英超 HTTPError）；盘口 +3 点（92 场、67 场 ≥2 点）。
+- 红彩：**4/4 全采到、队名全一致（无 matchId 错配）**；仅 002 统计 10 项、002/003 伤停与赛前分析有内容，001/004 为空（亚冠乙/荷兰杯源覆盖空）。步骤2.6 与 matlas 前各跑一次，两次均 OK。
+- 情报：intel **4/4 场 22 条**（懂球帝，4/6/6/6）。
+- matlas：先 cp 12 份当日 json 到 data/（hongcai/intel/odds_ticks/weather/referee/results_data 等）→ import **84 日 / 1145 场 / 赛果 1134**；restore dry-run 0 缺失（12-03 文件读取被 skip，但 extras 实测齐全：intel 22、weather 4/4、injuries 3 场、referee 1 场、odds_ticks 001/002/003 有点、004 为 0）；build --strict（1846 文件、红线 0、槽位 16=已接线 14）；publish 产物 `472efa5ce8`，CF 部署成功。`fetch_squads/enrich_squads` 已不在仓库根（改走 player-rankings），跳过。
+- 坑：rebase 中 `--ours` 是 upstream 侧，保本地必须 `--theirs`；`git show X > /c/tmp/f` 在本机 bash 静默失败，改用管道；`python -c` 内联中文与 UTF-8 文件比对会全不匹配，链路核验用 `grep -o` 计数。

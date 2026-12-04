@@ -143,6 +143,7 @@ TEAM_CITY = {
     # 2026-11-01 补充：日乙/韩K/荷甲/西甲/意乙/葡超/美职缺失映射
     '长崎航海': 'Nagasaki', '蔚山现代': 'Ulsan', '首尔FC': 'Seoul',
     '兹沃勒': 'Zwolle', 'SBV精英': 'Rotterdam', '格罗宁根': 'Groningen',
+    '斯达': 'Velsen', '特尔斯达': 'Velsen',
     '赫塔费': 'Getafe', '弗洛西诺': 'Frosinone', '维塞乌': 'Viseu',
     '新英格兰': 'Foxborough',
     # 2026-11-02 补充：芬超/瑞超/法乙/西甲/巴甲缺失映射
@@ -202,7 +203,7 @@ CITY_ZH = {
     'Tokyo': '东京', 'Kashiwa': '柏市', 'Kawasaki': '川崎', 'Kobe': '神户',
     'Yokohama': '横滨', 'Saitama': '埼玉', 'Kashima': '鹿岛', 'Nagoya': '名古屋',
     'Osaka': '大阪', 'Hiroshima': '广岛', 'Fukuoka': '福冈', 'Toyama': '富山',
-    'Machida': '町田', 'Kyoto': '京都',
+    'Machida': '町田', 'Kyoto': '京都', 'Velsen': '费尔森',
     'Manchester': '曼彻斯特', 'London': '伦敦', 'Birmingham': '伯明翰',
     'Liverpool': '利物浦', 'Newcastle upon Tyne': '纽卡斯尔', 'Brighton': '布莱顿',
     'Newcastle NSW': '纽卡斯尔(澳)', 'Bangkok': '曼谷',
