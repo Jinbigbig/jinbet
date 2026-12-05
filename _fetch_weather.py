@@ -194,6 +194,9 @@ TEAM_CITY = {
     '佐加顿斯': 'Stockholm',
     # 2026-12-01 补充：亚冠精英/德国杯缺失映射（柔佛=新山 Sultan Ibrahim 球场；基尔=基尔）
     '柔佛': 'Johor Bahru', '北京国安': 'Beijing', '基尔': 'Kiel',
+    # 2026-12-05 补充：日乙/挪超/葡超/法甲缺失映射（札幌冈萨=札幌巨蛋；奥勒松=Color Line Stadion；圣克拉拉=亚速尔群岛蓬塔德尔加达；斯特拉斯=斯特拉斯堡）
+    '札幌冈萨': 'Sapporo', '奥勒松': 'Alesund', '圣克拉拉': 'Ponta Delgada',
+    '斯特拉斯': 'Strasbourg',
 }
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
@@ -239,6 +242,7 @@ CITY_ZH = {
     'Montpellier': '蒙彼利埃', 'Brest': '布雷斯特', 'Reims': '兰斯',
     'Auxerre': '欧塞尔', 'Le Havre': '勒阿弗尔', 'Angers': '昂热',
     'Metz': '梅斯', 'Lorient': '洛里昂',
+    'Sapporo': '札幌', 'Alesund': '奥勒松', 'Ponta Delgada': '圣克拉拉',
     'Santander': '桑坦德', 'Sarpsborg': '萨尔普斯堡',
     'Rotterdam': '鹿特丹', 'Amsterdam': '阿姆斯特丹', 'Eindhoven': '埃因霍温',
     'Enschede': '恩斯赫德', 'Utrecht': '乌得勒支', 'Alkmaar': '阿尔克马尔',

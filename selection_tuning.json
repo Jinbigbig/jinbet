@@ -3,7 +3,7 @@
   "pk_lambda_caps": [
     2.6,
     3.0,
-    3.2
+    3.8
   ],
   "pk_lambda_w": [
     1.0,
@@ -18,19 +18,19 @@
   "bd_exclusive": 1,
   "bd_lean_src": "engine",
   "_meta": {
-    "tuned_at": "2026-12-04",
-    "days_used": 74,
+    "tuned_at": "2026-12-05",
+    "days_used": 75,
     "note": "grid search on rolling history",
     "pk": {
-      "base_obj": 57.77,
-      "tuned_obj": 58.18,
+      "base_obj": 57.67,
+      "tuned_obj": 58.2,
       "adopted": true
     },
     "bd": {
-      "base_obj": 25.34,
-      "tuned_obj": 30.47,
-      "holdout_base": 20.21,
-      "holdout_tuned": 28.96,
+      "base_obj": 24.4,
+      "tuned_obj": 31.8,
+      "holdout_base": 21.2,
+      "holdout_tuned": 30.8,
       "params": {
         "bd_total_shift": 0,
         "bd_min_total": 2,
