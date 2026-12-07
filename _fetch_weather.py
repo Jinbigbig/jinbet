@@ -105,6 +105,7 @@ TEAM_CITY = {
     '雷恩': 'Rennes', '南特': 'Nantes', '斯特拉斯堡': 'Strasbourg', '图卢兹': 'Toulouse',
     '蒙彼利埃': 'Montpellier', '布雷斯特': 'Brest', '兰斯': 'Reims', '欧塞尔': 'Auxerre',
     '勒阿弗尔': 'Le Havre', '昂热': 'Angers', '梅斯': 'Metz', '洛里昂': 'Lorient',
+    '罗德兹': 'Rodez',
     # 荷兰 / 葡萄牙 / 比利时
     '费耶诺德': 'Rotterdam', '阿贾克斯': 'Amsterdam', '埃因霍温': 'Eindhoven',
     '特温特': 'Enschede', '乌德勒支': 'Utrecht', '阿尔克马': 'Alkmaar',
@@ -244,6 +245,7 @@ CITY_ZH = {
     'Nantes': '南特', 'Strasbourg': '斯特拉斯堡', 'Toulouse': '图卢兹',
     'Montpellier': '蒙彼利埃', 'Brest': '布雷斯特', 'Reims': '兰斯',
     'Auxerre': '欧塞尔', 'Le Havre': '勒阿弗尔', 'Angers': '昂热',
+    'Rodez': '罗德兹',
     'Metz': '梅斯', 'Lorient': '洛里昂',
     'Sapporo': '札幌', 'Alesund': '奥勒松', 'Ponta Delgada': '圣克拉拉',
     'Santander': '桑坦德', 'Sarpsborg': '萨尔普斯堡',
