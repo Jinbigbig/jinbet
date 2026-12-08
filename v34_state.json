@@ -1,49 +1,49 @@
 {
  "brier_opt": {
-  "date": "2026-12-01",
+  "date": "2026-12-08",
   "param": "MARKET_W",
   "old": 0.88,
   "best": 0.9,
-  "best_brier": 0.19455,
+  "best_brier": 0.19415,
   "default_brier": null,
   "improvement_pct": null,
   "scores": [
    [
     0.9,
-    0.19455
+    0.19415
    ],
    [
     0.85,
-    0.19456
+    0.19416
    ],
    [
     0.8,
-    0.1946
+    0.19419
    ],
    [
     0.7,
-    0.19475
+    0.19434
    ],
    [
     0.6,
-    0.195
+    0.19459
    ],
    [
     0.5,
-    0.19536
+    0.19494
    ]
   ],
   "applied": false
  },
  "hedge": {
   "weights": {
-   "model": 0.3437,
-   "market": 0.6563
+   "model": 0.3455,
+   "market": 0.6545
   },
   "losses": {
-   "model": 1.07141,
-   "market": 0.96361,
-   "blend": 0.96642,
+   "model": 1.06992,
+   "market": 0.96342,
+   "blend": 0.96607,
    "n": 500
   },
   "w": 0.7,
@@ -54,12 +54,12 @@
  "kalman": {
   "n_teams": 659,
   "applied": true,
-  "mods_non_neutral": 5
+  "mods_non_neutral": 7
  },
  "clv": null,
  "drift": {
   "baseline": "2026-09-14T16:46:37.940980",
-  "n_samples": 4153,
+  "n_samples": 4160,
   "drift_detected": true,
   "flags": [
    "league_baselines"
@@ -67,23 +67,23 @@
   "detail": {
    "global_goals": {
     "psi": 0.0024,
-    "ks": 0.0162,
+    "ks": 0.0161,
     "drift_detected": false,
     "level": "✅ 稳定"
    },
    "home_away_ratio": {
-    "psi": 0.0344,
-    "ks": 0.0751,
+    "psi": 0.0349,
+    "ks": 0.0755,
     "drift_detected": false,
     "level": "✅ 稳定"
    },
    "league_baselines": {
-    "mean_delta_pct": 7.83,
-    "std_delta_pct": 18.18,
+    "mean_delta_pct": 8.1,
+    "std_delta_pct": 18.29,
     "top3_changed": [
      [
       "亚冠精英",
-      111.29
+      111.01
      ],
      [
       "日联赛杯",
@@ -99,18 +99,8 @@
    }
   }
  },
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "history": [
-  {
-   "date": "2026-10-06",
-   "applied": {
-    "BRIER_OPT": true,
-    "HEDGE_ENSEMBLE": false,
-    "KALMAN_STRENGTH": true,
-    "CLV_TRACK": true,
-    "DRIFT_MONITOR": true
-   }
-  },
   {
    "date": "2026-10-07",
    "applied": {
@@ -693,6 +683,16 @@
   },
   {
    "date": "2026-12-07",
+   "applied": {
+    "BRIER_OPT": true,
+    "HEDGE_ENSEMBLE": false,
+    "KALMAN_STRENGTH": true,
+    "CLV_TRACK": true,
+    "DRIFT_MONITOR": true
+   }
+  },
+  {
+   "date": "2026-12-08",
    "applied": {
     "BRIER_OPT": true,
     "HEDGE_ENSEMBLE": false,
