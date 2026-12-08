@@ -113,6 +113,7 @@ TEAM_CITY = {
     '布鲁日': 'Bruges', '安德莱赫特': 'Brussels', '根特': 'Ghent',
     # 土耳其 / 奥地利 / 瑞士 / 苏格兰
     '加拉塔萨': 'Istanbul', '费内巴切': 'Istanbul', '贝西克塔斯': 'Istanbul',
+    '雅典AEK': 'Athens', '奥林匹亚科斯': 'Athens', '帕纳辛纳科斯': 'Athens',
     'LASK林茨': 'Linz', '萨尔茨堡': 'Salzburg', '格拉茨': 'Graz', '维也纳快速': 'Vienna',
     '巴塞尔': 'Basel', '年轻人': 'Bern', '凯尔特人': 'Glasgow', '流浪者': 'Glasgow',
     # 北欧 / 东欧
@@ -284,7 +285,7 @@ CITY_ZH = {
     'Cottbus': '科特布斯', 'Volendam': '福伦丹', 'Elversberg': '埃弗斯堡',
     'Sheffield': '谢菲尔德',
     # 2026-11-29 补充
-    'Incheon': '仁川', 'Den Haag': '海牙', 'Valencia': '瓦伦西亚',
+    'Incheon': '仁川', 'Den Haag': '海牙', 'Valencia': '瓦伦西亚', 'Athens': '雅典',
     # 2026-12-01 补充
     'Beijing': '北京', 'Kiel': '基尔', 'Johor Bahru': '新山',
 }
