@@ -201,6 +201,8 @@ TEAM_CITY = {
     # 2026-12-05 补充：日乙/挪超/葡超/法甲缺失映射（札幌冈萨=札幌巨蛋；奥勒松=Color Line Stadion；圣克拉拉=亚速尔群岛蓬塔德尔加达；斯特拉斯=斯特拉斯堡）
     '札幌冈萨': 'Sapporo', '奥勒松': 'Alesund', '圣克拉拉': 'Ponta Delgada',
     '斯特拉斯': 'Strasbourg',
+    # 2026-12-10 补充：欧罗巴/欧协联缺失映射（比亚韦=比亚韦斯托克；安德莱=布鲁塞尔；圣图尔登=圣特雷登）
+    '比亚韦': 'Bialystok', '安德莱': 'Brussels', '圣图尔登': 'Sint-Truiden',
 }
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
@@ -288,6 +290,8 @@ CITY_ZH = {
     'Incheon': '仁川', 'Den Haag': '海牙', 'Valencia': '瓦伦西亚', 'Athens': '雅典',
     # 2026-12-01 补充
     'Beijing': '北京', 'Kiel': '基尔', 'Johor Bahru': '新山',
+    # 2026-12-10 补充
+    'Bialystok': '比亚韦斯托克', 'Sint-Truiden': '圣特雷登',
 }
 
 GRADE_TXT = {
