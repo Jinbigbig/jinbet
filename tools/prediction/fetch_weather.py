@@ -203,6 +203,8 @@ TEAM_CITY = {
     '斯特拉斯': 'Strasbourg',
     # 2026-12-10 补充：欧罗巴/欧协联缺失映射（比亚韦=比亚韦斯托克；安德莱=布鲁塞尔；圣图尔登=圣特雷登）
     '比亚韦': 'Bialystok', '安德莱': 'Brussels', '圣图尔登': 'Sint-Truiden',
+    # 2026-12-11 补充：德乙缺失映射（马格德堡=马格德堡）
+    '马格德堡': 'Magdeburg',
 }
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
@@ -232,7 +234,7 @@ CITY_ZH = {
     'Genoa': '热那亚', 'Udine': '乌迪内', 'Lecce': '莱切', 'Cagliari': '卡利亚里',
     'Reggio Emilia': '雷焦艾米利亚', 'Pisa': '比萨', 'Verona': '维罗纳',
     'Parma': '帕尔马', 'Cremona': '克雷莫纳',
-    'Munich': '慕尼黑', 'Dortmund': '多特蒙德', 'Leipzig': '莱比锡',
+    'Munich': '慕尼黑', 'Dortmund': '多特蒙德', 'Leipzig': '莱比锡', 'Magdeburg': '马格德堡',
     'Leverkusen': '勒沃库森', 'Stuttgart': '斯图加特', 'Frankfurt': '法兰克福',
     'Bremen': '不来梅', 'Freiburg': '弗莱堡', 'Monchengladbach': '门兴格拉德巴赫',
     'Wolfsburg': '沃尔夫斯堡', 'Sinsheim': '辛斯海姆', 'Mainz': '美因茨',
