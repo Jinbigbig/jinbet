@@ -23,7 +23,7 @@ canonical=官方简称；缺映射补 `RESULT_TEAM_NAME_MAP`。同编号双行�
 ## 引擎 V3.4（勿回退）
 - λ=期望值；联赛收缩 w=0.25；score_mix.w=0.3；`league_market_w` 0.65~0.95；改市场混合必重拟合 platt_params.json。保险丝 MAX_TOTAL4.2/MIN_TOTAL1.6/MAX_SINGLE3.2/MIN_SINGLE0.18/ZF1.0/EB_K40。SCORE_ALIGN 勿回退；冷启动不进比分精选。星级阈值 0.44/0.50/0.57/0.66。
 - 五模块：BRIER_OPT/KALMAN ON·生效；HEDGE ON·观察（apply=False 故意）；CLV/DRIFT 只监控。
-- 已否决勿再启用：比分盘/总进球盘入网格、λ线性混合、偏差查表、联合校准1X2、大球导向、象限守恒、Dixon-Coles τ、isotonic/温度缩放、VENUE_H2H、BTTS、REST_DAYS、市场权重>0.85、平局权重缩放、λ缩放、非平局优先、爆冷过滤；**联赛基线漂移重估**（3983 场 walk-forward，t=−0.60 不显著）与**赔率临场漂移**（78 场首选与市场全同、CLV 无 alpha）亦无增益。`score_engine._base()` 联赛统计累计无衰减是刻意保留，勿因 DRIFT_MONITOR 报警改它。
+- 已否决勿再启用：比分盘/总进球盘入网格、λ线性混合、偏差查表、联合校准1X2、大球导向、象限守恒、Dixon-Coles τ、isotonic/温度缩放、VENUE_H2H、BTTS、REST_DAYS、市场权重>0.85、平局权重缩放、λ缩放、非平局优先、爆冷过滤；**联赛基线漂移重估**（3983 场 walk-forward，t=−0.60 不显著）与**赔率临场漂移**（78 场首选与市场全同、CLV 无 alpha）、**伤停/天气因子入 λ/方向**（1212 场历史回溯消融：λMAE t≥−1.07，方向多 cut 符号翻转、配对 t=+0.24）亦无增益。`score_engine._base()` 联赛统计累计无衰减是刻意保留，勿因 DRIFT_MONITOR 报警改它。
 - 比分推演过程不进公开页（`match_card()` 不挂 `chain_table()`）。
 
 ## 比分 / 两档 / 三引擎口径
@@ -52,6 +52,7 @@ canonical=官方简称；缺映射补 `RESULT_TEAM_NAME_MAP`。同编号双行�
 - 开赛时间 `_fetch_match_times.py`→match_times.json（网易 `matchList/1?days=` 的 `matchTime`，按 `jcNum`；结构 `times`+`day` 0=当日/1=次日）；卡片 `match-time` 后 `<span class="kickoff">` 再天气；校验 date==TODAY。
 - 赛前情报 `_fetch_intel.py`→intel.json（直播吧公开新闻，按竞彩编号索引，含标题+链接+来源+摘要）；须步骤1 后跑，`_gen_report.py` 按编号注入逐场卡「赛前情报」块。
 - 伤停 `_fetch_injuries.py`→injuries.json（仅德甲+荷甲）；`_fetch_injuries_extra.py`→injuries_extra.json（7M 军情+lineupstoday）。国家队赛事覆盖≈0，属源站缺口。
+- 赛前因子观察态（12-10 接入）：`_prematch_factors.py` 结构化 + `_archive_prematch.py` 逐日归档 `prematch_history/<date>.json`（KEEP_DAYS=180，`_gen_report.py` 末尾 try/except 触发）+ `_prematch_probe.py` 消融 + `_prematch_verify.py` 核验。`APPLY=False` 刻意：1212 场已证伪，不进 λ/方向。**历史回填**：`_backfill_prematch.py` 从 `predictions/<date>/index.html` 的 `inj-row`/`wx-chip` 按 `id="match-<编号>"` 回溯（90 天/1212 场，伤停 336、天气 612），默认跳过已有归档日。⚠️ 方向消融必须按**命中率**选 b 且 prob 先归一（快照是百分数）+ 配对 t；按 Brier 选 b 会误报 +0.78pp（实测噪声）。
 - 赔率时序 `_fetch_odds_ticks.py`→odds_ticks.json（`ticks`，键 `日期_主队_客队`，点含 `{t,胜,平,负,让球[]}`）；报告不消费，只服务 matlas。`KEEP_DAYS=7` 实测仅 87 场/9 天，不足稳健检验；队名匹配需宽松（简称↔全称）。
 - ⚠️ `v34_state.clv` 恒 None 是字段名 bug（返回 `n_analyzed`、检查 `total_matches`），未修。⚠️ 红彩 matchId 会指向旧场次：每次核对队名，错配移入 `missing`，重跑会写回。
 - 实测不可用勿再试：Transfermarkt 405、premierinjuries 403、Sports.ru 403、OTempo 超时、premierleague.com JS、百度体育 SPA。

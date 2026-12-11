@@ -5308,3 +5308,11 @@ os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, 'w', encoding='utf-8') as f:
     f.write(page)
 print(f'已生成 {out}: {len(page)} 字符, {len(MATCHES)} 场卡片, 串关 {len(parlays)} 组')
+
+# 赛前因子影子归档（伤停/阵容/天气/情报）：必须在这里跑——各源由 _ensure_side_data()
+# 在本文件开头抓齐，且早于此处的 _calc_engine.py 拿不到当日对阵。观察态，不改预测。
+try:
+    import _archive_prematch as _AP
+    _AP.sync(TODAY)
+except Exception as _e:  # noqa: BLE001
+    print(f'  [warn] 赛前因子归档失败: {_e}')
