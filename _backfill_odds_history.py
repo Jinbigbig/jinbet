@@ -154,6 +154,7 @@ def build_tick_points(detail: dict) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="体彩历史赔率补录")
     ap.add_argument("--days", type=int, default=10, help="回看天数（默认 10）")
+    ap.add_argument("--date", help="只补指定日期 YYYY-MM-DD（其它日期的缺口不动）")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -165,7 +166,9 @@ def main() -> int:
     matches = json.loads(raw).get("value", {}).get("matchResult") or []
     matches = [m for m in matches
                if m.get("matchDate") and str(m.get("matchNumStr") or "").strip()]
-    print(f"[补录] 赛果接口近 {args.days} 天 {len(matches)} 场")
+    if args.date:
+        matches = [m for m in matches if m.get("matchDate") == args.date]
+    print(f"[补录] 赛果接口近 {args.days} 天 {len(matches)} 场" + (f"（限定 {args.date}）" if args.date else ""))
 
     # ---- 2. 现有库 ----
     html = INDEX_HTML.read_text(encoding="utf-8")

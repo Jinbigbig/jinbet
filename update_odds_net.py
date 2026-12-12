@@ -1161,8 +1161,125 @@ def parse_js_obj_to_json(js_str):
     return js_str
 
 
+# ---- 早场赔率补缺 --------------------------------------------------------
+# 网易页面只挂"在售"场次，早场一开赛即从列表消失；本脚本覆盖式重建赔率库，
+# 导致早场赔率永久丢失。体彩赛果接口含全部场次且带最终赔率，据此补齐缺口。
+_BACKFILL_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36',
+    'Referer': 'https://www.sporttery.cn/jc/zqdz/',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+}
+_BACKFILL_DAYS = 2   # 补最近 2 天（含昨天跨夜终场 + 今日早场）
+
+
+def _bf_api(url, timeout=20):
+    req = urllib.request.Request(url, headers=_BACKFILL_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode('utf-8'))
+
+
+def _bf_last(rows):
+    return sorted(rows, key=lambda r: (str(r.get('updateDate') or ''),
+                                       str(r.get('updateTime') or '')))[-1] if rows else {}
+
+
+def _bf_clean(src, table):
+    out = {}
+    for k, label in table.items():
+        v = str(src.get(k) or '').strip()
+        if v:
+            try:
+                if float(v) > 0:
+                    out[label] = v
+            except ValueError:
+                pass
+    return out
+
+
+def _bf_detail(match_id):
+    try:
+        d = _bf_api('https://webapi.sporttery.cn/gateway/uniform/football/'
+                    f'getFixedBonusV1.qry?clientCode=3001&matchId={match_id}')
+    except Exception:  # noqa: BLE001
+        return None
+    return (d.get('value') or None) if d.get('success') else None
+
+
+def _bf_has_odds(item):
+    return bool(str(item.get('胜') or '').strip()) or bool(item.get('让球'))
+
+
+def backfill_early_matches(merged_odds, days_back=_BACKFILL_DAYS):
+    """从体彩赛果接口补齐网易漏掉的早场赔率，直接改 merged_odds（键 date_主_客）。
+    返回 (新增数, 补全数)。只补缺、不覆盖已有赔率。"""
+    import time
+    try:
+        raw = fetch_results(days_back=days_back)
+        matches = (json.loads(raw).get('value') or {}).get('matchResult') or []
+    except Exception as ex:  # noqa: BLE001
+        print(f'  [补缺] 赛果接口不可用：{type(ex).__name__}: {ex}')
+        return 0, 0
+    matches = [m for m in matches
+               if m.get('matchDate') and str(m.get('matchNumStr') or '').strip()]
+    todo = []
+    for m in matches:
+        date = m['matchDate']
+        home = canonical_team_name(m.get('allHomeTeam') or m.get('homeTeam') or '')
+        away = canonical_team_name(m.get('allAwayTeam') or m.get('awayTeam') or '')
+        key = f'{date}_{home}_{away}'
+        cur = merged_odds.get(key)
+        if cur is None or not _bf_has_odds(cur):
+            todo.append((key, m))
+    if not todo:
+        print('  [补缺] 无缺口，跳过')
+        return 0, 0
+    print(f'  [补缺] 网易漏采 {len(todo)} 场，逐场补齐...')
+    added = filled = 0
+    for key, m in todo:
+        detail = _bf_detail(m.get('matchId'))
+        if not detail:
+            continue
+        date = str(m.get('matchDate') or '')
+        oh = detail.get('oddsHistory') or {}
+        had = _bf_last(oh.get('hadList') or [])
+        hhad = _bf_last(oh.get('hhadList') or [])
+        if not had:
+            had = {'h': m.get('h'), 'd': m.get('d'), 'a': m.get('a')}
+        handicap = str(hhad.get('goalLine') or m.get('goalLine') or '')
+        rq = []
+        if handicap and any(str(hhad.get(k) or '').strip() for k in ('h', 'd', 'a')):
+            rq.append({'handicap': handicap, '胜': str(hhad.get('h') or ''),
+                       '平': str(hhad.get('d') or ''), '负': str(hhad.get('a') or '')})
+        entry = {
+            '胜': str(had.get('h') or ''), '平': str(had.get('d') or ''),
+            '负': str(had.get('a') or ''), '让球': rq,
+            '比分': _bf_clean(_bf_last(oh.get('crsList') or {}) or {}, _CRS_KEY_MAP),
+            '总进球': _bf_clean(_bf_last(oh.get('ttgList') or {}) or {}, _TTG_KEY_MAP),
+            '半全场': _bf_clean(_bf_last(oh.get('hafuList') or {}) or {}, _HAFU_KEY_MAP),
+            'league': str(oh.get('leagueAbbName') or ''),
+            'matchId': str(m.get('matchId') or ''),
+            'matchNumStr': str(m.get('matchNumStr') or ''),
+            'matchNo': str(m.get('matchNum') or ''),
+        }
+        if not (entry['胜'] or entry['让球']):
+            continue
+        old = merged_odds.get(key)
+        if old is None:
+            merged_odds[key] = entry
+            added += 1
+        else:  # 已有条目但赔率为空 → 字段级补全
+            for k, v in entry.items():
+                if v and not old.get(k):
+                    old[k] = v
+        time.sleep(0.1)
+    print(f'  ✅ 早场补缺：新增 {added} 场，补全已有条目')
+    return added
+
+
 def main():
     no_push = '--no-push' in sys.argv
+    skip_backfill = '--skip-backfill' in sys.argv
 
     print('=' * 60)
     print('  从彩票网站获取赔率数据')
@@ -1981,6 +2098,14 @@ def main():
         f.write(new_html)
 
     print('  ✅ index.html 已更新')
+
+    # 网易覆盖式采集会丢早场（开赛即从在售列表消失），用体彩赛果+单场接口补齐
+    if not skip_backfill:
+        print('\n[4.5/5] 补齐网易漏采的早场赔率...')
+        try:
+            backfill_early_matches(merged_odds)
+        except Exception as be:  # noqa: BLE001
+            print(f'  ⚠️ 早场补缺失败（不影响已有赔率）: {type(be).__name__}: {be}')
 
     print('\n[5/5] 更新 odds_data.json...')
     update_odds_json(merged_odds)
