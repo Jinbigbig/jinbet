@@ -18,19 +18,19 @@
   "bd_exclusive": 1,
   "bd_lean_src": "engine",
   "_meta": {
-    "tuned_at": "2026-12-11",
-    "days_used": 80,
+    "tuned_at": "2026-12-12",
+    "days_used": 81,
     "note": "grid search on rolling history",
     "pk": {
-      "base_obj": 58.31,
-      "tuned_obj": 58.81,
+      "base_obj": 58.46,
+      "tuned_obj": 58.95,
       "adopted": true
     },
     "bd": {
-      "base_obj": 24.25,
-      "tuned_obj": 31.88,
-      "holdout_base": 18.27,
-      "holdout_tuned": 26.92,
+      "base_obj": 23.95,
+      "tuned_obj": 31.48,
+      "holdout_base": 17.59,
+      "holdout_tuned": 25.93,
       "params": {
         "bd_total_shift": 0,
         "bd_min_total": 2,

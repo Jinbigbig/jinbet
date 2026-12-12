@@ -915,3 +915,18 @@
 - matlas：先 cp 9 份当日 json 到 data/ → import **91 日 / 1235 场 / 赛果 1218**（今日回填 0）；restore dry-run 1 格（12-01-007 odds_full）→ --apply 后复核 0；build --strict（1957 文件、红线 0、槽位 16=已接线 14）；publish 产物 `c821af2cda`、main `826d26ee2f`（定时任务导入快照），CF 部署成功（4663 文件）。
 - 当日 matlas extras：intel 10/10、weather 10/10、referee 8/10、hc_stats/hc_dish 8/10、odds_ticks 9/10（多为 2 点）、mood 0（源缺口）、injuries 9/10。
 - 坑：bash 里 `tail -c` 读该记忆文件会按 GBK 显示乱码，属终端编码非文件损坏。
+
+## 2026-12-11（12:00 常规流水线 + matlas 同步）— 全链跑通，8 场（澳超2/德乙1/德甲1/意甲1/法甲1/英冠1/西甲1）
+- 步骤0：`git fetch origin master` 后 `git show aaec1ebd:update_odds_net.py`（3410 行 / `变更判定`=3）；`[DEDUP-ALIGN]` 235/322（备份 `_hist_backup_2026-12-11`）、赛果 4168 条 0 新增 0 更新、ODDS 回填 0 新增/3985 更新；无陈旧 batch；master HEAD `aaec1ebd`。
+- 8 场：001 阿德莱德vs麦克阿瑟、002 珀斯vs墨尔本城、003 马格德堡vs纽伦堡、004 汉堡vs沙尔克04、005 乌迪内斯vs弗洛西诺、006 欧塞尔vs图卢兹、007 博尔顿vs雷克斯、008 埃尔切vs塞维利亚；赔率 8/8、H2H≥3 场 0/8、排名 0/8 → 冷启动 B✗ 全场 → **1 档：精选 6=002/003/004/006/007/008，大胆 2=001/005**；串关 3 表（方向 A 003主胜×008客胜 3.17/30.8%、信心 A 40.25/1.53%、冷门 A 40.25/1.53%）；红线 grep 0、8 处「中国体育彩票」、0 处 7M。
+- 链路：5 关键词各 8/8（市场混合(/比分矩阵对齐发布1X2/Platt/Kalman/动态校准，007 Kalman 仅 1 次）；market_w 澳超/英冠 0.78、德甲/意甲/法甲 0.95、西甲 0.87；头条口径变更 5 场（002/004/007/008→1:1、006→1:2）；DRIFT 仍 league_baselines（亚冠精英108%/日联赛杯80%/德乙50%，非今日）。
+- 复盘 12-10（10 场）：方向 **5/10=50%**、单点 1/10、双档 3/10=30%、半全 3/10（双档 40%）、总进球 1/10、λ偏差 **-0.25**、至少一项 70%。`daily_diag --days 10`：方向 **48/112=42.9%**（连续第 3 日在 50% 下方）、平局 -7.1pp / 客胜 +7.8pp、模型与纯市场同选 100% → **已提示应触发离线重拟合（market_calib / Platt）**，未擅自执行。
+- 4.6：80 天 pk 58.31→58.81 / bd 24.25→31.88（holdout 18.27→26.92），**旋钮逐字未变**（pk_lambda_caps[2.6,3.0,3.8]/pk_degen_down 0.8/bd_* 全同，仅 `_meta` 计数）→ 保持现有参数；文件变更故重跑报告（272248→272066 字符）并入库。
+- 发布 gh-pages `70e434bf → eb135daa`（单提交 31 文件：报告+复盘+参数+红彩/情报/天气/裁判/体彩榜/军情/盘口/开赛时间，无 rebase 冲突）；master `aaec1ebd → c80bc2ec`（fetch_weather 补 马格德堡→Magdeburg + CITY_ZH，worktree 单文件 3 行）。ls-remote 核验，线上报告/复盘/索引/matlas 当日页全 200。
+- 天气：首跑 7/8 缺马格德堡 → 补映射后 **8/8**，全部 grade=ok（003 pop 20%、002/005 风 15.8/16.0 km/h）。
+- 红彩：**8/8 全采到**、统计 10 项 8 场全有、伤停/分析 8 场均有内容；步骤2.6 与 matlas 前各跑一次均 8/8。
+- 情报：intel **8/8 场 48 条**（每场 6 条，懂球帝）；阵容站点覆盖 5/8；赛马会首跑 TimeoutExpired、重跑正常（opencc 缺失仍降级）。
+- 其他：伤停 30 队（德甲16/荷甲14，今日无对应）；军情 **2 场 50 条**（lineupstoday 五联赛 HTTPError）；盘口 +37 点（121 场、56 场 ≥2 点）；开赛时间当日 2（001 16:40/002 18:45）+ 次日 6 全覆盖；裁判 25 场无当日对阵命中（matlas referee 3 场按队名模糊命中）；体彩 49 项含**澳超**（第五节体彩优先）。
+- matlas：先 cp 13 份当日 json 到 data/ → import **92 日 / 1243 场 / 赛果 1228**（今日回填 0）；restore dry-run 1 格（12-01-007 odds_full）→ --apply 后复核 0；fetch_squads 26 联赛（部分 HTTP 567 但继续）、enrich_squads 正常；build --strict（1967 文件、红线 0、槽位 16=已接线 14）；publish 产物 `85681b3456`、CF 上传 1969 文件部署成功。
+- 当日 matlas extras：intel 8/8、weather 8/8、injuries 8/8、odds_ticks 8/8（各 ≥2 点）、hc_stats/hc_dish 8/8、mood 2、referee 3。
+- 坑：`_optimize_selection.py` 前 `cp selection_tuning.json /c/tmp/...` 若源不存在会静默产出空文件 → 判断旋钮变化要用 `git diff selection_tuning.json`（本日只有 `_meta` 变化）。
