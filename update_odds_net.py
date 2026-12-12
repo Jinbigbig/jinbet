@@ -1210,6 +1210,53 @@ def _bf_has_odds(item):
     return bool(str(item.get('胜') or '').strip()) or bool(item.get('让球'))
 
 
+def backfill_from_matches_data(merged_odds):
+    """用中午采集的 scripts/matches_data.json 补齐当天早场赔率。
+    该文件由 AI 日报流程中午全量采集，含完整全玩法赔率，但从不回写赔率主库；
+    update_odds_net 抓网易在售列表时早场已开赛下架，故赔率主库独缺这批场次。
+    直接按 matchId/canonical 队名匹配把赔率灌回 merged_odds，只补缺不覆盖。"""
+    md_path = os.path.join(BASE_DIR, 'scripts', 'matches_data.json')
+    try:
+        md = json.load(open(md_path, encoding='utf-8'))
+    except Exception:  # noqa: BLE001
+        return 0
+    today = str(md.get('today') or '')
+    if not today:
+        return 0
+    odds_list = md.get('matches') or []
+    added = 0
+    for m in odds_list:
+        od = m.get('odds') or {}
+        if not (_bf_has_odds(od)):
+            continue
+        home = canonical_team_name(m.get('home') or '')
+        away = canonical_team_name(m.get('away') or '')
+        key = f'{today}_{home}_{away}'
+        cur = merged_odds.get(key)
+        if cur is not None and _bf_has_odds(cur):
+            continue
+        entry = {
+            '胜': str(od.get('胜') or ''), '平': str(od.get('平') or ''),
+            '负': str(od.get('负') or ''), '让球': od.get('让球') or [],
+            '比分': od.get('比分') or {}, '总进球': od.get('总进球') or {},
+            '半全场': od.get('半全场') or {},
+            'league': str(od.get('league') or m.get('league') or ''),
+            'matchId': str(od.get('matchId') or m.get('matchId') or ''),
+            'matchNumStr': str(od.get('matchNumStr') or m.get('matchNumStr') or ''),
+            'matchNo': str(od.get('matchNo') or ''),
+        }
+        if cur is None:
+            merged_odds[key] = entry
+            added += 1
+        else:
+            for k, v in entry.items():
+                if v and not cur.get(k):
+                    cur[k] = v
+    if added:
+        print(f'  ✅ 中午采集补缺：{added} 场（matches_data.json → {today}）')
+    return added
+
+
 def backfill_early_matches(merged_odds, days_back=_BACKFILL_DAYS):
     """从体彩赛果接口补齐网易漏掉的早场赔率，直接改 merged_odds（键 date_主_客）。
     返回 (新增数, 补全数)。只补缺、不覆盖已有赔率。"""
@@ -2103,7 +2150,8 @@ def main():
     if not skip_backfill:
         print('\n[4.5/5] 补齐网易漏采的早场赔率...')
         try:
-            backfill_early_matches(merged_odds)
+            backfill_from_matches_data(merged_odds)   # 中午采集（首选，含完整盘）
+            backfill_early_matches(merged_odds)       # 赛果接口兜底（历史天）
         except Exception as be:  # noqa: BLE001
             print(f'  ⚠️ 早场补缺失败（不影响已有赔率）: {type(be).__name__}: {be}')
 
