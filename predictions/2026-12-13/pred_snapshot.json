@@ -1,0 +1,4411 @@
+{
+ "date": "2026-12-13",
+ "count": 20,
+ "engine": "poisson-v2.2",
+ "matches": [
+  {
+   "id": "周日001",
+   "home": "广岛三箭",
+   "away": "鹿岛鹿角",
+   "league": "日职",
+   "lam_home": 1.915,
+   "lam_away": 1.536,
+   "lam_total": 3.451,
+   "top_score": "1:1",
+   "top_prob": 11.9,
+   "stars": 2,
+   "prob_home": 48.4,
+   "prob_draw": 27.1,
+   "prob_away": 24.5,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 11.9
+    },
+    {
+     "score": "2:1",
+     "prob": 9.8
+    },
+    {
+     "score": "2:2",
+     "prob": 8.7
+    },
+    {
+     "score": "3:1",
+     "prob": 6.2
+    },
+    {
+     "score": "1:2",
+     "prob": 6.0
+    },
+    {
+     "score": "1:0",
+     "prob": 5.9
+    }
+   ],
+   "headline": {
+    "score": "2:1",
+    "prob": 11.3
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 9.8
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 11.9
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 6.0
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.883,
+   "rq_best_odds": 1.65,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 5.3,
+    "warns": [],
+    "odds": {
+     "W": 4.0,
+     "D": 3.53,
+     "L": 1.65
+    },
+    "market": {
+     "W": 21.9,
+     "D": 24.9,
+     "L": 53.2
+    },
+    "model": {
+     "W": 22.0,
+     "D": 19.6,
+     "L": 58.5
+    },
+    "calibrated": {
+     "W": 23.0,
+     "D": 23.5,
+     "L": 53.5
+    },
+    "ev": {
+     "W": 0.918,
+     "D": 0.83,
+     "L": 0.883
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.883,
+     "odds": 1.65,
+     "prob": 53.5
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.918,
+     "odds": 4.0
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 10.57,
+    "market7": 4.2,
+    "cal6": 8.06,
+    "cal7": 2.89,
+    "p_eq6": 5.16,
+    "odd6": 12.5,
+    "odd7": 19.0,
+    "ev6": 0.646,
+    "ev7": 0.55,
+    "lam_mkt": 3.11,
+    "level": "低",
+    "overround": 1.255,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 54.4,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 45.2,
+    "div_pp": -3.7,
+    "abs_handicap": 1,
+    "lam_sum": 3.43,
+    "entropy": 1.068,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 34.5,
+     "draw": 39.9,
+     "away": 25.7
+    },
+    "ft": {
+     "home": 46.7,
+     "draw": 22.1,
+     "away": 31.2
+    },
+    "cells": {
+     "主/主": 26.5,
+     "主/平": 5.2,
+     "主/客": 2.8,
+     "平/主": 16.5,
+     "平/平": 11.7,
+     "平/客": 11.7,
+     "客/主": 3.8,
+     "客/平": 5.2,
+     "客/客": 16.7
+    },
+    "top": [
+     [
+      "主/主",
+      26.5
+     ],
+     [
+      "客/客",
+      16.7
+     ],
+     [
+      "平/主",
+      16.5
+     ]
+    ],
+    "top2_cover": 43.2,
+    "alt": [
+     "客/客",
+     16.7
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 76.8,
+      "dist": [
+       76.8,
+       15.1,
+       8.1
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 41.3,
+      "dist": [
+       41.3,
+       29.3,
+       29.4
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 65.0,
+      "dist": [
+       14.7,
+       20.3,
+       65.0
+      ]
+     }
+    }
+   },
+   "upset_prob": 54.4,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 18,
+    "away": 21
+   },
+   "odds": {
+    "胜": "1.94",
+    "平": "3.32",
+    "负": "3.1"
+   }
+  },
+  {
+   "id": "周日002",
+   "home": "磐田喜悦",
+   "away": "新潟天鹅",
+   "league": "日乙",
+   "lam_home": 1.573,
+   "lam_away": 1.144,
+   "lam_total": 2.717,
+   "top_score": "1:1",
+   "top_prob": 15.2,
+   "stars": 2,
+   "prob_home": 53.8,
+   "prob_draw": 29.8,
+   "prob_away": 16.4,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 15.2
+    },
+    {
+     "score": "1:0",
+     "prob": 11.9
+    },
+    {
+     "score": "2:1",
+     "prob": 10.7
+    },
+    {
+     "score": "2:0",
+     "prob": 9.3
+    },
+    {
+     "score": "2:2",
+     "prob": 6.8
+    },
+    {
+     "score": "0:0",
+     "prob": 6.2
+    }
+   ],
+   "headline": {
+    "score": "1:0",
+    "prob": 12.6
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 11.9
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 15.2
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 4.7
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.847,
+   "rq_best_odds": 1.66,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 2.0,
+    "warns": [],
+    "odds": {
+     "W": 3.92,
+     "D": 3.55,
+     "L": 1.66
+    },
+    "market": {
+     "W": 22.4,
+     "D": 24.7,
+     "L": 52.9
+    },
+    "model": {
+     "W": 24.4,
+     "D": 23.1,
+     "L": 52.5
+    },
+    "calibrated": {
+     "W": 24.1,
+     "D": 24.9,
+     "L": 51.0
+    },
+    "ev": {
+     "W": 0.945,
+     "D": 0.883,
+     "L": 0.847
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.847,
+     "odds": 1.66,
+     "prob": 51.0
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.945,
+     "odds": 3.92
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 6.11,
+    "market7": 2.49,
+    "cal6": 4.3,
+    "cal7": 1.49,
+    "p_eq6": 2.82,
+    "odd6": 22.0,
+    "odd7": 32.0,
+    "ev6": 0.619,
+    "ev7": 0.475,
+    "lam_mkt": 2.66,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 54.3,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 46.2,
+    "div_pp": 1.3,
+    "abs_handicap": 1,
+    "lam_sum": 2.7,
+    "entropy": 1.063,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 32.6,
+     "draw": 45.7,
+     "away": 21.7
+    },
+    "ft": {
+     "home": 47.3,
+     "draw": 25.0,
+     "away": 27.7
+    },
+    "cells": {
+     "主/主": 25.8,
+     "主/平": 4.8,
+     "主/客": 1.9,
+     "平/主": 18.6,
+     "平/平": 15.4,
+     "平/客": 11.7,
+     "客/主": 2.9,
+     "客/平": 4.8,
+     "客/客": 14.0
+    },
+    "top": [
+     [
+      "主/主",
+      25.8
+     ],
+     [
+      "平/主",
+      18.6
+     ],
+     [
+      "平/平",
+      15.4
+     ]
+    ],
+    "top2_cover": 44.4,
+    "alt": [
+     "平/主",
+     18.6
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 79.3,
+      "dist": [
+       79.3,
+       14.8,
+       5.9
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 40.6,
+      "dist": [
+       40.6,
+       33.7,
+       25.7
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 64.5,
+      "dist": [
+       13.3,
+       22.2,
+       64.5
+      ]
+     }
+    }
+   },
+   "upset_prob": 54.3,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 3,
+    "away": 4
+   },
+   "odds": {
+    "胜": "1.9",
+    "平": "3.2",
+    "负": "3.33"
+   }
+  },
+  {
+   "id": "周日003",
+   "home": "浦和红钻",
+   "away": "川崎前锋",
+   "league": "日职",
+   "lam_home": 1.417,
+   "lam_away": 1.293,
+   "lam_total": 2.71,
+   "top_score": "1:1",
+   "top_prob": 12.3,
+   "stars": 1,
+   "prob_home": 40.3,
+   "prob_draw": 26.0,
+   "prob_away": 33.8,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 12.3
+    },
+    {
+     "score": "1:0",
+     "prob": 9.5
+    },
+    {
+     "score": "2:1",
+     "prob": 8.7
+    },
+    {
+     "score": "0:1",
+     "prob": 8.5
+    },
+    {
+     "score": "1:2",
+     "prob": 7.8
+    },
+    {
+     "score": "2:0",
+     "prob": 6.7
+    }
+   ],
+   "headline": {
+    "score": "1:2",
+    "prob": 9.0
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 9.5
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 12.3
+    },
+    "away": {
+     "score": "0:1",
+     "prob": 8.5
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.888,
+   "rq_best_odds": 1.51,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 6.9,
+    "warns": [],
+    "odds": {
+     "W": 4.5,
+     "D": 3.92,
+     "L": 1.51
+    },
+    "market": {
+     "W": 19.5,
+     "D": 22.4,
+     "L": 58.1
+    },
+    "model": {
+     "W": 15.4,
+     "D": 19.6,
+     "L": 65.0
+    },
+    "calibrated": {
+     "W": 18.9,
+     "D": 22.3,
+     "L": 58.8
+    },
+    "ev": {
+     "W": 0.852,
+     "D": 0.872,
+     "L": 0.888
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.888,
+     "odds": 1.51,
+     "prob": 58.8
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.888,
+     "odds": 1.51
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 13.29,
+    "market7": 5.7,
+    "cal6": 10.5,
+    "cal7": 4.29,
+    "p_eq6": 6.21,
+    "odd6": 10.5,
+    "odd7": 14.0,
+    "ev6": 0.652,
+    "ev7": 0.6,
+    "lam_mkt": 3.37,
+    "level": "中",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 61.0,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 40.3,
+    "div_pp": -5.3,
+    "abs_handicap": 1,
+    "lam_sum": 2.69,
+    "entropy": 1.083,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 28.6,
+     "draw": 46.0,
+     "away": 25.4
+    },
+    "ft": {
+     "home": 40.0,
+     "draw": 25.7,
+     "away": 34.3
+    },
+    "cells": {
+     "主/主": 21.3,
+     "主/平": 5.0,
+     "主/客": 2.3,
+     "平/主": 16.1,
+     "平/平": 15.7,
+     "平/客": 14.1,
+     "客/主": 2.6,
+     "客/平": 5.0,
+     "客/客": 17.8
+    },
+    "top": [
+     [
+      "主/主",
+      21.3
+     ],
+     [
+      "客/客",
+      17.8
+     ],
+     [
+      "平/主",
+      16.1
+     ]
+    ],
+    "top2_cover": 39.1,
+    "alt": [
+     "客/客",
+     17.8
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 74.5,
+      "dist": [
+       74.5,
+       17.5,
+       8.1
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 35.1,
+      "dist": [
+       35.1,
+       34.2,
+       30.7
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 70.2,
+      "dist": [
+       10.2,
+       19.6,
+       70.2
+      ]
+     }
+    }
+   },
+   "upset_prob": 61.0,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 19,
+    "away": 20
+   },
+   "odds": {
+    "胜": "2.18",
+    "平": "3.38",
+    "负": "2.6"
+   }
+  },
+  {
+   "id": "周日004",
+   "home": "西悉尼",
+   "away": "惠灵顿",
+   "league": "澳超",
+   "lam_home": 1.765,
+   "lam_away": 1.276,
+   "lam_total": 3.041,
+   "top_score": "1:1",
+   "top_prob": 13.3,
+   "stars": 3,
+   "prob_home": 50.8,
+   "prob_draw": 28.2,
+   "prob_away": 21.0,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 13.3
+    },
+    {
+     "score": "2:1",
+     "prob": 10.4
+    },
+    {
+     "score": "1:0",
+     "prob": 8.4
+    },
+    {
+     "score": "2:2",
+     "prob": 7.5
+    },
+    {
+     "score": "2:0",
+     "prob": 7.4
+    },
+    {
+     "score": "3:1",
+     "prob": 6.1
+    }
+   ],
+   "headline": {
+    "score": "1:0",
+    "prob": 9.3
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 10.4
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 13.3
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 5.2
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.945,
+   "rq_best_odds": 1.86,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 12.3,
+    "warns": [],
+    "odds": {
+     "W": 3.15,
+     "D": 3.52,
+     "L": 1.86
+    },
+    "market": {
+     "W": 27.9,
+     "D": 24.9,
+     "L": 47.2
+    },
+    "model": {
+     "W": 20.6,
+     "D": 19.9,
+     "L": 59.5
+    },
+    "calibrated": {
+     "W": 25.5,
+     "D": 23.7,
+     "L": 50.8
+    },
+    "ev": {
+     "W": 0.804,
+     "D": 0.834,
+     "L": 0.945
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.945,
+     "odds": 1.86,
+     "prob": 50.8
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.945,
+     "odds": 1.86
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 11.96,
+    "market7": 5.32,
+    "cal6": 9.29,
+    "cal7": 3.92,
+    "p_eq6": 5.37,
+    "odd6": 12.0,
+    "odd7": 15.0,
+    "ev6": 0.644,
+    "ev7": 0.588,
+    "lam_mkt": 3.23,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 51.8,
+    "level": "中",
+    "market_top": "主胜",
+    "market_top_prob": 51.3,
+    "div_pp": -10.8,
+    "abs_handicap": 1,
+    "lam_sum": 3.21,
+    "entropy": 1.03,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 34.5,
+     "draw": 42.8,
+     "away": 22.7
+    },
+    "ft": {
+     "home": 48.9,
+     "draw": 23.3,
+     "away": 27.7
+    },
+    "cells": {
+     "主/主": 27.4,
+     "主/平": 5.0,
+     "主/客": 2.2,
+     "平/主": 18.2,
+     "平/平": 13.4,
+     "平/客": 11.2,
+     "客/主": 3.4,
+     "客/平": 5.0,
+     "客/客": 14.3
+    },
+    "top": [
+     [
+      "主/主",
+      27.4
+     ],
+     [
+      "平/主",
+      18.2
+     ],
+     [
+      "客/客",
+      14.3
+     ]
+    ],
+    "top2_cover": 45.5,
+    "alt": [
+     "平/主",
+     18.2
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 79.3,
+      "dist": [
+       79.3,
+       14.4,
+       6.3
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 42.4,
+      "dist": [
+       42.4,
+       31.3,
+       26.2
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 63.2,
+      "dist": [
+       14.8,
+       21.9,
+       63.2
+      ]
+     }
+    }
+   },
+   "upset_prob": 51.8,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 18,
+    "away": 12
+   },
+   "odds": {
+    "胜": "1.71",
+    "平": "3.56",
+    "负": "3.65"
+   }
+  },
+  {
+   "id": "周日005",
+   "home": "拉齐奥",
+   "away": "罗马",
+   "league": "意甲",
+   "lam_home": 1.525,
+   "lam_away": 2.004,
+   "lam_total": 3.529,
+   "top_score": "1:1",
+   "top_prob": 11.2,
+   "stars": 2,
+   "prob_home": 19.6,
+   "prob_draw": 25.9,
+   "prob_away": 54.5,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 11.2
+    },
+    {
+     "score": "1:2",
+     "prob": 10.7
+    },
+    {
+     "score": "2:2",
+     "prob": 8.6
+    },
+    {
+     "score": "1:3",
+     "prob": 7.1
+    },
+    {
+     "score": "0:2",
+     "prob": 6.0
+    },
+    {
+     "score": "0:1",
+     "prob": 6.0
+    }
+   ],
+   "headline": {
+    "score": "0:1",
+    "prob": 7.9
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 4.8
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 11.2
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 10.7
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.852,
+   "rq_best_odds": 1.69,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 2.4,
+    "warns": [],
+    "odds": {
+     "W": 1.69,
+     "D": 3.8,
+     "L": 3.52
+    },
+    "market": {
+     "W": 52.0,
+     "D": 23.1,
+     "L": 24.9
+    },
+    "model": {
+     "W": 52.3,
+     "D": 20.7,
+     "L": 27.0
+    },
+    "calibrated": {
+     "W": 50.4,
+     "D": 23.0,
+     "L": 26.5
+    },
+    "ev": {
+     "W": 0.852,
+     "D": 0.876,
+     "L": 0.934
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.852,
+     "odds": 1.69,
+     "prob": 50.4
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.934,
+     "odds": 3.52
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 12.25,
+    "market7": 5.32,
+    "cal6": 9.55,
+    "cal7": 3.92,
+    "p_eq6": 5.63,
+    "odd6": 11.5,
+    "odd7": 15.0,
+    "ev6": 0.647,
+    "ev7": 0.588,
+    "lam_mkt": 3.31,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 51.0,
+    "level": "中",
+    "market_top": "客胜",
+    "market_top_prob": 47.2,
+    "div_pp": 0.5,
+    "abs_handicap": 1,
+    "lam_sum": 3.49,
+    "entropy": 1.058,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 24.9,
+     "draw": 39.2,
+     "away": 35.9
+    },
+    "ft": {
+     "home": 29.5,
+     "draw": 21.6,
+     "away": 48.9
+    },
+    "cells": {
+     "主/主": 15.8,
+     "主/平": 5.2,
+     "主/客": 4.0,
+     "平/主": 11.0,
+     "平/平": 11.3,
+     "平/客": 16.9,
+     "客/主": 2.7,
+     "客/平": 5.2,
+     "客/客": 28.0
+    },
+    "top": [
+     [
+      "客/客",
+      28.0
+     ],
+     [
+      "平/客",
+      16.9
+     ],
+     [
+      "主/主",
+      15.8
+     ]
+    ],
+    "top2_cover": 44.9,
+    "alt": [
+     "平/客",
+     16.9
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 63.3,
+      "dist": [
+       63.3,
+       20.7,
+       15.9
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 43.1,
+      "dist": [
+       28.2,
+       28.7,
+       43.1
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 78.1,
+      "dist": [
+       7.5,
+       14.4,
+       78.1
+      ]
+     }
+    }
+   },
+   "upset_prob": 51.0,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "3.25",
+    "平": "3.4",
+    "负": "1.86"
+   }
+  },
+  {
+   "id": "周日006",
+   "home": "马竞",
+   "away": "巴伦西亚",
+   "league": "西甲",
+   "lam_home": 2.257,
+   "lam_away": 0.767,
+   "lam_total": 3.024,
+   "top_score": "2:0",
+   "top_prob": 14.2,
+   "stars": 5,
+   "prob_home": 80.7,
+   "prob_draw": 16.6,
+   "prob_away": 2.7,
+   "top_scores": [
+    {
+     "score": "2:0",
+     "prob": 14.2
+    },
+    {
+     "score": "1:0",
+     "prob": 12.6
+    },
+    {
+     "score": "2:1",
+     "prob": 10.9
+    },
+    {
+     "score": "3:0",
+     "prob": 10.7
+    },
+    {
+     "score": "1:1",
+     "prob": 8.3
+    },
+    {
+     "score": "3:1",
+     "prob": 8.2
+    }
+   ],
+   "headline": {
+    "score": "2:0",
+    "prob": 14.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:0",
+     "prob": 14.2
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 8.3
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 0.9
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.716,
+   "rq_best_odds": 1.79,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "低",
+    "pick_mode": "prob",
+    "div_pp": 20.8,
+    "warns": [],
+    "odds": {
+     "W": 1.79,
+     "D": 3.6,
+     "L": 3.3
+    },
+    "market": {
+     "W": 49.0,
+     "D": 24.4,
+     "L": 26.6
+    },
+    "model": {
+     "W": 29.0,
+     "D": 23.6,
+     "L": 47.4
+    },
+    "calibrated": {
+     "W": 40.0,
+     "D": 25.1,
+     "L": 34.9
+    },
+    "ev": {
+     "W": 0.716,
+     "D": 0.903,
+     "L": 1.152
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.716,
+     "odds": 1.79,
+     "prob": 40.0
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 1.152,
+     "odds": 3.3
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 10.34,
+    "market7": 4.2,
+    "cal6": 7.85,
+    "cal7": 2.9,
+    "p_eq6": 4.95,
+    "odd6": 13.0,
+    "odd7": 19.0,
+    "ev6": 0.644,
+    "ev7": 0.551,
+    "lam_mkt": 3.1,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 28.8,
+    "level": "低",
+    "market_top": "主胜",
+    "market_top_prob": 72.5,
+    "div_pp": -19.9,
+    "abs_handicap": 1,
+    "lam_sum": 2.85,
+    "entropy": 0.767,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 47.6,
+     "draw": 40.3,
+     "away": 12.0
+    },
+    "ft": {
+     "home": 71.1,
+     "draw": 17.7,
+     "away": 11.1
+    },
+    "cells": {
+     "主/主": 43.4,
+     "主/平": 3.3,
+     "主/客": 0.8,
+     "平/主": 24.3,
+     "平/平": 11.0,
+     "平/客": 5.0,
+     "客/主": 3.4,
+     "客/平": 3.3,
+     "客/客": 5.3
+    },
+    "top": [
+     [
+      "主/主",
+      43.4
+     ],
+     [
+      "平/主",
+      24.3
+     ],
+     [
+      "平/平",
+      11.0
+     ]
+    ],
+    "top2_cover": 67.7,
+    "alt": [
+     "平/主",
+     24.3
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 91.2,
+      "dist": [
+       91.2,
+       7.0,
+       1.7
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 60.2,
+      "dist": [
+       60.2,
+       27.3,
+       12.5
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 43.9,
+      "dist": [
+       28.2,
+       27.8,
+       43.9
+      ]
+     }
+    }
+   },
+   "upset_prob": 28.8,
+   "upset_level": "低",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "1.21",
+    "平": "4.95",
+    "负": "9"
+   }
+  },
+  {
+   "id": "周日007",
+   "home": "格罗宁根",
+   "away": "费耶诺德",
+   "league": "荷甲",
+   "lam_home": 1.639,
+   "lam_away": 2.105,
+   "lam_total": 3.744,
+   "top_score": "1:1",
+   "top_prob": 10.0,
+   "stars": 3,
+   "prob_home": 22.3,
+   "prob_draw": 25.2,
+   "prob_away": 52.5,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 10.0
+    },
+    {
+     "score": "1:2",
+     "prob": 10.0
+    },
+    {
+     "score": "2:2",
+     "prob": 8.6
+    },
+    {
+     "score": "1:3",
+     "prob": 7.0
+    },
+    {
+     "score": "2:3",
+     "prob": 5.7
+    },
+    {
+     "score": "0:2",
+     "prob": 5.0
+    }
+   ],
+   "headline": {
+    "score": "2:2",
+    "prob": 7.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 5.0
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 10.0
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 10.0
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.938,
+   "rq_best_odds": 1.78,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 12.1,
+    "warns": [],
+    "odds": {
+     "W": 1.78,
+     "D": 3.8,
+     "L": 3.18
+    },
+    "market": {
+     "W": 49.3,
+     "D": 23.1,
+     "L": 27.6
+    },
+    "model": {
+     "W": 61.4,
+     "D": 18.2,
+     "L": 20.4
+    },
+    "calibrated": {
+     "W": 52.7,
+     "D": 22.0,
+     "L": 25.3
+    },
+    "ev": {
+     "W": 0.938,
+     "D": 0.837,
+     "L": 0.805
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.938,
+     "odds": 1.78,
+     "prob": 52.7
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.938,
+     "odds": 1.78
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 17.66,
+    "market7": 8.39,
+    "cal6": 14.59,
+    "cal7": 7.05,
+    "p_eq6": 7.55,
+    "odd6": 8.6,
+    "odd7": 9.5,
+    "ev6": 0.649,
+    "ev7": 0.67,
+    "lam_mkt": 3.63,
+    "level": "中",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 51.6,
+    "level": "中",
+    "market_top": "客胜",
+    "market_top_prob": 49.9,
+    "div_pp": -11.3,
+    "abs_handicap": 1,
+    "lam_sum": 3.72,
+    "entropy": 1.039,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 25.8,
+     "draw": 37.9,
+     "away": 36.3
+    },
+    "ft": {
+     "home": 30.3,
+     "draw": 20.9,
+     "away": 48.7
+    },
+    "cells": {
+     "主/主": 16.4,
+     "主/平": 5.2,
+     "主/客": 4.2,
+     "平/主": 11.0,
+     "平/平": 10.5,
+     "平/客": 16.4,
+     "客/主": 2.9,
+     "客/平": 5.2,
+     "客/客": 28.1
+    },
+    "top": [
+     [
+      "客/客",
+      28.1
+     ],
+     [
+      "主/主",
+      16.4
+     ],
+     [
+      "平/客",
+      16.4
+     ]
+    ],
+    "top2_cover": 44.5,
+    "alt": [
+     "主/主",
+     16.4
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 63.5,
+      "dist": [
+       63.5,
+       20.2,
+       16.2
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 43.2,
+      "dist": [
+       29.0,
+       27.8,
+       43.2
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 77.5,
+      "dist": [
+       8.1,
+       14.4,
+       77.5
+      ]
+     }
+    }
+   },
+   "upset_prob": 51.6,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 20,
+    "away": 25
+   },
+   "odds": {
+    "胜": "3.25",
+    "平": "3.8",
+    "负": "1.76"
+   }
+  },
+  {
+   "id": "周日008",
+   "home": "阿森纳",
+   "away": "伯恩茅斯",
+   "league": "英超",
+   "lam_home": 1.795,
+   "lam_away": 1.038,
+   "lam_total": 2.833,
+   "top_score": "1:1",
+   "top_prob": 13.9,
+   "stars": 4,
+   "prob_home": 62.3,
+   "prob_draw": 26.3,
+   "prob_away": 11.4,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 13.9
+    },
+    {
+     "score": "2:1",
+     "prob": 12.5
+    },
+    {
+     "score": "1:0",
+     "prob": 10.8
+    },
+    {
+     "score": "2:0",
+     "prob": 9.7
+    },
+    {
+     "score": "3:1",
+     "prob": 7.5
+    },
+    {
+     "score": "2:2",
+     "prob": 6.5
+    }
+   ],
+   "headline": {
+    "score": "2:1",
+    "prob": 12.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 12.5
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 13.9
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 3.4
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 1.113,
+   "rq_best_odds": 2.3,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "低",
+    "pick_mode": "prob",
+    "div_pp": 26.5,
+    "warns": [
+     "模型−市场分歧 26pp 超阈值（跨联赛实力差为已知缺陷）"
+    ],
+    "odds": {
+     "W": 2.55,
+     "D": 3.2,
+     "L": 2.3
+    },
+    "market": {
+     "W": 34.4,
+     "D": 27.4,
+     "L": 38.2
+    },
+    "model": {
+     "W": 16.3,
+     "D": 19.0,
+     "L": 64.6
+    },
+    "calibrated": {
+     "W": 26.8,
+     "D": 24.8,
+     "L": 48.4
+    },
+    "ev": {
+     "W": 0.683,
+     "D": 0.794,
+     "L": 1.113
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 1.113,
+     "odds": 2.3,
+     "prob": 48.4
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 1.113,
+     "odds": 2.3
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 8.78,
+    "market7": 3.47,
+    "cal6": 6.51,
+    "cal7": 2.27,
+    "p_eq6": 4.24,
+    "odd6": 15.0,
+    "odd7": 23.0,
+    "ev6": 0.636,
+    "ev7": 0.521,
+    "lam_mkt": 2.95,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 45.9,
+    "level": "中",
+    "market_top": "主胜",
+    "market_top_prob": 61.4,
+    "div_pp": -26.0,
+    "abs_handicap": 1,
+    "lam_sum": 2.95,
+    "entropy": 0.929,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 37.3,
+     "draw": 44.1,
+     "away": 18.6
+    },
+    "ft": {
+     "home": 55.1,
+     "draw": 23.1,
+     "away": 21.7
+    },
+    "cells": {
+     "主/主": 31.2,
+     "主/平": 4.5,
+     "主/客": 1.6,
+     "平/主": 20.7,
+     "平/平": 14.1,
+     "平/客": 9.3,
+     "客/主": 3.2,
+     "客/平": 4.5,
+     "客/客": 10.8
+    },
+    "top": [
+     [
+      "主/主",
+      31.2
+     ],
+     [
+      "平/主",
+      20.7
+     ],
+     [
+      "平/平",
+      14.1
+     ]
+    ],
+    "top2_cover": 51.9,
+    "alt": [
+     "平/主",
+     20.7
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 83.6,
+      "dist": [
+       83.6,
+       12.1,
+       4.2
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 46.9,
+      "dist": [
+       46.9,
+       31.9,
+       21.2
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 58.2,
+      "dist": [
+       17.4,
+       24.4,
+       58.2
+      ]
+     }
+    }
+   },
+   "upset_prob": 45.9,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "1.43",
+    "平": "3.9",
+    "负": "5.45"
+   }
+  },
+  {
+   "id": "周日009",
+   "home": "桑德兰",
+   "away": "诺丁汉",
+   "league": "英超",
+   "lam_home": 0.882,
+   "lam_away": 1.175,
+   "lam_total": 2.057,
+   "top_score": "0:1",
+   "top_prob": 15.7,
+   "stars": 2,
+   "prob_home": 25.1,
+   "prob_draw": 30.3,
+   "prob_away": 44.6,
+   "top_scores": [
+    {
+     "score": "0:1",
+     "prob": 15.7
+    },
+    {
+     "score": "1:1",
+     "prob": 13.4
+    },
+    {
+     "score": "0:0",
+     "prob": 13.0
+    },
+    {
+     "score": "1:0",
+     "prob": 10.3
+    },
+    {
+     "score": "0:2",
+     "prob": 9.2
+    },
+    {
+     "score": "1:2",
+     "prob": 8.2
+    }
+   ],
+   "headline": {
+    "score": "1:1",
+    "prob": 14.9
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 10.3
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 13.4
+    },
+    "away": {
+     "score": "0:1",
+     "prob": 15.7
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.911,
+   "rq_best_odds": 1.62,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 9.5,
+    "warns": [],
+    "odds": {
+     "W": 1.62,
+     "D": 3.35,
+     "L": 4.5
+    },
+    "market": {
+     "W": 54.2,
+     "D": 26.2,
+     "L": 19.5
+    },
+    "model": {
+     "W": 63.7,
+     "D": 21.7,
+     "L": 14.6
+    },
+    "calibrated": {
+     "W": 56.3,
+     "D": 25.2,
+     "L": 18.6
+    },
+    "ev": {
+     "W": 0.911,
+     "D": 0.843,
+     "L": 0.836
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.911,
+     "odds": 1.62,
+     "prob": 56.3
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.911,
+     "odds": 1.62
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 5.06,
+    "market7": 1.99,
+    "cal6": 3.47,
+    "cal7": 1.12,
+    "p_eq6": 2.35,
+    "odd6": 26.0,
+    "odd7": 40.0,
+    "ev6": 0.611,
+    "ev7": 0.447,
+    "lam_mkt": 2.42,
+    "level": "低",
+    "overround": 1.253,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 60.6,
+    "level": "高",
+    "market_top": "客胜",
+    "market_top_prob": 44.6,
+    "div_pp": -8.3,
+    "abs_handicap": 1,
+    "lam_sum": 2.14,
+    "entropy": 1.069,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 19.5,
+     "draw": 53.1,
+     "away": 27.5
+    },
+    "ft": {
+     "home": 27.5,
+     "draw": 29.9,
+     "away": 42.6
+    },
+    "cells": {
+     "主/主": 13.3,
+     "主/平": 4.3,
+     "主/客": 1.9,
+     "平/主": 12.9,
+     "平/平": 21.3,
+     "平/客": 18.9,
+     "客/主": 1.3,
+     "客/平": 4.3,
+     "客/客": 21.9
+    },
+    "top": [
+     [
+      "客/客",
+      21.9
+     ],
+     [
+      "平/平",
+      21.3
+     ],
+     [
+      "平/客",
+      18.9
+     ]
+    ],
+    "top2_cover": 43.1,
+    "alt": [
+     "平/平",
+     21.3
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 68.3,
+      "dist": [
+       68.3,
+       22.1,
+       9.6
+      ]
+     },
+     "draw": {
+      "ft": "平局",
+      "p": 40.1,
+      "dist": [
+       24.3,
+       40.1,
+       35.6
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 79.6,
+      "dist": [
+       4.8,
+       15.7,
+       79.6
+      ]
+     }
+    }
+   },
+   "upset_prob": 60.6,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "3.5",
+    "平": "2.9",
+    "负": "1.97"
+   }
+  },
+  {
+   "id": "周日010",
+   "home": "里昂",
+   "away": "里尔",
+   "league": "法甲",
+   "lam_home": 1.053,
+   "lam_away": 1.156,
+   "lam_total": 2.209,
+   "top_score": "1:1",
+   "top_prob": 14.5,
+   "stars": 1,
+   "prob_home": 31.2,
+   "prob_draw": 30.3,
+   "prob_away": 38.5,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 14.5
+    },
+    {
+     "score": "0:1",
+     "prob": 12.3
+    },
+    {
+     "score": "1:0",
+     "prob": 11.0
+    },
+    {
+     "score": "0:0",
+     "prob": 10.7
+    },
+    {
+     "score": "1:2",
+     "prob": 8.3
+    },
+    {
+     "score": "0:2",
+     "prob": 7.1
+    }
+   ],
+   "headline": {
+    "score": "1:1",
+    "prob": 15.4
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 11.0
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 14.5
+    },
+    "away": {
+     "score": "0:1",
+     "prob": 12.3
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.979,
+   "rq_best_odds": 1.45,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 19.7,
+    "warns": [],
+    "odds": {
+     "W": 1.45,
+     "D": 3.85,
+     "L": 5.25
+    },
+    "market": {
+     "W": 60.5,
+     "D": 22.8,
+     "L": 16.7
+    },
+    "model": {
+     "W": 80.2,
+     "D": 14.0,
+     "L": 5.8
+    },
+    "calibrated": {
+     "W": 67.5,
+     "D": 20.1,
+     "L": 12.4
+    },
+    "ev": {
+     "W": 0.979,
+     "D": 0.774,
+     "L": 0.652
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.979,
+     "odds": 1.45,
+     "prob": 67.5
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.979,
+     "odds": 1.45
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 4.62,
+    "market7": 1.77,
+    "cal6": 3.12,
+    "cal7": 0.96,
+    "p_eq6": 2.16,
+    "odd6": 28.0,
+    "odd7": 45.0,
+    "ev6": 0.605,
+    "ev7": 0.433,
+    "lam_mkt": 2.4,
+    "level": "低",
+    "overround": 1.255,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 68.2,
+    "level": "高",
+    "market_top": "客胜",
+    "market_top_prob": 38.5,
+    "div_pp": -18.7,
+    "abs_handicap": 1,
+    "lam_sum": 2.2,
+    "entropy": 1.093,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 22.9,
+     "draw": 51.3,
+     "away": 25.7
+    },
+    "ft": {
+     "home": 32.9,
+     "draw": 29.0,
+     "away": 38.1
+    },
+    "cells": {
+     "主/主": 16.5,
+     "主/平": 4.6,
+     "主/客": 1.9,
+     "平/主": 14.7,
+     "平/平": 19.9,
+     "平/客": 16.7,
+     "客/主": 1.7,
+     "客/平": 4.6,
+     "客/客": 19.4
+    },
+    "top": [
+     [
+      "平/平",
+      19.9
+     ],
+     [
+      "客/客",
+      19.4
+     ],
+     [
+      "平/客",
+      16.7
+     ]
+    ],
+    "top2_cover": 39.3,
+    "alt": [
+     "客/客",
+     19.4
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 71.7,
+      "dist": [
+       71.7,
+       20.0,
+       8.3
+      ]
+     },
+     "draw": {
+      "ft": "平局",
+      "p": 38.7,
+      "dist": [
+       28.7,
+       38.7,
+       32.6
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 75.6,
+      "dist": [
+       6.6,
+       17.8,
+       75.6
+      ]
+     }
+    }
+   },
+   "upset_prob": 68.2,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "2.81",
+    "平": "2.9",
+    "负": "2.28"
+   }
+  },
+  {
+   "id": "周日011",
+   "home": "美因茨",
+   "away": "弗赖堡",
+   "league": "德甲",
+   "lam_home": 1.685,
+   "lam_away": 1.637,
+   "lam_total": 3.323,
+   "top_score": "1:1",
+   "top_prob": 11.8,
+   "stars": 1,
+   "prob_home": 38.7,
+   "prob_draw": 26.0,
+   "prob_away": 35.4,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 11.8
+    },
+    {
+     "score": "2:1",
+     "prob": 8.7
+    },
+    {
+     "score": "1:2",
+     "prob": 8.2
+    },
+    {
+     "score": "2:2",
+     "prob": 8.1
+    },
+    {
+     "score": "1:0",
+     "prob": 5.4
+    },
+    {
+     "score": "0:1",
+     "prob": 5.1
+    }
+   ],
+   "headline": {
+    "score": "1:2",
+    "prob": 9.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 8.7
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 11.8
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 8.2
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.922,
+   "rq_best_odds": 1.45,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 12.4,
+    "warns": [],
+    "odds": {
+     "W": 4.85,
+     "D": 4.1,
+     "L": 1.45
+    },
+    "market": {
+     "W": 18.1,
+     "D": 21.4,
+     "L": 60.5
+    },
+    "model": {
+     "W": 11.4,
+     "D": 15.7,
+     "L": 72.9
+    },
+    "calibrated": {
+     "W": 16.3,
+     "D": 20.1,
+     "L": 63.6
+    },
+    "ev": {
+     "W": 0.793,
+     "D": 0.824,
+     "L": 0.922
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.922,
+     "odds": 1.45,
+     "prob": 63.6
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.922,
+     "odds": 1.45
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 10.1,
+    "market7": 4.2,
+    "cal6": 7.65,
+    "cal7": 2.9,
+    "p_eq6": 4.75,
+    "odd6": 13.5,
+    "odd7": 19.0,
+    "ev6": 0.642,
+    "ev7": 0.55,
+    "lam_mkt": 3.09,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 62.7,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 38.7,
+    "div_pp": -11.6,
+    "abs_handicap": 1,
+    "lam_sum": 3.11,
+    "entropy": 1.085,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 30.1,
+     "draw": 40.9,
+     "away": 29.0
+    },
+    "ft": {
+     "home": 39.5,
+     "draw": 22.9,
+     "away": 37.5
+    },
+    "cells": {
+     "主/主": 21.7,
+     "主/平": 5.3,
+     "主/客": 3.1,
+     "平/主": 14.6,
+     "平/平": 12.4,
+     "平/客": 14.0,
+     "客/主": 3.2,
+     "客/平": 5.3,
+     "客/客": 20.4
+    },
+    "top": [
+     [
+      "主/主",
+      21.7
+     ],
+     [
+      "客/客",
+      20.4
+     ],
+     [
+      "平/主",
+      14.6
+     ]
+    ],
+    "top2_cover": 42.1,
+    "alt": [
+     "客/客",
+     20.4
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 72.1,
+      "dist": [
+       72.1,
+       17.5,
+       10.3
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 35.7,
+      "dist": [
+       35.7,
+       30.2,
+       34.1
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 70.6,
+      "dist": [
+       11.2,
+       18.2,
+       70.6
+      ]
+     }
+    }
+   },
+   "upset_prob": 62.7,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "2.27",
+    "平": "3.38",
+    "负": "2.48"
+   }
+  },
+  {
+   "id": "周日012",
+   "home": "拉科",
+   "away": "毕尔巴鄂",
+   "league": "西甲",
+   "lam_home": 1.201,
+   "lam_away": 1.529,
+   "lam_total": 2.731,
+   "top_score": "1:1",
+   "top_prob": 15.2,
+   "stars": 2,
+   "prob_home": 20.6,
+   "prob_draw": 31.8,
+   "prob_away": 47.6,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 15.2
+    },
+    {
+     "score": "0:1",
+     "prob": 10.4
+    },
+    {
+     "score": "1:2",
+     "prob": 9.9
+    },
+    {
+     "score": "0:0",
+     "prob": 8.0
+    },
+    {
+     "score": "0:2",
+     "prob": 8.0
+    },
+    {
+     "score": "2:2",
+     "prob": 7.0
+    }
+   ],
+   "headline": {
+    "score": "1:1",
+    "prob": 14.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 5.4
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 15.2
+    },
+    "away": {
+     "score": "0:1",
+     "prob": 10.4
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.927,
+   "rq_best_odds": 1.63,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 11.7,
+    "warns": [],
+    "odds": {
+     "W": 1.63,
+     "D": 3.6,
+     "L": 4.05
+    },
+    "market": {
+     "W": 53.9,
+     "D": 24.4,
+     "L": 21.7
+    },
+    "model": {
+     "W": 65.6,
+     "D": 19.7,
+     "L": 14.7
+    },
+    "calibrated": {
+     "W": 56.9,
+     "D": 23.4,
+     "L": 19.7
+    },
+    "ev": {
+     "W": 0.927,
+     "D": 0.842,
+     "L": 0.799
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.927,
+     "odds": 1.63,
+     "prob": 56.9
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.927,
+     "odds": 1.63
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 6.26,
+    "market7": 2.28,
+    "cal6": 4.42,
+    "cal7": 1.32,
+    "p_eq6": 3.1,
+    "odd6": 20.0,
+    "odd7": 35.0,
+    "ev6": 0.619,
+    "ev7": 0.464,
+    "lam_mkt": 2.72,
+    "level": "低",
+    "overround": 1.255,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 59.8,
+    "level": "高",
+    "market_top": "客胜",
+    "market_top_prob": 45.1,
+    "div_pp": -10.7,
+    "abs_handicap": 1,
+    "lam_sum": 2.57,
+    "entropy": 1.069,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 23.0,
+     "draw": 45.7,
+     "away": 31.3
+    },
+    "ft": {
+     "home": 29.9,
+     "draw": 25.3,
+     "away": 44.8
+    },
+    "cells": {
+     "主/主": 15.3,
+     "主/平": 4.9,
+     "主/客": 2.8,
+     "平/主": 12.5,
+     "平/平": 15.4,
+     "平/客": 17.7,
+     "客/主": 2.1,
+     "客/平": 4.9,
+     "客/客": 24.3
+    },
+    "top": [
+     [
+      "客/客",
+      24.3
+     ],
+     [
+      "平/客",
+      17.7
+     ],
+     [
+      "平/平",
+      15.4
+     ]
+    ],
+    "top2_cover": 42.0,
+    "alt": [
+     "平/客",
+     17.7
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 66.4,
+      "dist": [
+       66.4,
+       21.3,
+       12.2
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 38.8,
+      "dist": [
+       27.4,
+       33.8,
+       38.8
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 77.7,
+      "dist": [
+       6.6,
+       15.7,
+       77.7
+      ]
+     }
+    }
+   },
+   "upset_prob": 59.8,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 14,
+    "away": 25
+   },
+   "odds": {
+    "胜": "3.2",
+    "平": "3.2",
+    "负": "1.95"
+   }
+  },
+  {
+   "id": "周日013",
+   "home": "卡萨皮亚",
+   "away": "葡国民",
+   "league": "葡超",
+   "lam_home": 1.369,
+   "lam_away": 1.102,
+   "lam_total": 2.471,
+   "top_score": "1:1",
+   "top_prob": 14.0,
+   "stars": 1,
+   "prob_home": 43.5,
+   "prob_draw": 29.1,
+   "prob_away": 27.4,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 14.0
+    },
+    {
+     "score": "1:0",
+     "prob": 11.5
+    },
+    {
+     "score": "2:1",
+     "prob": 9.1
+    },
+    {
+     "score": "0:0",
+     "prob": 8.8
+    },
+    {
+     "score": "0:1",
+     "prob": 8.5
+    },
+    {
+     "score": "2:0",
+     "prob": 7.9
+    }
+   ],
+   "headline": {
+    "score": "1:1",
+    "prob": 14.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 11.5
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 14.0
+    },
+    "away": {
+     "score": "0:1",
+     "prob": 8.5
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 1.071,
+   "rq_best_odds": 1.58,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "中",
+    "pick_mode": "prob",
+    "div_pp": 28.6,
+    "warns": [
+     "模型−市场分歧 29pp 超阈值（跨联赛实力差为已知缺陷）"
+    ],
+    "odds": {
+     "W": 4.6,
+     "D": 3.46,
+     "L": 1.58
+    },
+    "market": {
+     "W": 19.1,
+     "D": 25.4,
+     "L": 55.6
+    },
+    "model": {
+     "W": 4.5,
+     "D": 11.4,
+     "L": 84.1
+    },
+    "calibrated": {
+     "W": 12.3,
+     "D": 20.0,
+     "L": 67.8
+    },
+    "ev": {
+     "W": 0.565,
+     "D": 0.691,
+     "L": 1.071
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 1.071,
+     "odds": 1.58,
+     "prob": 67.8
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 1.071,
+     "odds": 1.58
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 5.75,
+    "market7": 2.28,
+    "cal6": 4.01,
+    "cal7": 1.33,
+    "p_eq6": 2.68,
+    "odd6": 23.0,
+    "odd7": 35.0,
+    "ev6": 0.617,
+    "ev7": 0.464,
+    "lam_mkt": 2.54,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 66.8,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 43.5,
+    "div_pp": -27.6,
+    "abs_handicap": 1,
+    "lam_sum": 2.46,
+    "entropy": 1.076,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 29.3,
+     "draw": 48.3,
+     "away": 22.4
+    },
+    "ft": {
+     "home": 42.9,
+     "draw": 26.9,
+     "away": 30.2
+    },
+    "cells": {
+     "主/主": 22.7,
+     "主/平": 4.8,
+     "主/客": 1.8,
+     "平/主": 17.8,
+     "平/平": 17.4,
+     "平/客": 13.1,
+     "客/主": 2.4,
+     "客/平": 4.8,
+     "客/客": 15.2
+    },
+    "top": [
+     [
+      "主/主",
+      22.7
+     ],
+     [
+      "平/主",
+      17.8
+     ],
+     [
+      "平/平",
+      17.4
+     ]
+    ],
+    "top2_cover": 40.5,
+    "alt": [
+     "平/主",
+     17.8
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 77.5,
+      "dist": [
+       77.5,
+       16.2,
+       6.3
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 36.8,
+      "dist": [
+       36.8,
+       36.0,
+       27.2
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 67.9,
+      "dist": [
+       10.8,
+       21.3,
+       67.9
+      ]
+     }
+    }
+   },
+   "upset_prob": 66.8,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 19,
+    "away": 5
+   },
+   "odds": {
+    "胜": "2.02",
+    "平": "3.02",
+    "负": "3.2"
+   }
+  },
+  {
+   "id": "周日014",
+   "home": "利勒斯特",
+   "away": "特罗姆瑟",
+   "league": "挪超",
+   "lam_home": 1.47,
+   "lam_away": 1.626,
+   "lam_total": 3.096,
+   "top_score": "1:1",
+   "top_prob": 11.2,
+   "stars": 1,
+   "prob_home": 34.7,
+   "prob_draw": 24.7,
+   "prob_away": 40.6,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 11.2
+    },
+    {
+     "score": "1:2",
+     "prob": 8.6
+    },
+    {
+     "score": "2:1",
+     "prob": 8.0
+    },
+    {
+     "score": "0:1",
+     "prob": 7.2
+    },
+    {
+     "score": "2:2",
+     "prob": 6.7
+    },
+    {
+     "score": "1:0",
+     "prob": 6.7
+    }
+   ],
+   "headline": {
+    "score": "2:2",
+    "prob": 7.5
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 8.0
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 11.2
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 8.6
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.798,
+   "rq_best_odds": 1.5,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 8.4,
+    "warns": [],
+    "odds": {
+     "W": 1.5,
+     "D": 4.1,
+     "L": 4.36
+    },
+    "market": {
+     "W": 58.5,
+     "D": 21.4,
+     "L": 20.1
+    },
+    "model": {
+     "W": 50.1,
+     "D": 22.3,
+     "L": 27.6
+    },
+    "calibrated": {
+     "W": 53.2,
+     "D": 22.8,
+     "L": 24.0
+    },
+    "ev": {
+     "W": 0.798,
+     "D": 0.935,
+     "L": 1.046
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.798,
+     "odds": 1.5,
+     "prob": 53.2
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 1.046,
+     "odds": 4.36
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 11.96,
+    "market7": 5.32,
+    "cal6": 9.29,
+    "cal7": 3.92,
+    "p_eq6": 5.37,
+    "odd6": 12.0,
+    "odd7": 15.0,
+    "ev6": 0.644,
+    "ev7": 0.588,
+    "lam_mkt": 3.26,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 54.4,
+    "level": "高",
+    "market_top": "客胜",
+    "market_top_prob": 40.6,
+    "div_pp": 9.3,
+    "abs_handicap": 1,
+    "lam_sum": 3.08,
+    "entropy": 1.079,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 26.8,
+     "draw": 42.6,
+     "away": 30.6
+    },
+    "ft": {
+     "home": 34.7,
+     "draw": 23.8,
+     "away": 41.5
+    },
+    "cells": {
+     "主/主": 18.5,
+     "主/平": 5.2,
+     "主/客": 3.1,
+     "平/主": 13.5,
+     "平/平": 13.4,
+     "平/客": 15.7,
+     "客/主": 2.7,
+     "客/平": 5.2,
+     "客/客": 22.7
+    },
+    "top": [
+     [
+      "客/客",
+      22.7
+     ],
+     [
+      "主/主",
+      18.5
+     ],
+     [
+      "平/客",
+      15.7
+     ]
+    ],
+    "top2_cover": 41.2,
+    "alt": [
+     "主/主",
+     18.5
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 69.0,
+      "dist": [
+       69.0,
+       19.3,
+       11.6
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 36.8,
+      "dist": [
+       31.7,
+       31.5,
+       36.8
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 74.1,
+      "dist": [
+       8.9,
+       17.0,
+       74.1
+      ]
+     }
+    }
+   },
+   "upset_prob": 54.4,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 20,
+    "away": 15
+   },
+   "odds": {
+    "胜": "2.53",
+    "平": "3.55",
+    "负": "2.16"
+   }
+  },
+  {
+   "id": "周日015",
+   "home": "考文垂",
+   "away": "维拉",
+   "league": "英超",
+   "lam_home": 1.346,
+   "lam_away": 1.866,
+   "lam_total": 3.212,
+   "top_score": "1:1",
+   "top_prob": 12.0,
+   "stars": 3,
+   "prob_home": 17.2,
+   "prob_draw": 26.6,
+   "prob_away": 56.2,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 12.0
+    },
+    {
+     "score": "1:2",
+     "prob": 10.8
+    },
+    {
+     "score": "0:1",
+     "prob": 8.5
+    },
+    {
+     "score": "0:2",
+     "prob": 8.0
+    },
+    {
+     "score": "2:2",
+     "prob": 7.5
+    },
+    {
+     "score": "1:3",
+     "prob": 6.7
+    }
+   ],
+   "headline": {
+    "score": "1:2",
+    "prob": 12.0
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 4.2
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 12.0
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 10.8
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.898,
+   "rq_best_odds": 1.81,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "中",
+    "pick_mode": "prob",
+    "div_pp": 6.3,
+    "warns": [],
+    "odds": {
+     "W": 1.81,
+     "D": 3.6,
+     "L": 3.25
+    },
+    "market": {
+     "W": 48.6,
+     "D": 24.4,
+     "L": 27.0
+    },
+    "model": {
+     "W": 54.8,
+     "D": 20.6,
+     "L": 24.6
+    },
+    "calibrated": {
+     "W": 49.6,
+     "D": 23.7,
+     "L": 26.7
+    },
+    "ev": {
+     "W": 0.898,
+     "D": 0.853,
+     "L": 0.868
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.898,
+     "odds": 1.81,
+     "prob": 49.6
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.898,
+     "odds": 1.81
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 10.26,
+    "market7": 4.56,
+    "cal6": 7.78,
+    "cal7": 3.22,
+    "p_eq6": 4.56,
+    "odd6": 14.0,
+    "odd7": 17.5,
+    "ev6": 0.639,
+    "ev7": 0.564,
+    "lam_mkt": 3.14,
+    "level": "低",
+    "overround": 1.253,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 50.3,
+    "level": "中",
+    "market_top": "客胜",
+    "market_top_prob": 50.5,
+    "div_pp": -5.3,
+    "abs_handicap": 1,
+    "lam_sum": 3.35,
+    "entropy": 1.036,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 23.1,
+     "draw": 41.4,
+     "away": 35.5
+    },
+    "ft": {
+     "home": 27.7,
+     "draw": 22.6,
+     "away": 49.7
+    },
+    "cells": {
+     "主/主": 14.5,
+     "主/平": 5.0,
+     "主/客": 3.6,
+     "平/主": 10.9,
+     "平/平": 12.5,
+     "平/客": 17.9,
+     "客/主": 2.3,
+     "客/平": 5.0,
+     "客/客": 28.1
+    },
+    "top": [
+     [
+      "客/客",
+      28.1
+     ],
+     [
+      "平/客",
+      17.9
+     ],
+     [
+      "主/主",
+      14.5
+     ]
+    ],
+    "top2_cover": 46.1,
+    "alt": [
+     "平/客",
+     17.9
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 62.6,
+      "dist": [
+       62.6,
+       21.7,
+       15.6
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 43.3,
+      "dist": [
+       26.4,
+       30.3,
+       43.3
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 79.3,
+      "dist": [
+       6.5,
+       14.1,
+       79.3
+      ]
+     }
+    }
+   },
+   "upset_prob": 50.3,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "3.55",
+    "平": "3.55",
+    "负": "1.74"
+   }
+  },
+  {
+   "id": "周日016",
+   "home": "霍芬海姆",
+   "away": "拜仁",
+   "league": "德甲",
+   "lam_home": 1.585,
+   "lam_away": 2.456,
+   "lam_total": 4.04,
+   "top_score": "1:2",
+   "top_prob": 10.3,
+   "stars": 4,
+   "prob_home": 12.1,
+   "prob_draw": 20.7,
+   "prob_away": 67.2,
+   "top_scores": [
+    {
+     "score": "1:2",
+     "prob": 10.3
+    },
+    {
+     "score": "1:3",
+     "prob": 8.5
+    },
+    {
+     "score": "1:1",
+     "prob": 7.6
+    },
+    {
+     "score": "2:2",
+     "prob": 7.4
+    },
+    {
+     "score": "2:3",
+     "prob": 6.7
+    },
+    {
+     "score": "0:2",
+     "prob": 6.2
+    }
+   ],
+   "headline": {
+    "score": "1:3",
+    "prob": 7.9
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 2.9
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 7.6
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 10.3
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.827,
+   "rq_best_odds": 2.0,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "低",
+    "pick_mode": "prob",
+    "div_pp": 5.5,
+    "warns": [],
+    "odds": {
+     "W": 2.0,
+     "D": 3.9,
+     "L": 2.61
+    },
+    "market": {
+     "W": 43.9,
+     "D": 22.5,
+     "L": 33.6
+    },
+    "model": {
+     "W": 39.7,
+     "D": 21.2,
+     "L": 39.2
+    },
+    "calibrated": {
+     "W": 41.4,
+     "D": 22.9,
+     "L": 35.7
+    },
+    "ev": {
+     "W": 0.827,
+     "D": 0.893,
+     "L": 0.933
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.827,
+     "odds": 2.0,
+     "prob": 41.4
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.933,
+     "odds": 2.61
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 18.54,
+    "market7": 9.16,
+    "cal6": 15.44,
+    "cal7": 7.89,
+    "p_eq6": 7.55,
+    "odd6": 8.5,
+    "odd7": 8.7,
+    "ev6": 0.642,
+    "ev7": 0.686,
+    "lam_mkt": 3.74,
+    "level": "中",
+    "overround": 1.255,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 40.3,
+    "level": "中",
+    "market_top": "客胜",
+    "market_top_prob": 55.2,
+    "div_pp": 5.1,
+    "abs_handicap": 1,
+    "lam_sum": 3.78,
+    "entropy": 0.998,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 22.7,
+     "draw": 35.6,
+     "away": 41.7
+    },
+    "ft": {
+     "home": 24.2,
+     "draw": 19.0,
+     "away": 56.7
+    },
+    "cells": {
+     "主/主": 12.9,
+     "主/平": 4.9,
+     "主/客": 4.8,
+     "平/主": 8.7,
+     "平/平": 9.2,
+     "平/客": 17.7,
+     "客/主": 2.6,
+     "客/平": 4.9,
+     "客/客": 34.2
+    },
+    "top": [
+     [
+      "客/客",
+      34.2
+     ],
+     [
+      "平/客",
+      17.7
+     ],
+     [
+      "主/主",
+      12.9
+     ]
+    ],
+    "top2_cover": 51.9,
+    "alt": [
+     "平/客",
+     17.7
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 57.0,
+      "dist": [
+       57.0,
+       21.6,
+       21.3
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 49.8,
+      "dist": [
+       24.4,
+       25.7,
+       49.8
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 82.0,
+      "dist": [
+       6.2,
+       11.8,
+       82.0
+      ]
+     }
+    }
+   },
+   "upset_prob": 40.3,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "3.71",
+    "平": "4.15",
+    "负": "1.59"
+   }
+  },
+  {
+   "id": "周日017",
+   "home": "帕尔马",
+   "away": "佛罗伦萨",
+   "league": "意甲",
+   "lam_home": 0.762,
+   "lam_away": 1.624,
+   "lam_total": 2.386,
+   "top_score": "0:1",
+   "top_prob": 17.2,
+   "stars": 5,
+   "prob_home": 6.1,
+   "prob_draw": 27.2,
+   "prob_away": 66.7,
+   "top_scores": [
+    {
+     "score": "0:1",
+     "prob": 17.2
+    },
+    {
+     "score": "0:2",
+     "prob": 14.0
+    },
+    {
+     "score": "1:1",
+     "prob": 12.6
+    },
+    {
+     "score": "1:2",
+     "prob": 10.7
+    },
+    {
+     "score": "0:0",
+     "prob": 10.2
+    },
+    {
+     "score": "0:3",
+     "prob": 7.6
+    }
+   ],
+   "headline": {
+    "score": "1:2",
+    "prob": 11.7
+   },
+   "quad_top": {
+    "home": {
+     "score": "1:0",
+     "prob": 2.5
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 12.6
+    },
+    "away": {
+     "score": "0:1",
+     "prob": 17.2
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.983,
+   "rq_best_odds": 2.17,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "中",
+    "pick_mode": "prob",
+    "div_pp": 14.1,
+    "warns": [],
+    "odds": {
+     "W": 2.17,
+     "D": 3.4,
+     "L": 2.6
+    },
+    "market": {
+     "W": 40.4,
+     "D": 25.8,
+     "L": 33.8
+    },
+    "model": {
+     "W": 54.6,
+     "D": 23.9,
+     "L": 21.5
+    },
+    "calibrated": {
+     "W": 45.3,
+     "D": 25.8,
+     "L": 28.9
+    },
+    "ev": {
+     "W": 0.983,
+     "D": 0.879,
+     "L": 0.75
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.983,
+     "odds": 2.17,
+     "prob": 45.3
+    },
+    "value": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.983,
+     "odds": 2.17
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 8.94,
+    "market7": 3.62,
+    "cal6": 6.64,
+    "cal7": 2.4,
+    "p_eq6": 4.24,
+    "odd6": 15.0,
+    "odd7": 22.0,
+    "ev6": 0.636,
+    "ev7": 0.528,
+    "lam_mkt": 2.99,
+    "level": "低",
+    "overround": 1.255,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 46.9,
+    "level": "中",
+    "market_top": "客胜",
+    "market_top_prob": 58.9,
+    "div_pp": -13.5,
+    "abs_handicap": 1,
+    "lam_sum": 2.36,
+    "entropy": 0.959,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 14.7,
+     "draw": 48.2,
+     "away": 37.2
+    },
+    "ft": {
+     "home": 17.4,
+     "draw": 24.6,
+     "away": 58.0
+    },
+    "cells": {
+     "主/主": 8.2,
+     "主/平": 3.9,
+     "主/客": 2.6,
+     "平/主": 8.2,
+     "平/平": 16.8,
+     "平/客": 23.2,
+     "客/主": 1.0,
+     "客/平": 3.9,
+     "客/客": 32.2
+    },
+    "top": [
+     [
+      "客/客",
+      32.2
+     ],
+     [
+      "平/客",
+      23.2
+     ],
+     [
+      "平/平",
+      16.8
+     ]
+    ],
+    "top2_cover": 55.4,
+    "alt": [
+     "平/客",
+     23.2
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 55.9,
+      "dist": [
+       55.9,
+       26.7,
+       17.4
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 48.1,
+      "dist": [
+       17.0,
+       34.9,
+       48.1
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 86.8,
+      "dist": [
+       2.7,
+       10.6,
+       86.8
+      ]
+     }
+    }
+   },
+   "upset_prob": 46.9,
+   "upset_level": "中",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "4.8",
+    "平": "3.85",
+    "负": "1.49"
+   }
+  },
+  {
+   "id": "周日018",
+   "home": "水晶宫",
+   "away": "曼联",
+   "league": "英超",
+   "lam_home": 1.498,
+   "lam_away": 1.779,
+   "lam_total": 3.277,
+   "top_score": "1:1",
+   "top_prob": 12.5,
+   "stars": 2,
+   "prob_home": 24.2,
+   "prob_draw": 28.5,
+   "prob_away": 47.2,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 12.5
+    },
+    {
+     "score": "1:2",
+     "prob": 9.6
+    },
+    {
+     "score": "2:2",
+     "prob": 8.4
+    },
+    {
+     "score": "0:1",
+     "prob": 7.1
+    },
+    {
+     "score": "0:2",
+     "prob": 6.4
+    },
+    {
+     "score": "1:3",
+     "prob": 5.7
+    }
+   ],
+   "headline": {
+    "score": "0:1",
+    "prob": 7.8
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 5.6
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 12.5
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 9.6
+    }
+   },
+   "rq_handicap": "+1",
+   "rq_best_pick": "让球胜",
+   "rq_best_ev": 0.869,
+   "rq_best_odds": 1.6,
+   "rq": {
+    "handicap": "+1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 3.5,
+    "warns": [],
+    "odds": {
+     "W": 1.6,
+     "D": 3.9,
+     "L": 3.87
+    },
+    "market": {
+     "W": 54.8,
+     "D": 22.5,
+     "L": 22.7
+    },
+    "model": {
+     "W": 58.3,
+     "D": 19.6,
+     "L": 22.1
+    },
+    "calibrated": {
+     "W": 54.3,
+     "D": 22.3,
+     "L": 23.4
+    },
+    "ev": {
+     "W": 0.869,
+     "D": 0.87,
+     "L": 0.905
+    },
+    "best": {
+     "pick": "让球胜",
+     "key": "W",
+     "ev": 0.869,
+     "odds": 1.6,
+     "prob": 54.3
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.905,
+     "odds": 3.87
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 11.63,
+    "market7": 4.99,
+    "cal6": 9.0,
+    "cal7": 3.61,
+    "p_eq6": 5.39,
+    "odd6": 12.0,
+    "odd7": 16.0,
+    "ev6": 0.646,
+    "ev7": 0.578,
+    "lam_mkt": 3.28,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 54.6,
+    "level": "高",
+    "market_top": "客胜",
+    "market_top_prob": 44.6,
+    "div_pp": -2.9,
+    "abs_handicap": 1,
+    "lam_sum": 3.42,
+    "entropy": 1.069,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 26.1,
+     "draw": 41.2,
+     "away": 32.7
+    },
+    "ft": {
+     "home": 32.6,
+     "draw": 22.9,
+     "away": 44.4
+    },
+    "cells": {
+     "主/主": 17.4,
+     "主/平": 5.2,
+     "主/客": 3.5,
+     "平/主": 12.5,
+     "平/平": 12.5,
+     "平/客": 16.2,
+     "客/主": 2.7,
+     "客/平": 5.2,
+     "客/客": 24.8
+    },
+    "top": [
+     [
+      "客/客",
+      24.8
+     ],
+     [
+      "主/主",
+      17.4
+     ],
+     [
+      "平/客",
+      16.2
+     ]
+    ],
+    "top2_cover": 42.2,
+    "alt": [
+     "主/主",
+     17.4
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 66.8,
+      "dist": [
+       66.8,
+       19.9,
+       13.3
+      ]
+     },
+     "draw": {
+      "ft": "客胜",
+      "p": 39.4,
+      "dist": [
+       30.3,
+       30.3,
+       39.4
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 75.7,
+      "dist": [
+       8.4,
+       15.9,
+       75.7
+      ]
+     }
+    }
+   },
+   "upset_prob": 54.6,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "2.89",
+    "平": "3.5",
+    "负": "1.97"
+   }
+  },
+  {
+   "id": "周日019",
+   "home": "那不勒斯",
+   "away": "AC米兰",
+   "league": "意甲",
+   "lam_home": 1.665,
+   "lam_away": 1.403,
+   "lam_total": 3.068,
+   "top_score": "1:1",
+   "top_prob": 12.5,
+   "stars": 1,
+   "prob_home": 42.7,
+   "prob_draw": 27.0,
+   "prob_away": 30.3,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 12.5
+    },
+    {
+     "score": "2:1",
+     "prob": 9.1
+    },
+    {
+     "score": "1:0",
+     "prob": 7.4
+    },
+    {
+     "score": "2:2",
+     "prob": 7.3
+    },
+    {
+     "score": "1:2",
+     "prob": 7.2
+    },
+    {
+     "score": "2:0",
+     "prob": 6.1
+    }
+   ],
+   "headline": {
+    "score": "2:1",
+    "prob": 10.7
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 9.1
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 12.5
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 7.2
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.888,
+   "rq_best_odds": 1.56,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 6.4,
+    "warns": [],
+    "odds": {
+     "W": 4.35,
+     "D": 3.75,
+     "L": 1.56
+    },
+    "market": {
+     "W": 20.2,
+     "D": 23.4,
+     "L": 56.4
+    },
+    "model": {
+     "W": 17.8,
+     "D": 19.4,
+     "L": 62.8
+    },
+    "calibrated": {
+     "W": 20.3,
+     "D": 22.7,
+     "L": 56.9
+    },
+    "ev": {
+     "W": 0.885,
+     "D": 0.852,
+     "L": 0.888
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.888,
+     "odds": 1.56,
+     "prob": 56.9
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.888,
+     "odds": 1.56
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 8.46,
+    "market7": 3.47,
+    "cal6": 6.24,
+    "cal7": 2.27,
+    "p_eq6": 3.97,
+    "odd6": 16.0,
+    "odd7": 23.0,
+    "ev6": 0.635,
+    "ev7": 0.522,
+    "lam_mkt": 2.95,
+    "level": "低",
+    "overround": 1.253,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 58.4,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 42.7,
+    "div_pp": -5.4,
+    "abs_handicap": 1,
+    "lam_sum": 3.04,
+    "entropy": 1.079,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 31.8,
+     "draw": 42.8,
+     "away": 25.4
+    },
+    "ft": {
+     "home": 43.8,
+     "draw": 23.8,
+     "away": 32.4
+    },
+    "cells": {
+     "主/主": 24.1,
+     "主/平": 5.1,
+     "主/客": 2.5,
+     "平/主": 16.5,
+     "平/平": 13.5,
+     "平/客": 12.8,
+     "客/主": 3.2,
+     "客/平": 5.1,
+     "客/客": 17.1
+    },
+    "top": [
+     [
+      "主/主",
+      24.1
+     ],
+     [
+      "客/客",
+      17.1
+     ],
+     [
+      "平/主",
+      16.5
+     ]
+    ],
+    "top2_cover": 41.2,
+    "alt": [
+     "客/客",
+     17.1
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 75.9,
+      "dist": [
+       75.9,
+       16.2,
+       8.0
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 38.6,
+      "dist": [
+       38.6,
+       31.6,
+       29.9
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 67.3,
+      "dist": [
+       12.5,
+       20.2,
+       67.3
+      ]
+     }
+    }
+   },
+   "upset_prob": 58.4,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "2.06",
+    "平": "3.25",
+    "负": "2.9"
+   }
+  },
+  {
+   "id": "周日020",
+   "home": "里昂",
+   "away": "马赛",
+   "league": "法甲",
+   "lam_home": 1.913,
+   "lam_away": 1.467,
+   "lam_total": 3.38,
+   "top_score": "1:1",
+   "top_prob": 11.7,
+   "stars": 3,
+   "prob_home": 51.2,
+   "prob_draw": 26.6,
+   "prob_away": 22.2,
+   "top_scores": [
+    {
+     "score": "1:1",
+     "prob": 11.7
+    },
+    {
+     "score": "2:1",
+     "prob": 10.0
+    },
+    {
+     "score": "2:2",
+     "prob": 8.2
+    },
+    {
+     "score": "1:0",
+     "prob": 6.8
+    },
+    {
+     "score": "2:0",
+     "prob": 6.5
+    },
+    {
+     "score": "3:1",
+     "prob": 6.4
+    }
+   ],
+   "headline": {
+    "score": "2:1",
+    "prob": 11.3
+   },
+   "quad_top": {
+    "home": {
+     "score": "2:1",
+     "prob": 10.0
+    },
+    "draw": {
+     "score": "1:1",
+     "prob": 11.7
+    },
+    "away": {
+     "score": "1:2",
+     "prob": 5.5
+    }
+   },
+   "rq_handicap": "-1",
+   "rq_best_pick": "让球负",
+   "rq_best_ev": 0.912,
+   "rq_best_odds": 1.68,
+   "rq": {
+    "handicap": "-1",
+    "abs": 1,
+    "conf": "高",
+    "pick_mode": "prob",
+    "div_pp": 9.3,
+    "warns": [],
+    "odds": {
+     "W": 3.7,
+     "D": 3.65,
+     "L": 1.68
+    },
+    "market": {
+     "W": 23.7,
+     "D": 24.0,
+     "L": 52.2
+    },
+    "model": {
+     "W": 19.5,
+     "D": 18.9,
+     "L": 61.6
+    },
+    "calibrated": {
+     "W": 22.9,
+     "D": 22.8,
+     "L": 54.3
+    },
+    "ev": {
+     "W": 0.847,
+     "D": 0.833,
+     "L": 0.912
+    },
+    "best": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.912,
+     "odds": 1.68,
+     "prob": 54.3
+    },
+    "value": {
+     "pick": "让球负",
+     "key": "L",
+     "ev": 0.912,
+     "odds": 1.68
+    },
+    "n_samples": 6636
+   },
+   "big": {
+    "market6": 8.45,
+    "market7": 3.47,
+    "cal6": 6.23,
+    "cal7": 2.27,
+    "p_eq6": 3.96,
+    "odd6": 16.0,
+    "odd7": 23.0,
+    "ev6": 0.634,
+    "ev7": 0.522,
+    "lam_mkt": 2.91,
+    "level": "低",
+    "overround": 1.254,
+    "n_samples": 2212
+   },
+   "upset": {
+    "prob": 54.8,
+    "level": "高",
+    "market_top": "主胜",
+    "market_top_prob": 46.9,
+    "div_pp": -8.5,
+    "abs_handicap": 1,
+    "lam_sum": 3.36,
+    "entropy": 1.059,
+    "base_rate": 47.7,
+    "n_samples": 6146
+   },
+   "htft": {
+    "half": {
+     "home": 35.1,
+     "draw": 40.3,
+     "away": 24.6
+    },
+    "ft": {
+     "home": 48.1,
+     "draw": 22.2,
+     "away": 29.7
+    },
+    "cells": {
+     "主/主": 27.3,
+     "主/平": 5.1,
+     "主/客": 2.6,
+     "平/主": 17.0,
+     "平/平": 11.9,
+     "平/客": 11.3,
+     "客/主": 3.7,
+     "客/平": 5.1,
+     "客/客": 15.7
+    },
+    "top": [
+     [
+      "主/主",
+      27.3
+     ],
+     [
+      "平/主",
+      17.0
+     ],
+     [
+      "客/客",
+      15.7
+     ]
+    ],
+    "top2_cover": 44.4,
+    "alt": [
+     "平/主",
+     17.0
+    ],
+    "cond": {
+     "home": {
+      "ft": "主胜",
+      "p": 77.9,
+      "dist": [
+       77.9,
+       14.6,
+       7.4
+      ]
+     },
+     "draw": {
+      "ft": "主胜",
+      "p": 42.3,
+      "dist": [
+       42.3,
+       29.5,
+       28.1
+      ]
+     },
+     "away": {
+      "ft": "客胜",
+      "p": 63.9,
+      "dist": [
+       15.2,
+       20.8,
+       63.9
+      ]
+     }
+    }
+   },
+   "upset_prob": 54.8,
+   "upset_level": "高",
+   "cold": false,
+   "data_n": {
+    "home": 25,
+    "away": 25
+   },
+   "odds": {
+    "胜": "1.87",
+    "平": "3.35",
+    "负": "3.27"
+   }
+  }
+ ]
+}
