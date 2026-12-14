@@ -37,13 +37,13 @@
  },
  "hedge": {
   "weights": {
-   "model": 0.3701,
-   "market": 0.6299
+   "model": 0.3698,
+   "market": 0.6302
   },
   "losses": {
-   "model": 1.07062,
-   "market": 0.98198,
-   "blend": 0.98196,
+   "model": 1.06951,
+   "market": 0.98067,
+   "blend": 0.98068,
    "n": 500
   },
   "w": 0.7,
@@ -54,32 +54,32 @@
  "kalman": {
   "n_teams": 659,
   "applied": true,
-  "mods_non_neutral": 19
+  "mods_non_neutral": 5
  },
  "clv": null,
  "drift": {
   "baseline": "2026-09-14T16:46:37.940980",
-  "n_samples": 4230,
+  "n_samples": 4235,
   "drift_detected": true,
   "flags": [
    "league_baselines"
   ],
   "detail": {
    "global_goals": {
-    "psi": 0.0025,
-    "ks": 0.0151,
+    "psi": 0.0026,
+    "ks": 0.0154,
     "drift_detected": false,
     "level": "✅ 稳定"
    },
    "home_away_ratio": {
-    "psi": 0.0354,
-    "ks": 0.0775,
+    "psi": 0.036,
+    "ks": 0.0778,
     "drift_detected": false,
     "level": "✅ 稳定"
    },
    "league_baselines": {
-    "mean_delta_pct": 8.23,
-    "std_delta_pct": 18.45,
+    "mean_delta_pct": 8.22,
+    "std_delta_pct": 18.46,
     "top3_changed": [
      [
       "亚冠精英",
@@ -99,18 +99,8 @@
    }
   }
  },
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "history": [
-  {
-   "date": "2026-10-12",
-   "applied": {
-    "BRIER_OPT": true,
-    "HEDGE_ENSEMBLE": false,
-    "KALMAN_STRENGTH": true,
-    "CLV_TRACK": true,
-    "DRIFT_MONITOR": true
-   }
-  },
   {
    "date": "2026-10-13",
    "applied": {
@@ -693,6 +683,16 @@
   },
   {
    "date": "2026-12-13",
+   "applied": {
+    "BRIER_OPT": true,
+    "HEDGE_ENSEMBLE": false,
+    "KALMAN_STRENGTH": true,
+    "CLV_TRACK": true,
+    "DRIFT_MONITOR": true
+   }
+  },
+  {
+   "date": "2026-12-14",
    "applied": {
     "BRIER_OPT": true,
     "HEDGE_ENSEMBLE": false,
