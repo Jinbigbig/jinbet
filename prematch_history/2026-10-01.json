@@ -1,0 +1,73 @@
+{
+ "apply": false,
+ "date": "2026-10-01",
+ "features": {
+  "apply": false,
+  "coverage": {
+   "inj": 0,
+   "intel": 0,
+   "lineup": 0,
+   "referee": 0,
+   "weather": 0
+  },
+  "date": "2026-10-01",
+  "matches": [
+   {
+    "away": "圣路易城",
+    "home": "纽约红牛",
+    "id": "",
+    "inj": {
+     "away": {
+      "doubt": 0,
+      "doubt_names": [],
+      "out": 0,
+      "out_names": [],
+      "src": []
+     },
+     "home": {
+      "doubt": 0,
+      "doubt_names": [],
+      "out": 0,
+      "out_names": [],
+      "src": []
+     }
+    },
+    "intel": {
+     "injury_news": 0,
+     "n": 0
+    },
+    "lam_adjust": null,
+    "league": "美职",
+    "lineup": {
+     "available": false,
+     "away_doubt": 0,
+     "away_out": 0,
+     "away_susp": 0,
+     "away_xi": 0,
+     "home_doubt": 0,
+     "home_out": 0,
+     "home_susp": 0,
+     "home_xi": 0
+    },
+    "referee_hits": 0,
+    "weather": {
+     "available": false,
+     "city": null,
+     "grade": null,
+     "pop": null,
+     "rain": null,
+     "t_max": null,
+     "t_min": null,
+     "wind": null
+    }
+   }
+  ],
+  "n": 1
+ },
+ "generated": "2026-12-10 14:12",
+ "n": 1,
+ "raw": {
+  "_note": "从历史报告 HTML 回溯的伤停/天气；阵容/情报/裁判无结构化历史存档",
+  "_source": "backfill:report-html"
+ }
+}
