@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026-12-16 竞彩足球深度分析报告</title>
+<style>
+:root {
+  --bg: #f0f2f5; --bg2: #ffffff; --ink: #1a1a2e; --muted: #6c757d;
+  --rule: #dee2e6; --accent: #e63946; --accent2: #2a9d8f; --accent3: #f4a261;
+  --win: #2a9d8f; --draw: #f4a261; --loss: #e63946;
+  --home: #457b9d; --away: #e76f51; --text-muted: #6c757d;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100vh;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff; padding: 3rem 0 2.5rem; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top:0;left:0;right:0;bottom:0;
+  background: radial-gradient(circle at 20% 50%, rgba(230,57,70,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 50%, rgba(42,157,143,0.15) 0%, transparent 50%);
+}
+.hero .container { position: relative; z-index: 1; }
+.hero h1 { font-weight: 700; font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.hero .subtitle { font-size: 1.05rem; color: rgba(255,255,255,0.7); margin-bottom: 0.25rem; }
+.hero .disclaimer { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 1rem; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; display: inline-block; }
+h2 { font-weight: 700; font-size: 1.5rem; margin: 2.5rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--accent); display: inline-block; }
+h3 { font-weight: 700; font-size: 1.15rem; margin: 1.5rem 0 0.75rem; color: var(--ink); }
+h4 { font-size: 0.9rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 1rem 0 0.5rem; }
+.rank-tag { font-size: 0.55em; color: var(--text-muted); vertical-align: sub; margin-left: 2px; opacity: 0.7; }
+.card { background: var(--bg2); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); border: 1px solid var(--rule); }
+.card-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--rule); }
+.card-header .match-id { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.8rem; color: var(--muted); background: var(--bg); padding: 0.2rem 0.6rem; border-radius: 4px; }
+.card-header .match-league { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.card-header .match-time { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.85rem; color: var(--muted); }
+.match-teams { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 1rem 0; font-size: 1.4rem; font-weight: 700; }
+.match-teams .vs { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.9rem; color: var(--muted); background: var(--bg); padding: 0.3rem 0.8rem; border-radius: 20px; }
+.match-teams .home { color: var(--home); }
+.match-teams .away { color: var(--away); }
+.odds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0; }
+.odds-item { text-align: center; padding: 0.75rem 0.5rem; background: var(--bg); border-radius: 8px; }
+.odds-item .label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
+.odds-item .value { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 1.3rem; font-weight: 700; }
+.odds-item .value.win { color: var(--win); } .odds-item .value.draw { color: var(--draw); } .odds-item .value.loss { color: var(--loss); }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.insight-card { background: var(--bg); padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--accent); }
+.insight-card .insight-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+.insight-card .insight-value { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.prediction { background: linear-gradient(135deg, rgba(42,157,143,0.08), rgba(42,157,143,0.02)); border: 1px solid rgba(42,157,143,0.2); border-radius: 10px; padding: 1rem 1.25rem; margin-top: 1rem; }
+.prediction .pred-title { font-size: 0.8rem; font-weight: 600; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+.prediction .pred-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.3rem 0; }
+.prediction .pred-label { font-size: 0.8rem; color: var(--muted); }
+.prediction .pred-value { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 1.1rem; font-weight: 700; color: var(--accent2); }
+.prediction .pred-score { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 1.3rem; font-weight: 700; color: var(--accent); background: rgba(230,57,70,0.08); padding: 0.2rem 0.8rem; border-radius: 6px; border: 1px solid rgba(230,57,70,0.2); }
+.warning { background: rgba(244,162,97,0.1); border: 1px solid rgba(244,162,97,0.3); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0; font-size: 0.85rem; color: #d35400; }
+.warning strong { color: #e67e22; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 8px; border: 1px solid var(--rule); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+thead th { background: var(--bg); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0.6rem 0.75rem; text-align: left; border-bottom: 2px solid var(--rule); position: sticky; top: 0; z-index: 1; }
+tbody td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(0,0,0,0.02); }
+td .tag { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+.tag-green { background: rgba(42,157,143,0.12); color: var(--win); }
+.tag-red { background: rgba(230,57,70,0.1); color: var(--loss); }
+.tag-yellow { background: rgba(244,162,97,0.12); color: var(--draw); }
+.tag-blue { background: rgba(69,123,157,0.1); color: var(--home); }
+.history-table { font-size: 0.82rem; }
+.history-table td { padding: 0.4rem 0.6rem; }
+.form-row { display: flex; gap: 0.35rem; align-items: center; }
+.form-dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: #fff; }
+.form-dot.w { background: var(--win); } .form-dot.d { background: var(--draw); } .form-dot.l { background: var(--loss); }
+.conf-bar { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent3)); border-radius: 4px; }
+.bar-label { font-size: 0.8rem; color: var(--muted); min-width: 60px; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.summary-card { background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+.summary-card .s-match { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.league-overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.league-card { background: var(--bg2); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; }
+.calibration-box { background: var(--bg2); border-radius: 10px; padding: 1.25rem; border: 1px solid var(--rule); margin: 1rem 0; }
+.cal-item { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--rule); font-size: 0.85rem; }
+.cal-item:last-child { border-bottom: none; }
+.parlay-section { margin: 1rem 0; }
+.parlay-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.parlay-table th { background: var(--bg); padding: 0.6rem 0.75rem; text-align: left; font-weight: 600; }
+.parlay-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--rule); }
+.parlay-table tr.parlay-confident { background: rgba(46,204,113,0.1); }
+.parlay-table tr.parlay-upset { background: rgba(230,126,34,0.1); }
+.parlay-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; padding: 0.5rem; background: var(--bg); border-radius: 6px; }
+.footer { background: var(--bg2); border-top: 1px solid var(--rule); padding: 2rem 0; margin-top: 3rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+.chart-container { width: 100%; height: 400px; margin: 1rem 0; }
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.5rem; }
+  .match-teams { font-size: 1.1rem; gap: 0.75rem; }
+  .odds-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .container { padding: 0 1rem; }
+}
+</style>
+<style>
+  .match-teams .team-rank { display: block; font-size: 0.62rem; font-weight: 400; line-height: 1.1;
+    color: var(--muted, #7a8ba0); margin-top: 0.18rem; text-align: right; opacity: 0.9; bottom: auto; }
+  /* 开赛时间：紧跟在日期之后，弱化处理，不与日期争夺视觉权重 */
+  .card-header .kickoff, .match-time .kickoff {
+    display: inline-block; margin-left: 0.32rem; padding: 0.02rem 0.34rem; border-radius: 0.28rem;
+    background: rgba(47,125,224,0.14); color: var(--accent, #2f7de0); font-weight: 600;
+    font-size: 0.72rem; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .league-tbl { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:0.35rem; }
+  .league-tbl th, .league-tbl td { border-bottom:1px solid rgba(128,128,128,0.22); padding:0.3rem 0.45rem; text-align:left; white-space:nowrap; }
+  .league-tbl th { color:var(--muted,#7a8ba0); font-weight:600; font-size:0.72rem; }
+  .league-note { font-size:0.76rem; color:var(--muted,#7a8ba0); margin:0.45rem 0 0; line-height:1.55; }
+  .league-tbl.standings { display:block; overflow-x:auto; }
+  .league-tbl.standings td:nth-child(2) { white-space:nowrap; }
+  .league-tbl.standings tr.zone-eu td { background:rgba(46,160,67,0.13); }
+  .league-tbl.standings tr.zone-rel td { background:rgba(220,60,60,0.12); }
+  .league-tbl.standings td.pts { font-weight:700; }
+  .league-impact { margin-top:0; }
+  .league-impact .impact-title { font-size:0.74rem; font-weight:700; color:var(--muted,#7a8ba0); margin-bottom:0.3rem; }
+  .league-impact .impact-row { font-size:0.8rem; line-height:1.75; }
+  .league-impact .impact-row b { color:var(--accent,#2f7de0); }
+  .league-src { font-size:0.72rem; color:var(--muted,#7a8ba0); margin-bottom:0.4rem; }
+  .h4-sub { font-weight:400; font-size:0.78rem; color:var(--muted,#7a8ba0); }
+  /* ---------- 表格对齐统一：列名与数据一律水平居中 ----------
+     基线 CSS 里 thead th 是 text-align:left，数字列只有零星 inline 居中，
+     左对齐会在窄列右侧留下大块空白、各表观感不一致。
+     下面三条同选择器覆盖 + 类选择器提权，压过 .league-tbl / .parlay-table 的 left。
+     唯一的例外是长文本列（说明/理由/逐腿明细），居中会把一句话拆成居中碎行，
+     用 .cell-left 显式保持左对齐。 */
+  table th, table td { text-align: center; }
+  /* 表头不折行：只给窄列的串关表与积分榜，其余表（如 4.2 十一列）
+     保留可折行，否则整表会被表头撑宽、桌面端出现横向滚动条 */
+  .parlay-table th, .league-tbl th { white-space: nowrap; }
+  .league-tbl th, .league-tbl td { text-align: center; }
+  .parlay-table th, .parlay-table td { text-align: center; }
+  table th.cell-left, table td.cell-left { text-align: left; }
+  table td.num, table th.num { font-family:monospace; font-variant-numeric:tabular-nums; }
+  /* 概率数值统一渲染：同一字形/字号/内边距，仅按可信度分色（高/中/弱） */
+  .pct { display:inline-block; padding:0.06rem 0.32rem; border-radius:3px;
+    font-family:monospace; font-size:0.72rem; font-weight:600; line-height:1.35;
+    white-space:nowrap; letter-spacing:0; }
+  .pct-hi  { background:rgba(42,157,143,0.14); color:var(--win,#2a9d8f); }
+  .pct-mid { background:rgba(244,162,97,0.16); color:var(--draw,#e76f51); }
+  .pct-lo  { background:rgba(128,128,128,0.10); color:var(--muted,#7a8ba0); }
+  /* 今日两榜：列宽按内容分配，与「前日回顾」表的疏密保持一致（编号列不吞富余宽度）；
+     窄屏交回自动布局，避免百分比列把文字压成竖排 */
+  @media (min-width: 760px) {
+    .pick-tbl th:nth-child(1) { width:15%; }
+    .pick-tbl th:nth-child(2) { width:21%; }
+    .pick-tbl th:nth-child(3) { width:10%; }
+    .pick-tbl th:nth-child(4) { width:19%; }
+    .pick-tbl th:nth-child(5) { width:9%; }
+    .pick-tbl th:nth-child(6) { width:10%; }
+    .pick-tbl th:nth-child(7) { width:7%; }
+    .pick-tbl th:nth-child(8) { width:9%; }
+    .pick-tbl.bold-tbl th:nth-child(3) { width:17%; }
+    .pick-tbl.bold-tbl th:nth-child(4) { width:19%; }
+    .pick-tbl.bold-tbl th:nth-child(5) { width:19%; }
+    .pick-tbl.bold-tbl th:nth-child(6) { width:7%; }
+  }
+  /* 无交锋记录时的替代块：两队各自在本赛事的近期战绩，桌面双栏 / 窄屏单栏 */
+  .form-note { font-size:0.8rem; color:var(--muted,#7a8ba0); margin:0.2rem 0 0.4rem; line-height:1.6; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-top:0.3rem; }
+  .form-block { min-width:0; }
+  .form-title { font-size:0.8rem; font-weight:700; color:var(--accent,#2f7de0); margin-bottom:0.25rem; }
+  .form-tbl { width:100%; font-size:0.78rem; }
+  .form-tbl td, .form-tbl th { padding:0.26rem 0.3rem; }
+  .form-empty { font-size:0.78rem; color:var(--muted,#7a8ba0); margin:0.2rem 0 0; }
+  @media (max-width: 640px) {
+    /* 1fr 的 min-content 下限会让 4 列战绩表把卡片撑破 */
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .form-block { overflow-x: auto; }
+    .form-tbl th, .form-tbl td { padding: 0.2rem 0.2rem; font-size: 0.72rem; }
+    /* 移动端表格宽度按内容（max-content）而定，不再被容器压成逐字竖排；
+       4~5 列的表仍撑满容器不滚动，列多的表才出现横滑；min-width:100% 让窄表不缩成一条 */
+    .table-wrap > table { width: max-content; min-width: 100%; white-space: nowrap; }
+    .table-wrap > table th, .table-wrap > table td {
+      padding: 0.18rem 0.3rem; font-size: 0.72rem; }
+    .table-wrap td.cell-left, .table-wrap th.cell-left { white-space: normal; }
+    /* 跨列的分组标题行（「第2档（其余高置信场次）」）必须能折行，否则被 nowrap 裁掉半句 */
+    .table-wrap > table td[colspan], .table-wrap > table th[colspan] { white-space: normal; }
+    /* 串关表不在 .table-wrap 内，5 列 + 长组合文本在 360px 下会顶出 8px */
+    .parlay-section { overflow-x: auto; }
+    .parlay-table { font-size: 0.76rem; }
+    .parlay-table th, .parlay-table td { padding: 0.4rem 0.42rem; }
+  }
+  /* 形势分析：三种结果改为对齐的三列小卡，避免半宽栏里内联折行错落 */
+  .sit-block { margin:0.15rem 0 0.45rem; padding:0.1rem 0 0.15rem 0.5rem;
+    border-left:2px solid rgba(52,122,252,0.35); }
+  .sit-row { font-size:0.76rem; line-height:1.65; }
+  .sit-side { margin-bottom:0.42rem; }
+  .sit-side:last-of-type { margin-bottom:0.18rem; }
+  .sit-side-h { display:flex; align-items:baseline; flex-wrap:wrap; gap:0.2rem 0.45rem;
+    font-size:0.76rem; line-height:1.5; }
+  .sit-team { font-weight:700; color:var(--accent,#2f7de0); }
+  .sit-now { color:var(--muted,#7a8ba0); }
+  .sit-row .sit-team { margin-right:0.3rem; }
+  .sit-row .sit-now { margin-right:0.4rem; }
+  .sit-gap { font-size:0.66rem; padding:0.02rem 0.3rem; border-radius:999px;
+    background:rgba(128,128,128,0.09); color:var(--muted,#7a8ba0); white-space:nowrap;
+    font-variant-numeric:tabular-nums; }
+  .sit-gap.up { color:#1f7a4d; background:rgba(46,160,90,0.13); }
+  .sit-gap.down { color:#a3252f; background:rgba(220,53,69,0.11); }
+  .sit-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0.3rem; margin-top:0.25rem; }
+  .sit-r { min-width:0; display:flex; flex-direction:column; gap:0.01rem;
+    padding:0.2rem 0.32rem; border:1px solid rgba(128,128,128,0.18);
+    border-radius:5px; background:rgba(52,122,252,0.035); }
+  .sit-rl { font-size:0.66rem; color:var(--muted,#7a8ba0); letter-spacing:0.05em; }
+  .sit-rp { font-size:0.78rem; font-weight:700; color:var(--accent3,#e07a2f);
+    font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sit-rr { font-size:0.72rem; line-height:1.3; }
+  .sit-rw { font-size:0.65rem; color:var(--muted,#7a8ba0); line-height:1.25; }
+  .sit-item { display:inline-block; margin-right:0.6rem; }
+  .sit-item b { color:var(--accent3,#e07a2f); }
+  @media (max-width: 640px) {
+    .sit-results { gap:0.2rem; }
+    .sit-r { padding:0.16rem 0.2rem; }
+    .sit-rp { font-size:0.72rem; }
+    .sit-rr { font-size:0.68rem; }
+  }
+  /* 比赛时段天气（Open-Meteo）：适宜淡绿、需留意橙、恶劣红 */
+  .wx-chip { display:inline-block; margin-left:0.45rem; padding:0.06rem 0.42rem;
+    border:1px solid rgba(0,0,0,0.1); border-radius:999px; background:rgba(0,0,0,0.03);
+    font-size:0.72rem; line-height:1.5; color:var(--muted,#7a8ba0); white-space:nowrap; }
+  .wx-chip.wx-ok { color:#1f7a4d; border-color:rgba(46,160,90,0.32); background:rgba(46,160,90,0.13); }
+  .wx-chip.wx-warn { color:#8a5a00; border-color:rgba(200,140,0,0.35); background:rgba(255,193,7,0.13); }
+  .wx-chip.wx-bad { color:#a3252f; border-color:rgba(200,50,60,0.35); background:rgba(220,53,69,0.11); }
+  /* 数据对比：六项核心指标的双向条（左主右客），只留势能差异 */
+  .cmp-list { margin:0.15rem 0 0.35rem; display:grid; gap:0.34rem; }
+  .cmp-item { display:grid; grid-template-columns:3.2rem 1fr 3.2rem; align-items:center;
+    gap:0.45rem; }
+  .cmp-k { grid-column:2; grid-row:1; text-align:center; font-size:0.72rem;
+    color:var(--muted,#7a8ba0); letter-spacing:0.02em; }
+  .cmp-v { font-size:0.8rem; font-variant-numeric:tabular-nums; color:var(--muted,#7a8ba0); }
+  .cmp-v.h { text-align:right; }
+  .cmp-v.a { text-align:left; }
+  .cmp-v.on { font-weight:700; }
+  .cmp-v.h.on { color:var(--home,#457b9d); }
+  .cmp-v.a.on { color:var(--away,#e76f51); }
+  .cmp-track { grid-column:1 / -1; grid-row:2; display:flex; height:7px; border-radius:4px;
+    overflow:hidden; background:rgba(0,0,0,0.05); }
+  .cmp-track i { display:block; height:100%; }
+  .cmp-track .l { background:var(--home,#457b9d); margin-left:auto; }
+  .cmp-track .r { background:var(--away,#e76f51); }
+  .cmp-note { font-size:0.8rem; line-height:1.7; color:var(--ink,#1a1a2e); margin:0.15rem 0 0.35rem; }
+  /* 进球时段：六段热力条，深浅表示占比 */
+  .gd-list { margin:0.15rem 0 0.3rem; display:grid; gap:0.26rem; }
+  .gd-row { display:grid; grid-template-columns:4.6rem 1fr; align-items:center; gap:0.5rem; }
+  .gd-team { font-size:0.76rem; color:var(--muted,#7a8ba0); text-align:right;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gd-cells { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; }
+  .gd-cell { border-radius:4px; text-align:center; font-size:0.68rem; line-height:1.5;
+    padding:0.14rem 0; font-variant-numeric:tabular-nums; color:var(--ink,#1a1a2e);
+    font-weight:600; }
+  .gd-cell.h { background:rgba(69,123,157,var(--a)); }
+  .gd-cell.a { background:rgba(231,111,81,var(--a)); }
+  .gd-axis { display:grid; grid-template-columns:repeat(6,1fr); gap:2px;
+    font-size:0.66rem; color:var(--muted,#7a8ba0); text-align:center; }
+  .gd-axis span:first-child { text-align:left; }
+  .gd-axis span:last-child { text-align:right; }
+  /* 盘路走势：两队各一条赢盘率，够看出倾向 */
+  .dish-list { margin:0.15rem 0 0.3rem; display:grid; gap:0.3rem; }
+  .dish-row { display:grid; grid-template-columns:6.6rem 1fr; align-items:center; gap:0.5rem; }
+  .dish-team { font-size:0.78rem; color:var(--ink,#1a1a2e); white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .dish-track { display:flex; gap:0.5rem; align-items:center; }
+  .dish-bar { flex:1; height:7px; border-radius:4px; background:rgba(0,0,0,0.05);
+    overflow:hidden; }
+  .dish-bar i { display:block; height:100%; background:var(--home,#457b9d); }
+  .dish-row.away .dish-bar i { background:var(--away,#e76f51); }
+  .dish-v { font-size:0.74rem; color:var(--muted,#7a8ba0); font-variant-numeric:tabular-nums;
+    white-space:nowrap; }
+  /* 子板块：标题与内容同框，避免各段挤在一起看不出分组 */
+  .sub-box { background: var(--bg2, #fff); border: 1px solid var(--rule, #dee2e6);
+    border-radius: 10px; padding: 0.85rem 1rem 0.75rem; margin: 0.9rem 0; }
+  .sub-box > h4 { margin: 0 0 0.6rem; padding-left: 0.5rem;
+    border-left: 3px solid var(--home, #457b9d); }
+  .sub-box > h4 + * { margin-top: 0; }
+  .sub-box > *:last-child { margin-bottom: 0; }
+  /* 窄屏兜底：没有 overflow 的 .table-wrap 会让多列表格把中文压成竖排单字，
+     行高随之暴涨（2026-11-07 实测单卡片 4300px、整页 18 万 px） */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .sub-box .table-wrap { margin-bottom: 0; }
+  /* 比分与方向预测：两行内收完 */
+  .prediction { background: var(--bg2, #fff); border: 1px solid var(--rule, #dee2e6);
+    border-radius: 10px; padding: 0.8rem 1rem 0.85rem; margin: 0.9rem 0; }
+  .prediction .pred-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.55rem; }
+  .prediction .pred-dir { font-size: 0.74rem; font-weight: 600; color: var(--home, #457b9d);
+    background: rgba(69,123,157,0.12); border-radius: 999px; padding: 0.05rem 0.5rem;
+    letter-spacing: 0; text-transform: none; }
+  .prediction .pred-main { display: flex; align-items: center; flex-wrap: wrap;
+    gap: 0.4rem 0.55rem; margin-top: 0.55rem; }
+  .prediction .pred-item { display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--bg, #f0f2f5); border-radius: 8px; padding: 0.28rem 0.6rem; }
+  .prediction .pred-k { font-size: 0.72rem; color: var(--muted, #6c757d); }
+  .prediction .pred-score { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 1.05rem;
+    font-weight: 700; color: var(--ink, #1a1a2e); background: none; border: none;
+    padding: 0; border-radius: 0; }
+  .prediction .pred-score.sm { font-size: 0.9rem; }
+  .prediction .pred-v { font-size: 0.86rem; font-weight: 700; color: var(--ink, #1a1a2e); }
+  .prediction .pred-note { margin-top: 0.45rem; font-size: 0.74rem; color: var(--muted, #6c757d); }
+  .prediction .pred-row { margin: 0.45rem 0 0; }
+  .prediction .pred-value { font-family: inherit; font-size: 0.8rem; font-weight: 600;
+    color: var(--ink, #1a1a2e); }
+  .prediction .pred-label { font-size: 0.74rem; }
+  .prediction .tag { font-size: 0.72rem; }
+  /* 结构化伤停名单：主客各一行，队名左对齐 */
+  .inj-block { margin:0 0 0.5rem; }
+  .inj-row { display:flex; gap:0.5rem; font-size:0.84rem; line-height:1.62; padding:0.12rem 0; }
+  .inj-team { flex:0 0 auto; font-weight:700; color:var(--ink,#1a1a2e); }
+  .inj-list { color:var(--muted,#7a8ba0); min-width:0; }
+  .inj-list b { color:#a3252f; font-weight:700; }
+  .inj-fm { font-style:normal; font-weight:600; font-size:0.72rem; color:var(--accent,#2f7de0);
+    background:rgba(47,125,224,0.09); border-radius:4px; padding:0.02rem 0.28rem;
+    margin-left:0.28rem; vertical-align:1px; }
+  .inj-xi { margin:0.1rem 0 0.18rem; }
+  .inj-xi > summary { cursor:pointer; font-size:0.74rem; color:var(--accent,#2f7de0);
+    list-style:none; padding:0.05rem 0; }
+  .inj-xi > summary::-webkit-details-marker { display:none; }
+  .inj-xi > summary::before { content:'▸ '; }
+  .inj-xi[open] > summary::before { content:'▾ '; }
+  .inj-xi-in { font-size:0.76rem; color:var(--muted,#7a8ba0); line-height:1.7;
+    padding:0.1rem 0 0.15rem 0.6rem; }
+  .inj-src { font-size:0.72rem; color:var(--muted,#7a8ba0); opacity:0.85; margin-top:0.15rem; }
+  /* 赛前情报：公开新闻标题+来源+摘要 */
+  .intel-list { display:flex; flex-direction:column; gap:0.45rem; }
+  .intel-item { font-size:0.84rem; line-height:1.62; }
+  .intel-t { font-size:0.84rem; font-weight:700; line-height:1.6; }
+  .intel-t a { color:var(--ink,#1a1a2e); text-decoration:none; }
+  .intel-t a:hover { color:var(--accent,#2f7de0); text-decoration:underline; }
+  .intel-src { font-size:0.7rem; font-weight:400; color:var(--muted,#7a8ba0);
+               margin-left:0.4rem; opacity:0.85; }
+  .intel-s { font-size:0.79rem; color:var(--muted,#7a8ba0); line-height:1.65; margin-top:0.1rem; }
+  @media (max-width: 640px) {
+    .inj-row { display:block; } .inj-team { display:block; }
+    /* 六段轴标签在窄屏会互相压住，缩字并收紧间距 */
+    .gd-axis { font-size:0.54rem; gap:0; }
+    .gd-cell { font-size:0.62rem; padding:0.12rem 0; }
+    .gd-team { font-size:0.7rem; }
+    .gd-row { grid-template-columns:3.6rem 1fr; gap:0.35rem; }
+    .cmp-item { grid-template-columns:2.9rem 1fr 2.9rem; gap:0.3rem; }
+    .dish-row { grid-template-columns:4.6rem 1fr; gap:0.35rem; }
+    .dish-v { font-size:0.7rem; }
+    /* 窄屏天气 chip 独占一行，避免 nowrap 把卡片撑破 */
+    .wx-chip { flex:1 0 100%; margin-left:0; white-space:normal; }
+    /* 1fr 的 min-content 下限会让三格赔率在 420px 撑破卡片，改用 minmax(0,1fr) */
+    .odds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .insight-grid { grid-template-columns: 1fr; }
+  }
+  .sit-line, .sit-near { font-size:0.74rem; color:var(--muted,#7a8ba0);
+    line-height:1.6; margin-top:0.05rem; }
+  .sit-zone { font-size:0.74rem; color:var(--muted,#7a8ba0); line-height:1.6;
+    margin-bottom:0.35rem; padding-bottom:0.25rem;
+    border-bottom:1px dashed rgba(128,128,128,0.3); }
+  .sit-zone b { color:var(--accent3,#e07a2f); }
+  .sit-note { font-size:0.74rem; color:var(--muted,#7a8ba0); line-height:1.6;
+    margin-bottom:0.35rem; }
+  /* 积分榜板块：卡片占满宽度，内部左右分栏（左=完整积分榜表格，右=形势分析）。
+     榜单仍是完整表格（名次/队名/赛/胜平负/进失/积分全部直读），
+     页面高度靠「并排」而不是「折叠/压缩」来控制。 */
+  /* grid 项默认 min-width:auto，会被内部 520px 保底的积分榜表撑到 556px，撑破窄屏 */
+  .league-overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .league-card { min-width: 0; }
+  .lg-split { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap:0.5rem 1.2rem; align-items:start; margin-top:0.5rem; }
+  .lg-col { min-width:0; }
+  .col-h { font-size:0.72rem; font-weight:700; letter-spacing:0.05em;
+    color:var(--accent,#2f7de0); padding-bottom:0.2rem; margin-bottom:0.3rem;
+    border-bottom:1px solid rgba(52,122,252,0.3); }
+  .std-scroll { overflow-x:auto; }
+  table.std-main { display:table !important; width:100%; margin-top:0; font-size:0.74rem;
+    white-space:nowrap; line-height:1.4; }
+  table.std-main th, table.std-main td { padding:0.2rem 0.38rem; }
+  table.std-main th { font-size:0.68rem; }
+  table.std-main tr.z1 td { background:rgba(46,160,67,0.13); }
+  table.std-main tr.z2 td { background:rgba(224,122,47,0.13); }
+  table.std-main tr.z3 td { opacity:0.62; }
+  table.std-main tr.hi td { background:rgba(52,122,252,0.15); color:var(--accent,#2f7de0);
+    font-weight:700; opacity:1; }
+  table.std-main td.pts { font-weight:700; }
+  .std-legend { font-size:0.7rem; color:var(--muted,#7a8ba0); margin-top:0.3rem; line-height:1.6; }
+  .std-grp { display:grid; grid-template-columns:1fr; gap:0.6rem; }
+  .std-grp-block { min-width:0; padding:0.45rem 0.5rem 0.5rem;
+    border:1px solid rgba(128,128,128,0.16); border-radius:7px;
+    background:rgba(255,255,255,0.32); }
+  .std-grp-block .gname { font-size:0.72rem; font-weight:700; color:var(--ink,#1a1a2e);
+    letter-spacing:0.02em; margin:0.04rem 0 0.3rem; padding-left:0.36rem;
+    border-left:3px solid var(--accent,#e63946); line-height:1.45; }
+  table.std-main tr:first-child th { background:rgba(128,128,128,0.07); }
+  details.std-full { margin-top:0.45rem; }
+  details.std-full > summary { cursor:pointer; font-size:0.74rem; color:var(--accent,#2f7de0); }
+  details.std-full[open] > summary { margin-bottom:0.3rem; }
+  @media (max-width: 900px) { .lg-split { grid-template-columns:1fr; } }
+  @media (max-width: 560px) {
+    table.std-main { font-size:0.68rem; }
+    table.std-main th, table.std-main td { padding:0.14rem 0.18rem; }
+  }
+  /* 历史交锋：汇总行 + 逐场表（对齐网易交锋战绩版式） */
+  .h2h-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0.6rem; margin:0 0 0.6rem; }
+  .h2h-col { background:var(--bg,#f0f2f5); border-radius:8px; padding:0.55rem 0.7rem; }
+  .h2h-col-h { display:flex; align-items:baseline; justify-content:space-between; gap:0.4rem;
+    font-size:0.78rem; font-weight:700; color:var(--ink,#111); }
+  .h2h-col-h span { font-size:0.7rem; font-weight:400; color:var(--muted,#7a8ba0); white-space:nowrap; }
+  .h2h-wdl { font-size:0.78rem; color:var(--muted,#7a8ba0); margin-top:0.12rem; }
+  .h2h-wdl b { font-size:1.05rem; font-variant-numeric:tabular-nums; margin:0 0.08rem; }
+  .h2h-wdl b.w { color:var(--win,#2a9d8f); }
+  .h2h-wdl b.d { color:var(--draw,#f4a261); }
+  .h2h-wdl b.l { color:var(--loss,#e63946); }
+  .h2h-col-sub { font-size:0.72rem; color:var(--muted,#7a8ba0); margin-top:0.1rem; }
+  tr.h2h-grp td { background:rgba(128,128,128,0.10); font-size:0.72rem; font-weight:700;
+    color:var(--muted,#7a8ba0); text-align:left !important; padding:0.25rem 0.45rem !important; }
+  table.h2h-t th, table.h2h-t td { text-align:center; }
+  table.h2h-t th { white-space:nowrap; }
+  table.h2h-t th.lg, table.h2h-t td.lg { text-align:left; }
+  table.h2h-t td:nth-child(2) { color:var(--muted,#7a8ba0); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.h2h-t th:nth-child(3) { width:46%; }
+  table.h2h-t .vs { display:inline-flex; align-items:center; gap:0.45rem; width:100%; }
+  table.h2h-t .vs .th, table.h2h-t .vs .ta {
+    flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  table.h2h-t .vs .th { text-align:right; }
+  table.h2h-t .vs .ta { text-align:left; }
+  table.h2h-t .vs .sc { flex:0 0 3.4em; text-align:center; font-weight:700;
+    color:var(--ink,#111); font-variant-numeric:tabular-nums; }
+  @media (max-width: 560px) {
+    table.h2h-t { font-size:0.7rem; }
+    table.h2h-t th.lg, table.h2h-t td.lg { display:none; }
+    table.h2h-t th:nth-child(3) { width:auto; }
+    table.h2h-t .vs { gap:0.22rem; }
+    table.h2h-t .vs .th, table.h2h-t .vs .ta { overflow:visible; text-overflow:clip; }
+    table.h2h-t .vs .sc { flex:0 0 2.7em; }
+    .h2h-cols { grid-template-columns:1fr; gap:0.4rem; }
+    .h2h-col { padding:0.45rem 0.6rem; }
+    tr.h2h-grp td { font-size:0.68rem; }
+  }
+  /* ---------- 折叠区：原生 details，禁用 JS 也能正常展开 ---------- */
+  details.fold { margin:0.8rem 0; border:1px solid rgba(47,125,224,0.24); border-radius:10px;
+    background:rgba(47,125,224,0.035); }
+  details.fold > summary.fold-sum { display:flex; align-items:center; gap:0.5rem;
+    cursor:pointer; list-style:none; user-select:none; padding:0.55rem 0.8rem;
+    font-size:0.84rem; color:var(--ink,#1a1a2e); border-radius:10px; }
+  details.fold > summary.fold-sum::-webkit-details-marker { display:none; }
+  details.fold > summary.fold-sum:hover { background:rgba(47,125,224,0.09); }
+  details.fold > summary.fold-sum h3 { margin:0; font-size:0.94rem; font-weight:700;
+    color:var(--accent,#2f7de0); }
+  details.fold > summary.fold-sum b { font-size:0.82rem; }
+  .fold-ico { flex:0 0 auto; color:var(--accent,#2f7de0); font-size:0.78rem;
+    transition:transform .15s ease; }
+  details.fold[open] > summary.fold-sum .fold-ico { transform:rotate(90deg); }
+  .fold-hint { flex:1 1 auto; min-width:0; font-size:0.73rem; font-weight:400;
+    color:var(--muted,#7a8ba0); }
+  .fold-cta { flex:0 0 auto; font-size:0; background:var(--accent,#2f7de0); color:#fff;
+    padding:0.18rem 0.62rem; border-radius:999px; }
+  .fold-cta::after { content:'展开'; font-size:0.72rem; font-weight:600; }
+  details.fold[open] > summary.fold-sum .fold-cta { background:var(--muted,#7a8ba0); }
+  details.fold[open] > summary.fold-sum .fold-cta::after { content:'收起'; }
+  .fold-body { padding:0.35rem 0.8rem 0.8rem; border-top:1px solid rgba(47,125,224,0.16); }
+  .fold-body > p:first-child { margin-top:0.5rem; }
+  details.fold.fold-card { margin:0.55rem 0; }
+  details.fold.fold-card > summary.fold-sum { padding:0.38rem 0.65rem; }
+  .fold-body .sub-box { margin-bottom:0.5rem; }
+  @media (max-width: 640px) {
+    details.fold > summary.fold-sum { flex-wrap:wrap; padding:0.45rem 0.6rem; }
+    .fold-hint { flex:1 1 100%; order:3; }
+  }
+  /* 前日回顾用中性灰与主折叠区分；嵌在汇总表折叠内时去掉第二道外框 */
+  details.fold.fold-recap { margin:0.7rem 0; border-color:rgba(128,128,128,0.24);
+    background:rgba(128,128,128,0.04); }
+  details.fold.fold-recap > summary.fold-sum b { color:var(--accent,#2f7de0); }
+  .fold-body details.fold.fold-recap { margin:0.5rem 0; border:0; background:none; }
+  .fold-body details.fold.fold-recap > summary.fold-sum {
+    border:1px dashed rgba(47,125,224,0.3); background:rgba(47,125,224,0.04); }
+  /* 第五节联赛折叠与 4.x 折叠条同层同宽，避免被内部宽表格撑出额外宽度 */
+  details.fold.fold-league { width:100%; box-sizing:border-box; min-width:0; }
+  /* 纯来源 / 图例 / 口径标注一律不展示，只保留数据与结论 */
+  .league-src, .inj-src, .std-legend, .parlay-note { display:none !important; }
+  @media print {
+    details.fold > summary.fold-sum .fold-cta { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero区域 -->
+<div class="hero">
+  <div class="container">
+    <h1>2026-12-16 竞彩足球深度分析报告</h1>
+    <div class="subtitle">AI泊松模型V3.3 · 市场概率混合(总量守恒) · 比分矩阵对齐发布三率 · 让球盘联合校准 · 冷门风险分层 · 大比分(6+/7+)观察 · H2H方向性再分配 · 主客场分拆λ · 7场比赛全面覆盖</div>
+    <div class="subtitle">数据更新时间: 2026-12-16 11:35 (北京时间)</div>
+    <div class="disclaimer">⚠️ 本报告仅供数据分析参考，不构成投注建议。理性购彩，量力而行。</div>
+  </div>
+</div>
+
+<div class="container">
+
+
+<h2>🎯 今日比分精选</h2>
+<div class="card">
+  <div class="table-wrap">
+    <table class="pick-tbl">
+      <thead><tr><th>编号 · 联赛</th><th>对阵</th><th>命中比分</th><th>双档</th>
+      <th>±1球</th><th>模型概率</th><th>λ总</th><th>可信度</th></tr></thead>
+      <tbody><tr><td><span class="tag tag-blue">周三001</span> 日职</td><td>大阪钢巴 vs 柏太阳神</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">1-2</td><td style="font-family:monospace;font-size:0.8rem;">1-1 + 0-1</td><td style="font-family:monospace;">65%</td><td style="font-family:monospace;">11.8%</td><td style="font-family:monospace;">2.90</td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三002</span> 日职</td><td>鹿岛鹿角 vs 町田泽维</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">1-1</td><td style="font-family:monospace;font-size:0.8rem;">1-0 + 0-1</td><td style="font-family:monospace;">72%</td><td style="font-family:monospace;">13.7%</td><td style="font-family:monospace;">2.68</td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三003</span> 杯赛</td><td>巴黎圣曼 vs 马姆洛迪</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">2-0</td><td style="font-family:monospace;font-size:0.8rem;">1-0 + 3-0</td><td style="font-family:monospace;">71%</td><td style="font-family:monospace;">24.9%</td><td style="font-family:monospace;">2.16</td><td><span class="tag tag-green">可用</span></td></tr><tr><td><span class="tag tag-blue">周三004</span> 英联赛杯</td><td>水晶宫 vs 桑德兰</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">1-1</td><td style="font-family:monospace;font-size:0.8rem;">1-0 + 2-1</td><td style="font-family:monospace;">70%</td><td style="font-family:monospace;">14.5%</td><td style="font-family:monospace;">2.75</td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三006</span> 意大利杯</td><td>那不勒斯 vs 佛罗伦萨</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">2-1</td><td style="font-family:monospace;font-size:0.8rem;">1-0 + 1-1</td><td style="font-family:monospace;">68%</td><td style="font-family:monospace;">11.0%</td><td style="font-family:monospace;">2.56</td><td><span class="tag tag-green">可用</span></td></tr><tr><td><span class="tag tag-blue">周三007</span> 荷兰杯</td><td>埃因霍温 vs 维迪斯</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">3-0</td><td style="font-family:monospace;font-size:0.8rem;">2-0 + 1-0</td><td style="font-family:monospace;">57%</td><td style="font-family:monospace;">16.5%</td><td style="font-family:monospace;">2.72</td><td><span class="tag tag-yellow">慎用</span></td></tr></tbody>
+    </table>
+  </div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 比分精选（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>命中比分</th><th>上次概率</th><th>双档（概率）</th><th>实际</th><th>结果</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">1-1</td><td><span class="pct pct-lo">15.5%</span></td><td style="font-family:monospace;font-size:0.8rem;">1-0 <span class="pct pct-lo">11.0%</span> + 2-1 <span class="pct pct-lo">9.4%</span></td><td style="font-family:monospace;">0-1</td><td><span class="tag tag-red">❌ 未中</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）比分精选：已出 1 场 · 命中/双档 0 · 未中 1 · 命中比分概率均值 15.5%。</p></div></details>
+</div>
+
+
+<h2>🔥 大胆档</h2>
+<div class="card">
+  <div class="table-wrap">
+    <table class="pick-tbl bold-tbl">
+      <thead><tr><th>编号 · 联赛</th><th>对阵</th><th>稳档（头条）</th>
+      <th>量级档</th><th>极限档</th><th>λ总</th></tr></thead>
+      <tbody><tr><td><span class="tag tag-blue">周三005</span> 英联赛杯</td><td>利物浦 vs 伯恩茅斯</td><td style="font-family:monospace;color:var(--muted);">1-1</td><td style="font-family:monospace;font-weight:700;color:var(--accent3);">2-1 <span class="pct pct-lo">9.7%</span></td><td style="font-family:monospace;font-weight:700;color:var(--accent);">3-1 <span class="pct pct-lo">5.6%</span></td><td style="font-family:monospace;">2.89</td></tr></tbody>
+    </table>
+  </div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 大胆档（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;">2026-12-15 无大胆档场次。</p></div></details>
+</div>
+
+
+<h2>一、比赛总览</h2>
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>编号</th><th>联赛</th><th>主队</th><th>VS</th><th>客队</th><th>胜赔</th><th>平赔</th><th>负赔</th><th>市场倾向</th><th>总进球倾向</th></tr></thead>
+      <tbody><tr><td><span class="tag tag-blue">周三001</span></td><td>日职</td><td>大阪钢巴</td><td style="text-align:center;color:var(--muted);">VS</td><td>柏太阳神</td><td style="font-family:monospace;">3.72</td><td style="font-family:monospace;">3.78</td><td style="font-family:monospace;">1.65</td><td><span class="tag tag-red">客胜</span></td><td><span class="tag tag-yellow" title="λ总分2.90，≥3球55%">均势总量 55%</span></td></tr><tr><td><span class="tag tag-blue">周三002</span></td><td>日职</td><td>鹿岛鹿角</td><td style="text-align:center;color:var(--muted);">VS</td><td>町田泽维</td><td style="font-family:monospace;">2.31</td><td style="font-family:monospace;">3.05</td><td style="font-family:monospace;">2.64</td><td><span class="tag tag-green">主胜</span></td><td><span class="tag tag-yellow" title="λ总分2.68，≥3球50%">均势总量 50%</span></td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>杯赛</td><td>巴黎圣曼</td><td style="text-align:center;color:var(--muted);">VS</td><td>马姆洛迪</td><td style="font-family:monospace;">1.1960</td><td style="font-family:monospace;">9.1996</td><td style="font-family:monospace;">18.1228</td><td><span class="tag tag-green">主胜</span></td><td><span class="tag tag-green" title="λ总分2.16，≥3球37%">小球倾向 37%</span></td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>英联赛杯</td><td>水晶宫</td><td style="text-align:center;color:var(--muted);">VS</td><td>桑德兰</td><td style="font-family:monospace;">1.9</td><td style="font-family:monospace;">3.1</td><td style="font-family:monospace;">3.45</td><td><span class="tag tag-green">主胜</span></td><td><span class="tag tag-yellow" title="λ总分2.75，≥3球52%">均势总量 52%</span></td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>英联赛杯</td><td>利物浦</td><td style="text-align:center;color:var(--muted);">VS</td><td>伯恩茅斯</td><td style="font-family:monospace;">1.68</td><td style="font-family:monospace;">3.58</td><td style="font-family:monospace;">3.77</td><td><span class="tag tag-green">主胜</span></td><td><span class="tag tag-yellow" title="λ总分2.89，≥3球55%">均势总量 55%</span></td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>意大利杯</td><td>那不勒斯</td><td style="text-align:center;color:var(--muted);">VS</td><td>佛罗伦萨</td><td style="font-family:monospace;">1.55</td><td style="font-family:monospace;">3.67</td><td style="font-family:monospace;">4.5</td><td><span class="tag tag-green">主胜</span></td><td><span class="tag tag-yellow" title="λ总分2.56，≥3球47%">均势总量 47%</span></td></tr><tr><td><span class="tag tag-blue">周三007</span></td><td>荷兰杯</td><td>埃因霍温</td><td style="text-align:center;color:var(--muted);">VS</td><td>维迪斯</td><td style="font-family:monospace;">1.1353</td><td style="font-family:monospace;">13.7402</td><td style="font-family:monospace;">21.5433</td><td><span class="tag tag-green">主胜</span></td><td><span class="tag tag-yellow" title="λ总分2.72，≥3球51%">均势总量 51%</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+
+<h2>二、市场信心指数对比</h2>
+<div class="card">
+  <div id="confidenceChart" class="chart-container"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+var chart = echarts.init(document.getElementById('confidenceChart'));
+var matchLabels = ["周三001", "周三002", "周三003", "周三004", "周三005", "周三006", "周三007"];
+var homeWinProbs = [12.2, 38.0, 87.6, 49.6, 53.1, 62.3, 88.7];
+var drawProbs = [26.9, 28.8, 12.3, 30.5, 28.6, 27.5, 10.9];
+var awayWinProbs = [60.9, 33.2, 0.1, 19.9, 18.3, 10.2, 0.3];
+chart.setOption({
+    title: { text: '模型V3.3胜平负概率分布', left: 'center', textStyle: { fontSize: 14 } },
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['主胜概率', '平局概率', '客胜概率'], bottom: 0 },
+  grid: { left: '3%', right: '4%', bottom: '12%', containLabel: true },
+  xAxis: { type: 'category', data: matchLabels, axisLabel: { rotate: 45, fontSize: 10 } },
+  yAxis: { type: 'value', name: '概率(%)', max: 80 },
+  series: [
+    { name: '主胜概率', type: 'bar', stack: 'total', data: homeWinProbs, itemStyle: { color: '#2a9d8f' } },
+    { name: '平局概率', type: 'bar', stack: 'total', data: drawProbs, itemStyle: { color: '#f4a261' } },
+    { name: '客胜概率', type: 'bar', stack: 'total', data: awayWinProbs, itemStyle: { color: '#e63946' } }
+  ]
+});
+window.addEventListener('resize', function() { chart.resize(); });
+</script>
+
+<h2>三、逐场深度分析</h2>
+
+<div class="card" id="match-周三001">
+  <div class="card-header">
+    <span class="match-id">周三001</span>
+    <span class="match-league">日职</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">18:00</span><span class="wx-chip wx-ok" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）">🌦 大阪 9~11℃ · 降雨 13%（0.7mm） · 风 5km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">大阪钢巴<sub class="team-rank">联赛第5</sub></span>
+    <span class="vs">VS</span>
+    <span class="away">柏太阳神<sub class="team-rank">联赛第8</sub></span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">3.72</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">3.78</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">1.65</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">8 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="sub-box"><h4>积分排名 · 日职</h4>
+  <div class="table-wrap"><table class="history-table rank-tbl"><thead><tr><th>项目</th><th>大阪钢巴</th><th>柏太阳神</th></tr></thead><tbody><tr><td>名次</td><td><b>第 5</b>（Group Stage West 组）</td><td><b>第 8</b>（Group Stage East 组）</td></tr><tr><td>积分</td><td>28 分</td><td>20 分</td></tr><tr><td>场次</td><td>18</td><td>18</td></tr><tr><td>战绩</td><td>5胜8平5负</td><td>6胜1平11负</td></tr><tr><td>进/失</td><td>26/22（净 +4）</td><td>21/24（净 -3）</td></tr></tbody></table></div></div><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">数据不足</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>近期战绩 · 日职</h4><div class="form-grid"><div class="form-block"><div class="form-title">大阪钢巴</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">12-12</td><td class="cell-left"><b>大阪钢巴</b> vs 东京绿茵</td><td style="font-family:monospace;">1-0</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-21</td><td class="cell-left"><b>大阪钢巴</b> vs 冈山绿雉</td><td style="font-family:monospace;">0-1</td><td style="color:var(--loss);font-weight:700;">负</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-08</td><td class="cell-left"><b>大阪钢巴</b> vs 大阪樱花</td><td style="font-family:monospace;">2-3</td><td style="color:var(--loss);font-weight:700;">负</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-01</td><td class="cell-left">町田泽维 vs <b>大阪钢巴</b></td><td style="font-family:monospace;">0-0</td><td style="color:var(--draw);font-weight:700;">平</td></tr><tr><td style="font-family:monospace;color:var(--muted);">09-20</td><td class="cell-left"><b>大阪钢巴</b> vs 神户胜利</td><td style="font-family:monospace;">0-1</td><td style="color:var(--loss);font-weight:700;">负</td></tr></tbody></table></div><div class="form-block"><div class="form-title">柏太阳神</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">11-28</td><td class="cell-left"><b>柏太阳神</b> vs 广岛三箭</td><td style="font-family:monospace;">3-1</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-20</td><td class="cell-left"><b>柏太阳神</b> vs 千叶市原</td><td style="font-family:monospace;">0-1</td><td style="color:var(--loss);font-weight:700;">负</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-07</td><td class="cell-left"><b>柏太阳神</b> vs 川崎前锋</td><td style="font-family:monospace;">2-1</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">10-31</td><td class="cell-left"><b>柏太阳神</b> vs 浦和红钻</td><td style="font-family:monospace;">4-0</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">10-24</td><td class="cell-left">鹿岛鹿角 vs <b>柏太阳神</b></td><td style="font-family:monospace;">2-3</td><td style="color:var(--win);font-weight:700;">胜</td></tr></tbody></table></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4><div class="inj-block"><div class="inj-row"><span class="inj-team">大阪钢巴</span><span class="inj-list">缺阵 <b>10</b> 人：华爾顿（大腿）、荒木瑠伟（肘部手术）、半田陆（膝伤）、三浦弦太（小腿）、奥拔侃志（脚伤）、植中朝日（膝伤）等；出战存疑：宇佐美貴史</span></div><div class="inj-row"><span class="inj-team">柏太阳神</span><span class="inj-list">缺阵 <b>4</b> 人：若原智哉（脑震荡）、熊坂光希（膝伤）、大久保智明（阿基里斯跟腱）、马场晴也（小腿）；停赛：小泉佳穗</span></div><div class="inj-src">伤停与阵容：香港赛马会赛前简报 ｜ 更新 2026-12-16 11:34</div></div></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/430333" target="_blank" rel="noopener">柏小泉佳穂累积黄牌停赛，缺席16日对G大阪</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂柏队小泉佳穂因累积黄牌停赛，缺席16日对G大阪浦和根本健太、京都阿莱士·索萨因红牌各停2场索萨另因累积黄牌加停1场，共停3场看球直达：大阪钢巴vs柏太阳神实时比分与免费动画直播·本场开球时间与伤停速答·大阪钢巴</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437703" target="_blank" rel="noopener">大阪钢巴新星诞生！19岁当野泰生首次首发即送助攻，助球队脱离降级区，加地亮盛赞其胆识与灵气</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂G大阪主场1-0取胜，脱离降级区19岁当野泰生联赛首次首发并助攻胡梅特打入制胜球，球队守住1-0看球直达：大阪钢巴vs柏太阳神实时比分与免费动画直播·本场开球时间与伤停速答为脱离降级区而战的G大阪在联赛主场以1</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/428003" target="_blank" rel="noopener">周三001 大阪钢巴 vs 柏太阳神几点比赛：历史交锋9胜5平14负与赛前看点</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂北京时间12月16日18:00，日职联第16轮杰巴利5球第14位，濑川祐辅7球第8位历史交锋大阪钢巴9胜5平14负看球直达：大阪钢巴vs柏太阳神实时比分与免费动画直播·本场开球时间与伤停速答·大阪钢巴vs柏太阳</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/426103" target="_blank" rel="noopener">竞彩足球周三7场赛前数据汇总</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂周三001：大阪钢巴18战积19分列第16，柏太阳神积38分列第2。周三005：利物浦本赛季2战1胜1平，伯恩茅斯2战全胜且零失球。周三007：PSV埃因霍温近5场3胜1平1负，维特斯近5场1胜4负。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/438032" target="_blank" rel="noopener">J1最新排名：两场补赛或致排名变动，柏太阳神与町田有望逼近榜首FC东京，大阪钢巴能否继续攀升</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂柏雷素尔16日对大阪钢巴，胜则与榜首FC东京差3分町田泽维亚对鹿岛鹿角，胜则与FC东京差4分大阪钢巴近3轮2胜1平，胜柏雷素尔可升至至少13位看球直达：鹿岛鹿角vs町田泽维亚实时比分与免费动画直播·本场开球时间</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/431969" target="_blank" rel="noopener">大阪钢巴迎利好！韦尔顿等2名球员将复出，J1对阵柏太阳神前……</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂韦尔顿与半田陆已参加大阪钢巴训练。韦尔顿11月1日左大腿直肌撕裂，本季J1两球。半田陆本季未出场，此前长期伤缺。</div></div></div></div><div class="warning">⚠️ 冷门信号：<strong>凯利指数1.00&gt;1.0(客胜有价值)</strong>；</div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 47.4%</b> <span class="tag tag-yellow">中风险</span><br><span style="font-size:0.8rem;">市场首选「客胜」隐含 53.2%（历史同档翻车率均值 47.7%）；模型−市场分歧 -3.0pp、|让球|1、λ和 3.14、市场熵 1.016。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队受让1 +1 · |让球|=1 · 最大分歧 4pp · 置信度中）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">1.91</td><td>46.0%</td><td>49.8%</td><td><strong>46.3%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.88</td></tr><tr><td>让球平</td><td style="font-family:monospace;">3.4</td><td>25.8%</td><td>22.2%</td><td><strong>25.1%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.85</td></tr><tr><td>让球负</td><td style="font-family:monospace;">3.12</td><td>28.2%</td><td>28.1%</td><td><strong>28.6%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.89</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-yellow">让球胜 @1.91</span>
+    校准概率 <strong>46.3%</strong>（EV 0.88，仅参考不参与排序），
+    模型−市场分歧 +0.3pp。
+    本场让球 <span class="tag tag-yellow">慎用</span>。
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">客胜倾向</span>
+      <span class="tag tag-yellow">可信度 慎用</span> <span class="tag tag-yellow" style="margin-left:0.6rem;">冷门风险 47%（中）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">1-2</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">1-1 / 0-1</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">69.5%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★★★☆☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">均势总量 · 最可能 2 球</span></span>
+    </div>
+    
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>客/客</b> <span class="pct pct-hi">29.3%</span><span style="color:var(--muted);"> ｜ 另路 平/客 19.6%</span><span style="color:var(--muted);"> · 双档 48.8%</span><span style="color:var(--muted);"> · 半场 主20/<b>平44</b>/客36</span><span style="color:var(--muted);"> · 半场若平则全场客胜 45%（连半场平一起算 19.6%）</span></span>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="card" id="match-周三002">
+  <div class="card-header">
+    <span class="match-id">周三002</span>
+    <span class="match-league">日职</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">18:00</span><span class="wx-chip wx-ok" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）">🌦 鹿岛 10~10℃ · 降雨 0% · 风 18km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">鹿岛鹿角<sub class="team-rank">联赛第1</sub></span>
+    <span class="vs">VS</span>
+    <span class="away">町田泽维<sub class="team-rank">联赛第3</sub></span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">2.31</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">3.05</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">2.64</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">7 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="sub-box"><h4>积分排名 · 日职</h4>
+  <div class="table-wrap"><table class="history-table rank-tbl"><thead><tr><th>项目</th><th>鹿岛鹿角</th><th>町田泽维</th></tr></thead><tbody><tr><td>名次</td><td><b>第 1</b>（Group Stage East 组）</td><td><b>第 3</b>（Group Stage East 组）</td></tr><tr><td>积分</td><td>45 分</td><td>37 分</td></tr><tr><td>场次</td><td>18</td><td>18</td></tr><tr><td>战绩</td><td>13胜4平1负</td><td>8胜8平2负</td></tr><tr><td>进/失</td><td>29/9（净 +20）</td><td>23/19（净 +4）</td></tr></tbody></table></div></div><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">2.00 球</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>近期战绩 · 日职</h4><div class="form-grid"><div class="form-block"><div class="form-title">鹿岛鹿角</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">12-13</td><td class="cell-left">广岛三箭 vs <b>鹿岛鹿角</b></td><td style="font-family:monospace;">3-1</td><td style="color:var(--loss);font-weight:700;">负</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-20</td><td class="cell-left"><b>鹿岛鹿角</b> vs 清水鼓动</td><td style="font-family:monospace;">1-1</td><td style="color:var(--draw);font-weight:700;">平</td></tr><tr><td style="font-family:monospace;color:var(--muted);">10-24</td><td class="cell-left"><b>鹿岛鹿角</b> vs 柏太阳神</td><td style="font-family:monospace;">2-3</td><td style="color:var(--loss);font-weight:700;">负</td></tr><tr><td style="font-family:monospace;color:var(--muted);">10-17</td><td class="cell-left"><b>鹿岛鹿角</b> vs 长崎航海</td><td style="font-family:monospace;">2-0</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">09-06</td><td class="cell-left"><b>鹿岛鹿角</b> vs 浦和红钻</td><td style="font-family:monospace;">0-1</td><td style="color:var(--loss);font-weight:700;">负</td></tr></tbody></table></div><div class="form-block"><div class="form-title">町田泽维</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">12-06</td><td class="cell-left"><b>町田泽维</b> vs 冈山绿雉</td><td style="font-family:monospace;">1-1</td><td style="color:var(--draw);font-weight:700;">平</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-29</td><td class="cell-left"><b>町田泽维</b> vs 东京绿茵</td><td style="font-family:monospace;">4-1</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-08</td><td class="cell-left"><b>町田泽维</b> vs 广岛三箭</td><td style="font-family:monospace;">0-0</td><td style="color:var(--draw);font-weight:700;">平</td></tr><tr><td style="font-family:monospace;color:var(--muted);">11-01</td><td class="cell-left"><b>町田泽维</b> vs 大阪钢巴</td><td style="font-family:monospace;">0-0</td><td style="color:var(--draw);font-weight:700;">平</td></tr><tr><td style="font-family:monospace;color:var(--muted);">10-24</td><td class="cell-left">神户胜利 vs <b>町田泽维</b></td><td style="font-family:monospace;">0-0</td><td style="color:var(--draw);font-weight:700;">平</td></tr></tbody></table></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4><div class="inj-block"><div class="inj-row"><span class="inj-team">鹿岛鹿角</span><span class="inj-list">缺阵 <b>3</b> 人：金泰賢（腿骨折）、安西幸辉（膝伤）、樋口雄太（腿骨折）</span></div><div class="inj-row"><span class="inj-team">町田泽维</span><span class="inj-list">缺阵 <b>1</b> 人：小川航基（大腿后肌）</span></div><div class="inj-src">伤停与阵容：香港赛马会赛前简报 ｜ 更新 2026-12-16 11:34</div></div></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/428908" target="_blank" rel="noopener">町田主帅黑田：「所有冠军都要争取」 伤病频发赛程密集仍要「发挥实力」</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂町田14日在三和绿山基地训练，备战16日客场对鹿岛。黑田刚称伤兵虽多，仍要发挥球队实力，所有冠军都要争。町田联赛排第三，天皇杯、联赛杯、亚冠二级联赛均未出局。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/430861" target="_blank" rel="noopener">「真是完全另一个次元」鹿岛鹿角，前砂晏翔仁乌登巴是否该获得更多出场机会？「所有项目都超出常规」</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂鹿岛本赛季受伤病困扰，年轻球员成为亮点川崎ゆうき称元砂速度、传球精度和头脑都属别次元节目还提到本赛季表现不俗的松村优太看球直达：鹿岛鹿角vs町田泽维亚实时比分与免费动画直播·本场开球时间与伤停速答·鹿岛鹿角比赛</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/429678" target="_blank" rel="noopener">大阪樱花宣布主帅帕布洛·马钦离任</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂C大阪15日宣布主帅帕布罗·马钦退任，双方合意解除合同19日J1第20节对千叶一战由大岛康明暂代指挥C大阪联赛4胜7平8负积19分，距降级区18位东京V仅1分看球直达：鹿岛鹿角vs町田泽维亚实时比分与免费动画直</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/427937" target="_blank" rel="noopener">町田主帅黑田刚：FC东京必会失分，领先7分仍全力争冠</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂町田客场2-1逆转大阪樱花，联赛10场不败积37分替补登场的杜克48分钟、63分钟连入两球黑田刚称FC东京必会停滞，球队将等待并持续取胜看球直达：鹿岛鹿角vs町田泽维亚实时比分与免费动画直播·本场开球时间与伤停</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/424830" target="_blank" rel="noopener">大阪樱花将解雇主帅帕布洛·马钦，降级区逼近下作出决定，继任候选为名波浩、波波维奇等</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂C大阪决定解任主帅帕布洛·马钦，近日正式宣布球队联赛失球37个为J2降级区附近最差，已8场正式比赛不胜后任候选为波波维奇、名波浩，19日客战千叶由新体制出战看球直达：鹿岛鹿角vs町田泽维亚实时比分与免费动画直播</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/427750" target="_blank" rel="noopener">J1最新排名：第8至14位7队仅差4分，鹿岛5场不胜、浦和7场不胜，千叶两连胜、清水3场不败紧追</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂冈山0-0柏太阳神，6轮不败积26分升至第8鹿岛1-3负广岛，5轮不胜积25分退至第9浦和0-3负川崎，7轮不胜仍列第10看球直达：鹿岛鹿角vs町田泽维亚实时比分与免费动画直播·本场开球时间与伤停速答·冈山绿雉</div></div></div></div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 60.3%</b> <span class="tag tag-red">高风险</span> <strong style="color:var(--accent3);">→ 不进入信心串关，仅可小注博冷</strong><br><span style="font-size:0.8rem;">市场首选「主胜」隐含 38.0%（历史同档翻车率均值 47.7%）；模型−市场分歧 +0.2pp、|让球|1、λ和 2.91、市场熵 1.092。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队让1 -1 · |让球|=1 · 最大分歧 3pp · 置信度高）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">5.4</td><td>16.3%</td><td>18.2%</td><td><strong>18.3%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.99</td></tr><tr><td>让球平</td><td style="font-family:monospace;">3.85</td><td>22.8%</td><td>20.0%</td><td><strong>22.7%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.87</td></tr><tr><td>让球负</td><td style="font-family:monospace;">1.44</td><td>60.9%</td><td>61.8%</td><td><strong>59.0%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.85</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-green">让球负 @1.44</span>
+    校准概率 <strong>59.0%</strong>（EV 0.85，仅参考不参与排序），
+    模型−市场分歧 -1.9pp。
+    本场让球 <span class="tag tag-green">可用</span>。
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">主胜倾向</span>
+      <span class="tag tag-yellow">可信度 慎用</span> <span class="tag tag-red" style="margin-left:0.6rem;">冷门风险 60%（高）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">1-1</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">1-0 / 0-1</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">80.0%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★☆☆☆☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">均势总量 · 最可能 2 球</span></span>
+    </div>
+    <div class="pred-note">首选比分不在主胜方向内，双档已覆盖两者</div>
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>主/主</b> <span class="pct pct-mid">20.7%</span><span style="color:var(--muted);"> ｜ 另路 客/客 18.2%</span><span style="color:var(--muted);"> · 双档 38.9%（分散）</span><span style="color:var(--muted);"> · 半场 主28/<b>平46</b>/客26</span><span style="color:var(--muted);"> · 半场若平则全场平局 34%（连半场平一起算 15.9%）</span></span>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="card" id="match-周三003">
+  <div class="card-header">
+    <span class="match-id">周三003</span>
+    <span class="match-league">杯赛</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">次日 00:00</span><span class="wx-chip wx-ok" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）">🌦 巴黎 7~9℃ · 降雨 0% · 风 11km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">巴黎圣曼</span>
+    <span class="vs">VS</span>
+    <span class="away">马姆洛迪</span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">1.1960</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">9.1996</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">18.1228</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">7 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">数据不足</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>近期战绩 · 杯赛</h4><div class="form-grid"><div class="form-block"><div class="form-title">巴黎圣曼</div><p class="form-empty">暂无记录</p></div><div class="form-block"><div class="form-title">马姆洛迪</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">12-12</td><td class="cell-left">帕梅拉斯 vs <b>马姆洛迪</b></td><td style="font-family:monospace;">0-0</td><td style="color:var(--draw);font-weight:700;">平</td></tr></tbody></table></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437073" target="_blank" rel="noopener">桑当斯预计首发对阵巴黎圣日耳曼</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂桑当斯周三在赖扬对阵巴黎圣日耳曼，争夺洲际杯冠军。桑当斯点球淘汰帕尔梅拉斯，威廉姆斯扑出两记点球。卡多索预计沿用五后卫，科扎、姆瓦拉、恩达马内居中。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/435096" target="_blank" rel="noopener">巴黎对马梅洛迪：前瞻</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂巴黎圣日耳曼决赛对阵马梅洛迪日落，力争卫冕马梅洛迪日落2-1胜阿赫利、点球淘汰帕尔梅拉斯晋级巴黎上赛季决赛点球2-1击败弗拉门戈夺冠看球直达：巴黎圣日耳曼vs马梅洛迪日落实时比分与免费动画直播·本场开球时间与伤</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/430566" target="_blank" rel="noopener">扎伊尔-埃梅里：想在巴黎圣日耳曼历史上留下印记，剑指洲际杯冠军</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂巴黎圣日耳曼周三在多哈对阵马梅洛迪日落，争夺洲际杯扎伊尔-埃梅里称目标是尽可能多拿冠军，在巴黎历史上留下印记巴黎已连续11场法甲取胜，领先8分；日落点球淘汰帕尔梅拉斯看球直达：巴黎圣日耳曼vs马梅洛迪日落实时比</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/414643" target="_blank" rel="noopener">日落惊险击败帕尔梅拉斯，晋级洲际杯决赛</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂桑当斯点球5比4淘汰帕尔梅拉斯，晋级洲际杯决赛决赛周三在赖扬对阵欧洲冠军巴黎圣日耳曼卡多佐称桑当斯是世界最好的两支球队之一看球直达：巴黎圣日耳曼vs马梅洛迪日落实时比分与免费动画直播·本场开球时间与伤停速答·帕</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437612" target="_blank" rel="noopener">哈基米盼摩洛哥球迷助威巴黎圣日耳曼战马梅洛迪日落</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂哈基米希望摩洛哥球迷到场支持巴黎圣日耳曼巴黎圣日耳曼将在卡塔尔与马梅洛迪日落争夺洲际杯哈基米呼吁巴黎球迷大量到场助威看球直达：巴黎圣日耳曼vs马梅洛迪日落实时比分与免费动画直播·本场开球时间与伤停速答·巴黎圣日</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437622" target="_blank" rel="noopener">马梅洛迪日落客战巴黎圣日耳曼，冲击洲际杯冠军</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂马梅洛迪日落12月16日对阵巴黎圣日耳曼，争夺洲际杯冠军日落此前淘汰沙特阿赫利，点球大战击败帕尔梅拉斯此前马泽姆贝和拉贾卡萨布兰卡两进决赛均负于欧洲冠军看球直达：巴黎圣日耳曼vs马梅洛迪日落实时比分与免费动画直</div></div></div></div><div class="warning">⚠️ 冷门信号：<strong>凯利指数1.05&gt;1.0(主胜有价值)</strong>；</div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 11.6%</b> <span class="tag tag-green">低风险</span><br><span style="font-size:0.8rem;">市场首选「主胜」隐含 83.6%（历史同档翻车率均值 47.7%）；模型−市场分歧 -3.2pp、|让球|2、λ和 2.34、市场熵 0.551。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队让2 -2 · |让球|=2 · 最大分歧 16pp · 置信度低）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">1.94</td><td>45.2%</td><td>29.7%</td><td><strong>38.2%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.74</td></tr><tr><td>让球平</td><td style="font-family:monospace;">3.9</td><td>22.5%</td><td>24.8%</td><td><strong>24.4%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.95</td></tr><tr><td>让球负</td><td style="font-family:monospace;">2.72</td><td>32.3%</td><td>45.5%</td><td><strong>37.4%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">1.02</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-blue">让球胜 @1.94</span>
+    校准概率 <strong>38.2%</strong>（EV 0.74，仅参考不参与排序），
+    模型−市场分歧 -7.0pp。
+    本场让球 <span class="tag tag-red">别跟</span>。
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">主胜倾向</span>
+      <span class="tag tag-green">可信度 可用</span> <span class="tag tag-green" style="margin-left:0.6rem;">冷门风险 12%（低）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">2-0</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">3-0 / 1-0</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">59.7%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★★★★☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">小球倾向 · 最可能 2 球</span></span>
+    </div>
+    
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>主/主</b> <span class="pct pct-hi">49.3%</span><span style="color:var(--muted);"> ｜ 另路 平/主 31.2%</span><span style="color:var(--muted);"> · 双档 80.4%</span><span style="color:var(--muted);"> · 半场 <b>主50</b>/平46/客3</span><span style="color:var(--muted);"> · 半场若平则全场主胜 67%（连半场平一起算 31.2%）</span></span>
+    </div>
+    <div style="margin-top:0.35rem;font-size:0.76rem;color:var(--accent3);">⚠️ 本场竞彩未开出胜平负，<b>1X2 由比分盘反推</b>（31 档比分赔率去水后按主/平/客聚合）。</div>
+  </div>
+</div>
+
+
+<div class="card" id="match-周三004">
+  <div class="card-header">
+    <span class="match-id">周三004</span>
+    <span class="match-league">英联赛杯</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">次日 03:30</span><span class="wx-chip wx-bad" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）｜雨战：地面传控与门将脱手风险上升，进球预期偏保守">🌦 伦敦 8~9℃ · 降雨 96%（2.1mm） · 风 17km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">水晶宫</span>
+    <span class="vs">VS</span>
+    <span class="away">桑德兰</span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">1.9</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">3.1</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">3.45</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">7 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">3.00 球</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>历史底蕴对比</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>荣誉维度</th><th>水晶宫（英格兰）</th>
+      <th>桑德兰（英格兰）</th></tr></thead>
+      <tbody><tr><td>洲际冠军</td><td>0</td><td>0</td></tr><tr><td>本国联赛冠军（英格兰）</td><td>0</td><td>6</td></tr><tr><td>本国杯赛冠军（英格兰）</td><td>-</td><td>-</td></tr><tr><td>底蕴定位</td><td>底蕴薄弱</td><td>传统劲旅</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;color:var(--muted);margin:0.3rem 0 0.7rem;">水晶宫：无联赛无欧战，底蕴薄弱 · 桑德兰：6次英格兰顶级联赛冠军，2025升超</p></div><div class="sub-box"><h4>近期战绩 · 英联赛杯</h4><div class="form-grid"><div class="form-block"><div class="form-title">水晶宫</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">10-28</td><td class="cell-left">富勒姆 vs <b>水晶宫</b></td><td style="font-family:monospace;">0-1</td><td style="color:var(--win);font-weight:700;">胜</td></tr></tbody></table></div><div class="form-block"><div class="form-title">桑德兰</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">10-28</td><td class="cell-left"><b>桑德兰</b> vs 布伦特</td><td style="font-family:monospace;">3-2</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">09-08</td><td class="cell-left"><b>桑德兰</b> vs 赫尔城</td><td style="font-family:monospace;">1-0</td><td style="color:var(--win);font-weight:700;">胜</td></tr></tbody></table></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4><div class="inj-block"><div class="inj-row"><span class="inj-team">水晶宫</span><span class="inj-list">缺阵 <b>3</b> 人：查迪拉亚特（后卫）、富安健洋（后卫）、伊斯美拿沙亚（前锋）</span></div><div class="inj-row"><span class="inj-team">桑德兰</span><span class="inj-list">缺阵 <b>7</b> 人：丹尼爾波拿特（后卫）、洛迪梅基尼（后卫）、波贝比（前锋）、格列沙加（中场）、哈比迪亚拉（中场）、安素拿菲爾（中场）等</span></div><div class="inj-src">伤停与阵容：香港赛马会赛前简报 ｜ 更新 2026-12-16 11:34</div></div></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436823" target="_blank" rel="noopener">桑德兰主帅勒布里斯通报伤员情况</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂扎卡与勒费将缺席周三联赛杯对阵水晶宫巴勒德和蒙德尔长期伤缺，预计年底前复出布朗训练中脚踝受伤，同样无法出战看球直达：桑德兰vs水晶宫实时比分与免费动画直播·本场开球时间与伤停速答·桑德兰vs水晶宫直播与交锋记录</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436786" target="_blank" rel="noopener">桑德兰客战水晶宫前，塔勒比腿筋受伤出战成疑</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂桑德兰2-2战平诺丁汉森林，塔勒比上半场被换下塔勒比疑似腿筋受伤，俱乐部担忧加剧塔勒比周三联赛杯对水晶宫出战成疑看球直达：水晶宫vs桑德兰实时比分与免费动画直播·本场开球时间与伤停速答·桑德兰vs诺丁汉森林直播</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/434683" target="_blank" rel="noopener">水晶宫迎战桑德兰前，近5次交锋角球均未超9个</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂水晶宫近12场杯赛有10场角球偏少桑德兰近5场杯赛有4场角球不超过8个两队近5次交锋总角球数均未超过9个看球直达：水晶宫vs桑德兰实时比分与免费动画直播·本场开球时间与伤停速答·水晶宫vs桑德兰直播与交锋记录·</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/433108" target="_blank" rel="noopener">桑德兰客战水晶宫，联赛杯四分之一决赛前瞻</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂桑德兰明晚客场对阵水晶宫，争夺联赛杯四强席位桑德兰自2014年以来首次有望晋级联赛杯半决赛两队主帅均需轮换阵容，水晶宫仍可派出经验丰富的球员看球直达：桑德兰vs水晶宫实时比分与免费动画直播·本场开球时间与伤停速</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436313" target="_blank" rel="noopener">桑德兰四分之一决赛场刊内容一览</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂水晶宫联赛杯八强赛在塞尔赫斯特公园进行节目单收录弗兰克、亨德森、帕里什的专栏节目单含麦克尼尔问答、联赛杯测验和桑德兰进球回顾看球直达：水晶宫vs桑德兰实时比分与免费动画直播·本场开球时间与伤停速答·水晶宫vs桑</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/435021" target="_blank" rel="noopener">曼联瞄准蒂里克·米切尔一月转会，随即得知水晶宫回应</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂曼联一月有意引进水晶宫左后卫米切尔水晶宫无意冬窗出售米切尔，计划激活续约条款米切尔2016年加盟水晶宫，合同2027年到期看球直达：水晶宫vs桑德兰实时比分与免费动画直播·本场开球时间与伤停速答·曼联vs水晶宫</div></div></div></div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 54.5%</b> <span class="tag tag-red">高风险</span> <strong style="color:var(--accent3);">→ 不进入信心串关，仅可小注博冷</strong><br><span style="font-size:0.8rem;">市场首选「主胜」隐含 46.2%（历史同档翻车率均值 47.7%）；模型−市场分歧 -2.2pp、|让球|1、λ和 2.98、市场熵 1.062。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队让1 -1 · |让球|=1 · 最大分歧 4pp · 置信度高）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">3.93</td><td>22.3%</td><td>22.6%</td><td><strong>23.4%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.92</td></tr><tr><td>让球平</td><td style="font-family:monospace;">3.5</td><td>25.1%</td><td>21.4%</td><td><strong>24.4%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.85</td></tr><tr><td>让球负</td><td style="font-family:monospace;">1.67</td><td>52.6%</td><td>55.9%</td><td><strong>52.2%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.87</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-green">让球负 @1.67</span>
+    校准概率 <strong>52.2%</strong>（EV 0.87，仅参考不参与排序），
+    模型−市场分歧 -0.4pp。
+    本场让球 <span class="tag tag-green">可用</span>。
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">主胜倾向</span>
+      <span class="tag tag-yellow">可信度 慎用</span> <span class="tag tag-red" style="margin-left:0.6rem;">冷门风险 54%（高）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">1-1</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">1-0 / 2-1</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">75.2%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★★☆☆☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">均势总量 · 最可能 2 球</span></span>
+    </div>
+    <div class="pred-note">首选比分不在主胜方向内，双档已覆盖两者</div>
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>主/主</b> <span class="pct pct-mid">25.6%</span><span style="color:var(--muted);"> ｜ 另路 平/主 18.3%</span><span style="color:var(--muted);"> · 双档 43.9%（分散）</span><span style="color:var(--muted);"> · 半场 主32/<b>平45</b>/客22</span><span style="color:var(--muted);"> · 半场若平则全场主胜 40%（连半场平一起算 18.3%）</span></span>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="card" id="match-周三005">
+  <div class="card-header">
+    <span class="match-id">周三005</span>
+    <span class="match-league">英联赛杯</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">次日 04:00</span><span class="wx-chip wx-ok" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）">🌦 利物浦 6~8℃ · 降雨 25% · 风 10km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">利物浦</span>
+    <span class="vs">VS</span>
+    <span class="away">伯恩茅斯</span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">1.68</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">3.58</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">3.77</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">7 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">3.00 球</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>历史底蕴对比</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>荣誉维度</th><th>利物浦（英格兰）</th>
+      <th>伯恩茅斯（英格兰）</th></tr></thead>
+      <tbody><tr><td>洲际冠军</td><td>13</td><td>0</td></tr><tr><td>本国联赛冠军（英格兰）</td><td>20</td><td>0</td></tr><tr><td>本国杯赛冠军（英格兰）</td><td>-</td><td>-</td></tr><tr><td>底蕴定位</td><td>顶级豪门</td><td>底蕴薄弱</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;color:var(--muted);margin:0.3rem 0 0.7rem;">利物浦：20冠+6欧冠，英格兰欧战之最 · 伯恩茅斯：小球会，无顶级联赛荣誉</p></div><div class="sub-box"><h4>近期战绩 · 英联赛杯</h4><div class="form-grid"><div class="form-block"><div class="form-title">利物浦</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">10-28</td><td class="cell-left"><b>利物浦</b> vs 切尔西</td><td style="font-family:monospace;">1-1</td><td style="color:var(--draw);font-weight:700;">平</td></tr><tr><td style="font-family:monospace;color:var(--muted);">09-15</td><td class="cell-left"><b>利物浦</b> vs 热刺</td><td style="font-family:monospace;">3-1</td><td style="color:var(--win);font-weight:700;">胜</td></tr></tbody></table></div><div class="form-block"><div class="form-title">伯恩茅斯</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">10-28</td><td class="cell-left"><b>伯恩茅斯</b> vs 维拉</td><td style="font-family:monospace;">3-0</td><td style="color:var(--win);font-weight:700;">胜</td></tr></tbody></table></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4><div class="inj-block"><div class="inj-row"><span class="inj-team">利物浦</span><span class="inj-list">缺阵 <b>3</b> 人：艾基迪基（前锋）、赖恩格云贝治（中场）、谢利美费林邦（后卫）</span></div><div class="inj-row"><span class="inj-team">伯恩茅斯</span><span class="inj-list">缺阵 <b>2</b> 人：祖利安阿鲁奥祖（后卫）、荷安卢山齐士（后卫）</span></div><div class="inj-src">伤停与阵容：香港赛马会赛前简报 ｜ 更新 2026-12-16 11:34</div></div></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437868" target="_blank" rel="noopener">利物浦迎战伯恩茅斯前，范戴克赫拉芬贝赫缺阵</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂范戴克膝盖肿胀、赫拉芬贝赫脚跟有伤，均缺阵周三联赛杯伊拉奥拉称不会冒险使用范戴克，赫拉芬贝赫仍在单独训练远藤航也缺阵，布拉德利、莱奥尼、埃基蒂克继续康复看球直达：利物浦vs伯恩茅斯实时比分与免费动画直播·本场开</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437691" target="_blank" rel="noopener">利物浦迎战伯恩茅斯前，范戴克与格拉文贝赫缺阵</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂范戴克膝伤、格拉文贝赫脚伤，均缺席对阵伯恩茅斯格拉文贝赫单独训练，穿球鞋仍感疼痛伊劳拉称范戴克复出时间未知，需看伯恩茅斯赛后情况看球直达：利物浦vs伯恩茅斯实时比分与免费动画直播·本场开球时间与伤停速答·利物浦</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436315" target="_blank" rel="noopener">伊拉奥拉谈利物浦伤员：莱奥尼最先复出</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂伊拉奥拉称莱奥尼将最先复出，其次是布拉德利，最后是埃基蒂克。莱奥尼已在U21出场，时间从45分钟增至60分钟，还需再打一场友谊赛。埃基蒂克今年4月欧冠对巴黎圣日耳曼跟腱断裂，恢复进度慢于预期。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/435036" target="_blank" rel="noopener">利物浦迎战伯恩茅斯前，范戴克继续缺阵</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂范戴克因膝伤缺阵，无缘周三联赛杯对伯恩茅斯伊拉奥拉称不会冒险，无法给出范戴克复出时间格拉芬贝赫、远藤航同样缺阵，利物浦中场人手紧张看球直达：利物浦vs伯恩茅斯实时比分与免费动画直播·本场开球时间与伤停速答·利物</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437976" target="_blank" rel="noopener">迪格雷戈里奥有望在利物浦一役为伯恩茅斯首发</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂迪格雷戈里奥有望在联赛杯四分之一决赛对利物浦首发。他本赛季已出战两场联赛杯，尚未失球。主帅罗泽称迪格雷戈里奥是球队的杯赛门将。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/437568" target="_blank" rel="noopener">伯恩茅斯主帅罗斯谈利物浦杯赛阵容</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂伯恩茅斯周三晚客战利物浦，争首次进国内杯赛四强罗斯称会派出“好阵容”，但需照顾部分球员罗斯强调圣诞、新年和1月赛程密集，必须保护球员看球直达：利物浦vs伯恩茅斯实时比分与免费动画直播·本场开球时间与伤停速答·伯</div></div></div></div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 53.5%</b> <span class="tag tag-red">高风险</span> <strong style="color:var(--accent3);">→ 不进入信心串关，仅可小注博冷</strong><br><span style="font-size:0.8rem;">市场首选「主胜」隐含 52.2%（历史同档翻车率均值 47.7%）；模型−市场分歧 -17.5pp、|让球|1、λ和 3.13、市场熵 1.023。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队让1 -1 · |让球|=1 · 最大分歧 18pp · 置信度高）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">3.1</td><td>28.3%</td><td>16.3%</td><td><strong>23.8%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.74</td></tr><tr><td>让球平</td><td style="font-family:monospace;">3.55</td><td>24.7%</td><td>18.4%</td><td><strong>23.0%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.82</td></tr><tr><td>让球负</td><td style="font-family:monospace;">1.87</td><td>46.9%</td><td>65.3%</td><td><strong>53.2%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.99</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-green">让球负 @1.87</span>
+    校准概率 <strong>53.2%</strong>（EV 0.99，仅参考不参与排序），
+    模型−市场分歧 +6.3pp。
+    本场让球 <span class="tag tag-green">可用</span>。
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">主胜倾向</span>
+      <span class="tag tag-yellow">可信度 慎用</span> <span class="tag tag-red" style="margin-left:0.6rem;">冷门风险 54%（高）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">1-1</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">2-1 / 1-0</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">67.8%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★★★☆☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">均势总量 · 最可能 2 球</span></span>
+    </div>
+    <div class="pred-note">首选比分不在主胜方向内，双档已覆盖两者</div>
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>主/主</b> <span class="pct pct-hi">28.5%</span><span style="color:var(--muted);"> ｜ 另路 平/主 19.2%</span><span style="color:var(--muted);"> · 双档 47.7%</span><span style="color:var(--muted);"> · 半场 主35/<b>平44</b>/客21</span><span style="color:var(--muted);"> · 半场若平则全场主胜 44%（连半场平一起算 19.2%）</span></span>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="card" id="match-周三006">
+  <div class="card-header">
+    <span class="match-id">周三006</span>
+    <span class="match-league">意大利杯</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">次日 04:00</span><span class="wx-chip wx-ok" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）">🌦 那不勒斯 11~14℃ · 降雨 0% · 风 4km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">那不勒斯</span>
+    <span class="vs">VS</span>
+    <span class="away">佛罗伦萨</span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">1.55</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">3.67</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">4.5</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">6 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">2.50 球</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>近期战绩 · 意大利杯</h4><div class="form-grid"><div class="form-block"><div class="form-title">那不勒斯</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">02-10</td><td class="cell-left">科莫 vs <b>那不勒斯</b></td><td style="font-family:monospace;">1-1</td><td style="color:var(--draw);font-weight:700;">平</td></tr></tbody></table></div><div class="form-block"><div class="form-title">佛罗伦萨</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">01-27</td><td class="cell-left">科莫 vs <b>佛罗伦萨</b></td><td style="font-family:monospace;">3-1</td><td style="color:var(--loss);font-weight:700;">负</td></tr></tbody></table></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/433550" target="_blank" rel="noopener">德布劳内和博伊克马在那不勒斯再添新伤</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂德布劳内右踝扭伤，周三意大利杯对佛罗伦萨出战成疑贝乌克马右大腿股二头肌中度拉伤，预计缺阵一个月德布劳内周日1-1米兰送助攻，1月转投埃因霍温传闻升温看球直达：那不勒斯vs佛罗伦萨实时比分与免费动画直播·本场开球</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/418875" target="_blank" rel="noopener">德布劳内受伤被迫离场，或成那不勒斯主场告别战</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂德布劳内助攻麦克托米奈扳平，随后因伤被换下托莫里铲球未被判犯规，德布劳内大腿受撞击那不勒斯周三意大利杯对阵佛罗伦萨，德布劳内出战成疑看球直达：那不勒斯vs佛罗伦萨实时比分与免费动画直播·本场开球时间与伤停速答·</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436323" target="_blank" rel="noopener">德布劳内脚踝再伤，那不勒斯后防贝凯马缺阵约一月</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂德布劳内右脚踝扭伤，周三意大利杯出战存疑贝凯马右腿股二头肌中度撕裂，预计缺阵约一个月德布劳内被传一月可能转投埃因霍温，博斯已与其接触看球直达：那不勒斯vs佛罗伦萨实时比分与免费动画直播·本场开球时间与伤停速答·</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/435559" target="_blank" rel="noopener">那不勒斯迎战佛罗伦萨前，博克马伤停四至六周</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂博克马右大腿股二头肌中度拉伤，已开始康复。他将缺席对佛罗伦萨、亚特兰大及帕尔马、卡利亚里、乌迪内斯。媒体预计他明年1月下半月复出，能否赶上1月17日对佛罗伦萨待定。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436334" target="_blank" rel="noopener">那不勒斯迎战佛罗伦萨前，阿莱格里拟轮换七人</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂天空体育称阿莱格里考虑较对米兰一役更换七人拉法·马林、巴迪亚西勒可能顶替拉赫马尼、伯克马安古伊萨、洛博特卡回归首发，卢卡可能顶替霍伊伦看球直达：那不勒斯vs佛罗伦萨实时比分与免费动画直播·本场开球时间与伤停速答</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/432550" target="_blank" rel="noopener">罗马和那不勒斯目前无意进行大额出售</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂罗马与那不勒斯均无意冬窗出售马伦和麦克托米奈马伦本赛季20场19球6助攻，合同至2030年麦克托米奈合同2028年到期，续约更紧迫看球直达：那不勒斯vs佛罗伦萨实时比分与免费动画直播·本场开球时间与伤停速答·罗</div></div></div></div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 43.4%</b> <span class="tag tag-yellow">中风险</span><br><span style="font-size:0.8rem;">市场首选「主胜」隐含 56.6%（历史同档翻车率均值 47.7%）；模型−市场分歧 +0.6pp、|让球|1、λ和 2.77、市场熵 0.983。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队让1 -1 · |让球|=1 · 最大分歧 3pp · 置信度低）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">2.85</td><td>30.8%</td><td>32.7%</td><td><strong>31.8%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.91</td></tr><tr><td>让球平</td><td style="font-family:monospace;">3.2</td><td>27.4%</td><td>24.5%</td><td><strong>26.8%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.86</td></tr><tr><td>让球负</td><td style="font-family:monospace;">2.1</td><td>41.8%</td><td>42.8%</td><td><strong>41.4%</strong></td><td style="font-family:monospace;color:var(--muted);font-weight:700;">0.87</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-blue">让球负 @2.1</span>
+    校准概率 <strong>41.4%</strong>（EV 0.87，仅参考不参与排序），
+    模型−市场分歧 -0.4pp。
+    本场让球 <span class="tag tag-red">别跟</span>。
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">主胜倾向</span>
+      <span class="tag tag-green">可信度 可用</span> <span class="tag tag-yellow" style="margin-left:0.6rem;">冷门风险 43%（中）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">2-1</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">1-1 / 1-0</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">71.0%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★★★★☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">均势总量 · 最可能 2 球</span></span>
+    </div>
+    
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>主/主</b> <span class="pct pct-hi">30.9%</span><span style="color:var(--muted);"> ｜ 另路 平/主 21.7%</span><span style="color:var(--muted);"> · 双档 52.7%</span><span style="color:var(--muted);"> · 半场 主36/<b>平47</b>/客17</span><span style="color:var(--muted);"> · 半场若平则全场主胜 47%（连半场平一起算 21.7%）</span></span>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="card" id="match-周三007">
+  <div class="card-header">
+    <span class="match-id">周三007</span>
+    <span class="match-league">荷兰杯</span>
+    <span class="match-time">2026-12-16</span> <span class="kickoff">次日 04:00</span><span class="wx-chip wx-ok" title="当地 18:00-23:00 逐时预报（Open-Meteo，更新 2026-12-16 11:34）">🌦 埃因霍温 8~9℃ · 降雨 0% · 风 20km/h</span>
+  </div>
+
+  <div class="match-teams">
+    <span class="home">埃因霍温</span>
+    <span class="vs">VS</span>
+    <span class="away">维迪斯</span>
+  </div>
+
+  <div class="odds-grid">
+    <div class="odds-item"><div class="label">主胜</div><div class="value win">1.1353</div></div>
+    <div class="odds-item"><div class="label">平局</div><div class="value draw">13.7402</div></div>
+    <div class="odds-item"><div class="label">客胜</div><div class="value loss">21.5433</div></div>
+  </div>
+
+<details class="fold fold-card" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>展开本场完整分析</b><span class="fold-hint">7 项 · 积分排名 / 交锋 / 伤停 / 赛前情报 / 让球 / 冷门信号</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="insight-grid"><div class="insight-card"><div class="insight-label">H2H场均进球</div><div class="insight-value">数据不足</div></div><div class="insight-card"><div class="insight-label">H2H调整因子</div><div class="insight-value">1.00</div></div></div><div class="sub-box"><h4>近期战绩 · 荷兰杯</h4><div class="form-grid"><div class="form-block"><div class="form-title">埃因霍温</div><table class="history-table form-tbl"><thead><tr><th>日期</th><th>对阵</th><th>比分</th><th>结果</th></tr></thead><tbody><tr><td style="font-family:monospace;color:var(--muted);">03-03</td><td class="cell-left"><b>埃因霍温</b> vs 奈梅亨</td><td style="font-family:monospace;">2-3</td><td style="color:var(--loss);font-weight:700;">负</td></tr><tr><td style="font-family:monospace;color:var(--muted);">02-04</td><td class="cell-left">海伦芬 vs <b>埃因霍温</b></td><td style="font-family:monospace;">1-4</td><td style="color:var(--win);font-weight:700;">胜</td></tr><tr><td style="font-family:monospace;color:var(--muted);">01-14</td><td class="cell-left"><b>埃因霍温</b> vs 登博思</td><td style="font-family:monospace;">4-1</td><td style="color:var(--win);font-weight:700;">胜</td></tr></tbody></table></div><div class="form-block"><div class="form-title">维迪斯</div><p class="form-empty">暂无记录</p></div></div></div><div class="sub-box"><h4>伤停与缺阵</h4><div class="inj-block"><div class="inj-row"><span class="inj-team">埃因霍温</span><span class="inj-list">缺阵 <b>6</b> 人：拿加奴（后卫）、莫路祖利亚（后卫）、谢迪舒贺坦（中场）、米南斯（前锋）、柏利亚（前锋）、森美奥亚沙（前锋）</span></div><div class="inj-row"><span class="inj-team">维迪斯</span><span class="inj-list">停赛：捷爾基沙（后卫）</span></div><div class="inj-src">伤停与阵容：香港赛马会赛前简报 ｜ 更新 2026-12-16 11:34</div></div></div><div class="sub-box"><h4>赛前情报</h4><div class="intel-list"><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/426000" target="_blank" rel="noopener">PSV埃因霍温对维特斯前瞻：伤停和预计首发</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂荷兰杯次轮，埃因霍温周三主场对阵维特斯。埃因霍温佩里西奇等六人伤缺，佩皮可能不首发。维特斯近六场五负，周末4比0胜赫尔蒙德止颓。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/434176" target="_blank" rel="noopener">PSV预计首发：博斯在佩皮和拉默斯之间选择</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂荷兰杯第二轮埃因霍温主场对阵维特斯，周三21:00开球。博斯将大幅轮换，拉默斯预计首发，佩皮刚在联赛上演帽子戏法。维特斯4-0淘汰赫尔蒙德，目前荷乙排名第16。</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/434645" target="_blank" rel="noopener">PSV迎战维特斯前，博斯确认奥莱伊杯赛首发</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂奥莱伊将在荷兰杯对维特斯时首发，为PSV第二次正式出场博斯称杯赛是重要目标，PSV此前两度止步半决赛博斯曾于2013至2016年执教维特斯，是最后一位率队在飞利浦球场取胜的主帅看球直达：PSV埃因霍温vs维特斯</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/432954" target="_blank" rel="noopener">PSV主场迎战维特斯，博斯确认奥莱伊首发</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂博斯确认奥莱伊将在PSV对维特斯的杯赛首发奥莱伊上赛季因伤未出战任何杯赛，科瓦日顶替奥莱伊2025年夏加盟PSV，至今仅出场一次看球直达：PSV埃因霍温vs维特斯实时比分与免费动画直播·本场开球时间与伤停速答·</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/431570" target="_blank" rel="noopener">维特斯前主帅给比特纳传话：请放下身段</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂维特斯4比0胜赫尔蒙德体育，终结五连败雷姆因冲突将队长比特纳移出比赛名单比特纳冬歇期后才回一线队，将缺席对埃因霍温杯赛看球直达：PSV埃因霍温vs维特斯实时比分与免费动画直播·本场开球时间与伤停速答·维特斯比赛</div></div><div class="intel-item"><div class="intel-t"><a href="https://m.dongqiudi.com/xinwen/436023" target="_blank" rel="noopener">维特斯客战埃因霍温前，主帅雷姆帅位传闻四起</a><span class="intel-src">懂球帝</span></div><div class="intel-s">30秒看懂维特斯管理层或于冬歇期解雇主帅雷姆雷姆称未听说过下课传闻，仍专注比赛维特斯杯赛将对阵埃因霍温，雷姆称要创造不可能看球直达：PSV埃因霍温vs维特斯实时比分与免费动画直播·本场开球时间与伤停速答·维特斯比赛直播与</div></div></div></div><div class="warning">⚠️ 冷门信号：<strong>凯利指数1.01&gt;1.0(主胜有价值)</strong>；</div><div class="warning" style="border-left-color:var(--accent3);">🎲 <b>冷门风险 7.9%</b> <span class="tag tag-green">低风险</span><br><span style="font-size:0.8rem;">市场首选「主胜」隐含 88.1%（历史同档翻车率均值 47.7%）；模型−市场分歧 -15.9pp、|让球|3、λ和 2.94、市场熵 0.445。时间外低风险 1/3 翻车 ≈25% / 高风险 ≈44%。</span></div>
+  <h4>让球盘偏差（主队让3 -3 · |让球|=3 · 最大分歧 34pp · 置信度低）</h4>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead><tr><th>让球盘</th><th>赔率</th><th>市场去水</th><th>纯模型</th><th>联合校准</th><th>EV</th></tr></thead>
+      <tbody><tr><td>让球胜</td><td style="font-family:monospace;">2.15</td><td>40.8%</td><td>12.3%</td><td><strong>27.4%</strong></td><td style="font-family:monospace;color:var(--accent3);font-weight:700;">0.59</td></tr><tr><td>让球平</td><td style="font-family:monospace;">4.5</td><td>19.5%</td><td>14.4%</td><td><strong>18.8%</strong></td><td style="font-family:monospace;color:var(--accent3);font-weight:700;">0.85</td></tr><tr><td>让球负</td><td style="font-family:monospace;">2.21</td><td>39.7%</td><td>73.4%</td><td><strong>53.8%</strong></td><td style="font-family:monospace;color:var(--accent3);font-weight:700;">1.19</td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:0.78rem;margin:0.3rem 0 0.7rem;">
+    <b>最可能结果：</b><span class="tag tag-yellow">让球负 @2.21</span>
+    校准概率 <strong>53.8%</strong>（EV 1.19，仅参考不参与排序），
+    模型−市场分歧 +14.1pp。
+    本场让球 <span class="tag tag-yellow">慎用</span>。<br><span style="color:var(--accent3);">⚠️ |让球|=3 历史样本不足；模型−市场分歧 34pp 超阈值（跨联赛实力差为已知缺陷） —— 低置信，仅观察</span>
+  </p>
+</div></details>
+
+  <div class="prediction">
+    <div class="pred-title">🎯 比分与方向预测
+      <span class="pred-dir">主胜倾向</span>
+      <span class="tag tag-yellow">可信度 慎用</span> <span class="tag tag-green" style="margin-left:0.6rem;">冷门风险 8%（低）</span>
+    </div>
+    <div class="pred-main">
+      <span class="pred-item"><span class="pred-k">比分预测</span>
+        <span class="pred-score">3-0</span></span>
+      <span class="pred-item"><span class="pred-k">比分双档</span>
+        <span class="pred-score sm">4-0 / 2-0</span></span>
+      <span class="pred-item"><span class="pred-k">±1球覆盖</span>
+        <span class="pred-v">57.6%</span></span>
+      <span class="pred-item"><span class="pred-k">信心</span><span style="color:var(--accent3);font-size:1.05rem;">★★★★☆</span></span>
+      <span class="pred-item"><span class="pred-k">总进球</span>
+        <span class="pred-v">均势总量 · 最可能 2 球</span></span>
+    </div>
+    
+    <div class="pred-row">
+      <span class="pred-label">半全场:</span>
+      <span class="pred-value"><b>主/主</b> <span class="pct pct-hi">52.7%</span><span style="color:var(--muted);"> ｜ 另路 平/主 28.2%</span><span style="color:var(--muted);"> · 双档 80.9%</span><span style="color:var(--muted);"> · 半场 <b>主55</b>/平40/客5</span><span style="color:var(--muted);"> · 半场若平则全场主胜 70%（连半场平一起算 28.2%）</span></span>
+    </div>
+    <div style="margin-top:0.35rem;font-size:0.76rem;color:var(--accent3);">⚠️ 本场竞彩未开出胜平负，<b>1X2 由比分盘反推</b>（31 档比分赔率去水后按主/平/客聚合）。</div>
+  </div>
+</div>
+
+
+<h2>四、预测汇总</h2>
+<details class="fold " data-fold open><summary class="fold-sum"><span class="fold-ico">▸</span><h3>4.1 胜负预测</h3><span class="fold-hint">7 场明细 · 含前日回顾</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>编号</th><th>主队</th><th>客队</th><th>倾向</th><th>方向可信度</th><th>备选方向</th><th>让球盘</th><th>让球可信度</th><th>冷门</th></tr></thead>
+  <tbody><tr><td><span class="tag tag-blue">周三001</span></td><td>大阪钢巴</td><td>柏太阳神</td><td><span class="tag tag-red">客胜 60.9%</span></td><td><span class="tag tag-green">可用</span></td><td style="text-align:center;color:var(--muted);">—</td><td style="text-align:center;white-space:nowrap;">受让 1<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（+1）</span></td><td style="white-space:nowrap;"><span class="tag tag-yellow">慎用</span> <span style="color:var(--muted);font-size:0.76rem;">让球胜 · 概率 46% · 置信中</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-yellow">47%</span></td></tr><tr><td><span class="tag tag-blue">周三002</span></td><td>鹿岛鹿角</td><td>町田泽维</td><td><span class="tag tag-green">主胜 38.0%</span></td><td><span class="tag tag-red">别跟</span></td><td><span class="tag tag-red">客胜 33.2%</span></td><td style="text-align:center;white-space:nowrap;">让 1<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-1）</span></td><td style="white-space:nowrap;"><span class="tag tag-green">可用</span> <span style="color:var(--muted);font-size:0.76rem;">让球负 · 概率 59% · 置信高</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-red">60%</span></td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>巴黎圣曼</td><td>马姆洛迪</td><td><span class="tag tag-green">主胜 87.6%</span></td><td><span class="tag tag-green">可用</span></td><td style="text-align:center;color:var(--muted);">—</td><td style="text-align:center;white-space:nowrap;">让 2<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-2）</span></td><td style="white-space:nowrap;"><span class="tag tag-red">别跟</span> <span style="color:var(--muted);font-size:0.76rem;">让球胜 · 概率 38% · 置信低</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-green">12%</span></td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>水晶宫</td><td>桑德兰</td><td><span class="tag tag-green">主胜 49.6%</span></td><td><span class="tag tag-yellow">慎用</span></td><td><span class="tag tag-yellow">平局 30.5%</span></td><td style="text-align:center;white-space:nowrap;">让 1<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-1）</span></td><td style="white-space:nowrap;"><span class="tag tag-green">可用</span> <span style="color:var(--muted);font-size:0.76rem;">让球负 · 概率 52% · 置信高</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-red">54%</span></td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>利物浦</td><td>伯恩茅斯</td><td><span class="tag tag-green">主胜 53.1%</span></td><td><span class="tag tag-green">可用</span></td><td style="text-align:center;color:var(--muted);">—</td><td style="text-align:center;white-space:nowrap;">让 1<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-1）</span></td><td style="white-space:nowrap;"><span class="tag tag-green">可用</span> <span style="color:var(--muted);font-size:0.76rem;">让球负 · 概率 53% · 置信高</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-red">54%</span></td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>那不勒斯</td><td>佛罗伦萨</td><td><span class="tag tag-green">主胜 62.3%</span></td><td><span class="tag tag-green">可用</span></td><td style="text-align:center;color:var(--muted);">—</td><td style="text-align:center;white-space:nowrap;">让 1<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-1）</span></td><td style="white-space:nowrap;"><span class="tag tag-red">别跟</span> <span style="color:var(--muted);font-size:0.76rem;">让球负 · 概率 41% · 置信低</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-yellow">43%</span></td></tr><tr><td><span class="tag tag-blue">周三007</span></td><td>埃因霍温</td><td>维迪斯</td><td><span class="tag tag-green">主胜 88.7%</span></td><td><span class="tag tag-green">可用</span></td><td style="text-align:center;color:var(--muted);">—</td><td style="text-align:center;white-space:nowrap;">让 3<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-3）</span></td><td style="white-space:nowrap;"><span class="tag tag-yellow">慎用</span> <span style="color:var(--muted);font-size:0.76rem;">让球负 · 概率 54% · 置信低</span></td><td style="text-align:center;white-space:nowrap;"><span class="tag tag-green">8%</span></td></tr></tbody>
+</table></div></div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 方向预测（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>倾向</th><th>上次方向可信度</th><th>让球盘</th><th>让球可信度</th><th>实际比分</th><th>实际结果</th><th>判定</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td style="font-weight:700;color:var(--accent);">主胜</td><td style="white-space:nowrap;"><span class="tag tag-yellow" title="当时倾向概率 45.2% · 当时 ★★">慎用</span></td><td style="white-space:nowrap;">让 1<span style="color:var(--muted);font-weight:400;font-size:0.76rem;">（-1）</span></td><td style="white-space:nowrap;"><span class="tag tag-green" title="让球负 · 当时概率 55.7% · 置信高 · 赔率 1.58">可用</span></td><td style="font-family:monospace;">0-1</td><td>客胜</td><td><span class="tag tag-red">❌ 未中</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）胜负：已出 1 场 · 命中 0（0%） · 未中 1 · 方向可信度均值 45.2%｜方向可信度分档 慎用40~50% 0/1（0%）。</p></div></details></div></details>
+<details class="fold " data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><h3>4.2 比分预测</h3><span class="fold-hint">7 场明细 · 含前日回顾</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>编号</th><th>主队</th><th>客队</th><th>预期进球(主/客)</th><th>比分预测</th><th>比分双档</th><th>±1球覆盖</th><th>Top3覆盖</th><th>可信度</th></tr></thead>
+  <tbody><tr><td><span class="tag tag-blue">周三001</span></td><td>大阪钢巴</td><td>柏太阳神</td><td style="font-family:monospace;white-space:nowrap;">1.18 / 1.88</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">1:2</b> <span class="pct pct-lo">12.8%</span></td><td style="font-family:monospace;white-space:nowrap;">1:1 <span class="pct pct-lo">12.4%</span> + 0:1 <span class="pct pct-lo">9.3%</span></td><td><span class="pct pct-hi">70%</span></td><td><span class="pct pct-lo">34%</span></td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三002</span></td><td>鹿岛鹿角</td><td>町田泽维</td><td style="font-family:monospace;white-space:nowrap;">1.18 / 1.09</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">1:1</b> <span class="pct pct-lo">15.1%</span></td><td style="font-family:monospace;white-space:nowrap;">1:0 <span class="pct pct-lo">11.9%</span> + 0:1 <span class="pct pct-lo">10.3%</span></td><td><span class="pct pct-hi">80%</span></td><td><span class="pct pct-lo">37%</span></td><td><span class="tag tag-green">可用</span></td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>巴黎圣曼</td><td>马姆洛迪</td><td style="font-family:monospace;white-space:nowrap;">2.95 / 0.51</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">2:0</b> <span class="pct pct-lo">15.7%</span></td><td style="font-family:monospace;white-space:nowrap;">3:0 <span class="pct pct-lo">14.4%</span> + 1:0 <span class="pct pct-lo">10.2%</span></td><td><span class="pct pct-mid">60%</span></td><td><span class="pct pct-lo">40%</span></td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>水晶宫</td><td>桑德兰</td><td style="font-family:monospace;white-space:nowrap;">1.65 / 1.29</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">1:1</b> <span class="pct pct-lo">13.9%</span></td><td style="font-family:monospace;white-space:nowrap;">1:0 <span class="pct pct-lo">11.3%</span> + 2:1 <span class="pct pct-lo">11.0%</span></td><td><span class="pct pct-hi">75%</span></td><td><span class="pct pct-lo">36%</span></td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>利物浦</td><td>伯恩茅斯</td><td style="font-family:monospace;white-space:nowrap;">1.87 / 1.24</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">1:1</b> <span class="pct pct-lo">12.2%</span></td><td style="font-family:monospace;white-space:nowrap;">2:1 <span class="pct pct-lo">11.9%</span> + 1:0 <span class="pct pct-lo">9.6%</span></td><td><span class="pct pct-hi">68%</span></td><td><span class="pct pct-lo">34%</span></td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>那不勒斯</td><td>佛罗伦萨</td><td style="font-family:monospace;white-space:nowrap;">1.97 / 1.15</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">2:1</b> <span class="pct pct-lo">11.9%</span></td><td style="font-family:monospace;white-space:nowrap;">1:1 <span class="pct pct-lo">11.6%</span> + 1:0 <span class="pct pct-lo">9.7%</span></td><td><span class="pct pct-hi">71%</span></td><td><span class="pct pct-lo">33%</span></td><td><span class="tag tag-yellow">慎用</span></td></tr><tr><td><span class="tag tag-blue">周三007</span></td><td>埃因霍温</td><td>维迪斯</td><td style="font-family:monospace;white-space:nowrap;">3.38 / 0.32</td><td style="font-family:monospace;white-space:nowrap;"><b style="color:var(--accent);">3:0</b> <span class="pct pct-lo">14.1%</span></td><td style="font-family:monospace;white-space:nowrap;">4:0 <span class="pct pct-lo">12.0%</span> + 2:0 <span class="pct pct-lo">11.8%</span></td><td><span class="pct pct-mid">58%</span></td><td><span class="pct pct-lo">38%</span></td><td><span class="tag tag-red">别跟</span></td></tr></tbody>
+</table></div></div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 比分预测（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>比分预测</th><th>上次概率</th><th>双档（概率）</th><th>实际</th><th>判定</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td style="font-family:monospace;font-weight:700;color:var(--accent);">1-1</td><td><span class="pct pct-lo">11.9%</span></td><td style="font-family:monospace;font-size:0.8rem;">1-0 <span class="pct pct-lo">10.7%</span> + 2-1 <span class="pct pct-lo">9.2%</span></td><td style="font-family:monospace;">0-1</td><td><span class="tag tag-red">❌ 未中</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）比分：已出 1 场 · 单点 0 · 双档 0 · 未中 1 · 首选概率均值 11.9% · 双档单格均值 9.9%。</p></div></details></div></details>
+<details class="fold " data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><h3>4.3 进球数预测</h3><span class="fold-hint">7 场明细 · 含前日回顾</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>编号</th><th>主队</th><th>客队</th><th>总进球倾向</th><th>P(≥3球)</th><th>P(≥4球)</th><th>最可能总进球</th><th>λ总分</th><th>半全场</th></tr></thead>
+  <tbody><tr><td><span class="tag tag-blue">周三001</span></td><td>大阪钢巴</td><td>柏太阳神</td><td><span class="tag tag-yellow" title="λ总分2.90">均势总量</span></td><td><span class="pct pct-mid">55%</span></td><td><span class="pct pct-lo">33%</span></td><td>2 球</td><td style="font-family:monospace;">2.90</td><td style="white-space:nowrap;"><b>客/客</b> <span class="pct pct-hi">29.3%</span><br><span style="color:var(--muted);">49% 双档 · 半场平则全场客 45%（含前提 19.6%）</span></td></tr><tr><td><span class="tag tag-blue">周三002</span></td><td>鹿岛鹿角</td><td>町田泽维</td><td><span class="tag tag-yellow" title="λ总分2.68">均势总量</span></td><td><span class="pct pct-mid">50%</span></td><td><span class="pct pct-lo">28%</span></td><td>2 球</td><td style="font-family:monospace;">2.68</td><td style="white-space:nowrap;"><b>主/主</b> <span class="pct pct-mid">20.7%</span><br><span style="color:var(--muted);">39% 双档（分散） · 半场平则全场平 34%（含前提 15.9%）</span></td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>巴黎圣曼</td><td>马姆洛迪</td><td><span class="tag tag-green" title="λ总分2.16">小球倾向</span></td><td><span class="pct pct-lo">37%</span></td><td><span class="pct pct-lo">17%</span></td><td>2 球</td><td style="font-family:monospace;">2.16</td><td style="white-space:nowrap;"><b>主/主</b> <span class="pct pct-hi">49.3%</span><br><span style="color:var(--muted);">80% 双档 · 半场平则全场主 67%（含前提 31.2%）</span></td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>水晶宫</td><td>桑德兰</td><td><span class="tag tag-yellow" title="λ总分2.75">均势总量</span></td><td><span class="pct pct-mid">52%</span></td><td><span class="pct pct-lo">30%</span></td><td>2 球</td><td style="font-family:monospace;">2.75</td><td style="white-space:nowrap;"><b>主/主</b> <span class="pct pct-mid">25.6%</span><br><span style="color:var(--muted);">44% 双档（分散） · 半场平则全场主 40%（含前提 18.3%）</span></td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>利物浦</td><td>伯恩茅斯</td><td><span class="tag tag-yellow" title="λ总分2.89">均势总量</span></td><td><span class="pct pct-mid">55%</span></td><td><span class="pct pct-lo">33%</span></td><td>2 球</td><td style="font-family:monospace;">2.89</td><td style="white-space:nowrap;"><b>主/主</b> <span class="pct pct-hi">28.5%</span><br><span style="color:var(--muted);">48% 双档 · 半场平则全场主 44%（含前提 19.2%）</span></td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>那不勒斯</td><td>佛罗伦萨</td><td><span class="tag tag-yellow" title="λ总分2.56">均势总量</span></td><td><span class="pct pct-mid">47%</span></td><td><span class="pct pct-lo">26%</span></td><td>2 球</td><td style="font-family:monospace;">2.56</td><td style="white-space:nowrap;"><b>主/主</b> <span class="pct pct-hi">30.9%</span><br><span style="color:var(--muted);">53% 双档 · 半场平则全场主 47%（含前提 21.7%）</span></td></tr><tr><td><span class="tag tag-blue">周三007</span></td><td>埃因霍温</td><td>维迪斯</td><td><span class="tag tag-yellow" title="λ总分2.72">均势总量</span></td><td><span class="pct pct-mid">51%</span></td><td><span class="pct pct-lo">29%</span></td><td>2 球</td><td style="font-family:monospace;">2.72</td><td style="white-space:nowrap;"><b>主/主</b> <span class="pct pct-hi">52.7%</span><br><span style="color:var(--muted);">81% 双档 · 半场平则全场主 70%（含前提 28.2%）</span></td></tr></tbody>
+</table></div></div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 进球数（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>总进球倾向</th><th>P(≥3 球)</th><th>最可能总进球</th><th>该档概率</th><th>实际</th><th>判定</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td>均势总量</td><td><span class="pct pct-mid">49.2%</span></td><td style="font-family:monospace;font-weight:700;color:var(--accent);">2 球</td><td><span class="pct pct-lo">24.9%</span></td><td style="font-family:monospace;">1 球</td><td><span class="tag tag-red">❌ 未中</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）进球数：已出 1 场 · 众数命中 0 · P(≥3) 均值 49.2% · 众数档均值 24.9%。</p></div></details><details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 半全场（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>首选</th><th>概率</th><th>次选 · 三选</th><th>实际（半场 → 全场）</th><th>判定</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td style="white-space:nowrap;font-weight:700;color:var(--accent);">主/主</td><td><span class="pct pct-mid">23.8%</span></td><td style="white-space:nowrap;font-size:0.8rem;">平/主 <span class="pct pct-lo">17.8%</span> · 平/平 <span class="pct pct-lo">16.1%</span></td><td style="font-family:monospace;white-space:nowrap;">0-1 → 0-1 <span style="color:var(--muted);">客/客</span></td><td><span class="tag tag-red">❌ 未中</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）半全场：已出 1 场 · 首选 0 · 前二 0 · 前三 0 · 未中 1 · 首选概率均值 23.8%。</p></div></details></div></details>
+<details class="fold " data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><h3>4.4 让球盘偏差清单</h3><span class="fold-hint">7 场明细 · 含前日回顾</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>编号</th><th>主队</th><th>客队</th><th>让球</th><th>最可能结果</th><th>赔率</th><th>市场</th><th>纯模型</th><th>联合校准</th><th>EV(参考)</th><th>最大分歧</th><th>让球可信度</th><th>冷门风险</th></tr></thead>
+  <tbody><tr><td><span class="tag tag-blue">周三002</span></td><td>鹿岛鹿角</td><td>町田泽维</td><td>-1</td><td><span class="tag tag-green">让球负</span></td><td style="font-family:monospace;">1.44</td><td>60.9%</td><td>61.8%</td><td><strong>59.0%</strong></td><td style="font-family:monospace;">0.85</td><td>3pp</td><td style="white-space:nowrap;"><span class="tag tag-green">可用</span></td><td>60%</td></tr><tr><td><span class="tag tag-blue">周三007</span></td><td>埃因霍温</td><td>维迪斯</td><td>-3</td><td><span class="tag tag-yellow">让球负</span></td><td style="font-family:monospace;">2.21</td><td>39.7%</td><td>73.4%</td><td><strong>53.8%</strong></td><td style="font-family:monospace;">1.19</td><td>34pp</td><td style="white-space:nowrap;"><span class="tag tag-yellow">慎用</span></td><td>8%</td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>利物浦</td><td>伯恩茅斯</td><td>-1</td><td><span class="tag tag-green">让球负</span></td><td style="font-family:monospace;">1.87</td><td>46.9%</td><td>65.3%</td><td><strong>53.2%</strong></td><td style="font-family:monospace;">0.99</td><td>18pp</td><td style="white-space:nowrap;"><span class="tag tag-green">可用</span></td><td>54%</td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>水晶宫</td><td>桑德兰</td><td>-1</td><td><span class="tag tag-green">让球负</span></td><td style="font-family:monospace;">1.67</td><td>52.6%</td><td>55.9%</td><td><strong>52.2%</strong></td><td style="font-family:monospace;">0.87</td><td>4pp</td><td style="white-space:nowrap;"><span class="tag tag-green">可用</span></td><td>54%</td></tr><tr><td><span class="tag tag-blue">周三001</span></td><td>大阪钢巴</td><td>柏太阳神</td><td>+1</td><td><span class="tag tag-yellow">让球胜</span></td><td style="font-family:monospace;">1.91</td><td>46.0%</td><td>49.8%</td><td><strong>46.3%</strong></td><td style="font-family:monospace;">0.88</td><td>4pp</td><td style="white-space:nowrap;"><span class="tag tag-yellow">慎用</span></td><td>47%</td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>那不勒斯</td><td>佛罗伦萨</td><td>-1</td><td><span class="tag tag-red">让球负</span></td><td style="font-family:monospace;">2.1</td><td>41.8%</td><td>42.8%</td><td><strong>41.4%</strong></td><td style="font-family:monospace;">0.87</td><td>3pp</td><td style="white-space:nowrap;"><span class="tag tag-red">别跟</span></td><td>43%</td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>巴黎圣曼</td><td>马姆洛迪</td><td>-2</td><td><span class="tag tag-red">让球胜</span></td><td style="font-family:monospace;">1.94</td><td>45.2%</td><td>29.7%</td><td><strong>38.2%</strong></td><td style="font-family:monospace;">0.74</td><td>16pp</td><td style="white-space:nowrap;"><span class="tag tag-red">别跟</span></td><td>12%</td></tr></tbody>
+</table></div></div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 让球盘（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>让球盘</th><th>预测</th><th>上次让球可信度</th><th>上次概率</th><th>当时赔率</th><th>实际比分</th><th>实际让球</th><th>判定</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td style="font-family:monospace;">-1</td><td style="font-weight:700;color:var(--accent3);">让球负</td><td style="white-space:nowrap;"><span class="tag tag-green" title="让球负 · 当时概率 55.7% · 置信高 · 赔率 1.58">可用</span></td><td><span class="pct pct-mid">55.7%</span></td><td style="font-family:monospace;color:var(--muted);">1.58</td><td style="font-family:monospace;">0-1</td><td style="font-family:monospace;">让球负</td><td><span class="tag tag-green">✅ 命中</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）让球：已出 1 场 · 命中 1（100%） · 未中 0 · 概率均值 55.7%｜让球可信度分档 可用≥50% 1/1（100%）。</p></div></details></div></details>
+<details class="fold " data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><h3>4.5 冷门风险明细</h3><span class="fold-hint">7 场明细 · 含前日回顾</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>编号</th><th>主队</th><th>客队</th><th>风险</th><th>冷门概率</th><th>市场首选</th><th>模型−市场</th><th>|让球|</th><th>λ和</th><th>市场熵</th></tr></thead>
+  <tbody><tr><td><span class="tag tag-blue">周三002</span></td><td>鹿岛鹿角</td><td>町田泽维</td><td><span class="tag tag-red">高</span></td><td style="font-family:monospace;font-weight:700;">60.3%</td><td>主胜 38.0%</td><td>+0.2pp</td><td>1</td><td>2.91</td><td>1.092</td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>水晶宫</td><td>桑德兰</td><td><span class="tag tag-red">高</span></td><td style="font-family:monospace;font-weight:700;">54.5%</td><td>主胜 46.2%</td><td>-2.2pp</td><td>1</td><td>2.98</td><td>1.062</td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>利物浦</td><td>伯恩茅斯</td><td><span class="tag tag-red">高</span></td><td style="font-family:monospace;font-weight:700;">53.5%</td><td>主胜 52.2%</td><td>-17.5pp</td><td>1</td><td>3.13</td><td>1.023</td></tr><tr><td><span class="tag tag-blue">周三001</span></td><td>大阪钢巴</td><td>柏太阳神</td><td><span class="tag tag-yellow">中</span></td><td style="font-family:monospace;font-weight:700;">47.4%</td><td>客胜 53.2%</td><td>-3.0pp</td><td>1</td><td>3.14</td><td>1.016</td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>那不勒斯</td><td>佛罗伦萨</td><td><span class="tag tag-yellow">中</span></td><td style="font-family:monospace;font-weight:700;">43.4%</td><td>主胜 56.6%</td><td>+0.6pp</td><td>1</td><td>2.77</td><td>0.983</td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>巴黎圣曼</td><td>马姆洛迪</td><td><span class="tag tag-green">低</span></td><td style="font-family:monospace;font-weight:700;">11.6%</td><td>主胜 83.6%</td><td>-3.2pp</td><td>2</td><td>2.34</td><td>0.551</td></tr><tr><td><span class="tag tag-blue">周三007</span></td><td>埃因霍温</td><td>维迪斯</td><td><span class="tag tag-green">低</span></td><td style="font-family:monospace;font-weight:700;">7.9%</td><td>主胜 88.1%</td><td>-15.9pp</td><td>3</td><td>2.94</td><td>0.445</td></tr></tbody>
+</table></div></div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 冷门风险（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>风险</th><th>冷门概率</th><th>市场首选</th><th>首选概率</th><th>实际结果</th><th>是否爆冷</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td><span class="tag tag-red">高</span></td><td style="font-family:monospace;">54.1%</td><td>主胜</td><td><span class="pct pct-lo">43.7%</span></td><td>客胜</td><td><span class="tag tag-red">🔴 爆冷</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）冷门：已出 1 场 · 实际爆冷 1 · 冷门概率均值 54.1%｜高风险 1/1（100%）。</p></div></details></div></details>
+<details class="fold " data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><h3>4.6 大比分观察</h3><span class="fold-hint">7 场明细 · 含前日回顾</span><span class="fold-cta"></span></summary><div class="fold-body"><div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>编号</th><th>主队</th><th>客队</th><th>市场隐含P(6+)</th><th>校准P(6+)</th><th>校准P(7+)</th><th>其中正好6球</th><th>6档赔率</th><th>7+档赔率</th><th>校准EV(7+)</th><th>等级</th></tr></thead>
+  <tbody><tr><td><span class="tag tag-blue">周三007</span></td><td>埃因霍温</td><td>维迪斯</td><td>30.4%</td><td><strong>27.5%</strong></td><td>18.0%</td><td>9.4%</td><td style="font-family:monospace;">6.2</td><td style="font-family:monospace;">4.55</td><td style="font-family:monospace;">0.82</td><td><span class="tag tag-red">高</span></td></tr><tr><td><span class="tag tag-blue">周三003</span></td><td>巴黎圣曼</td><td>马姆洛迪</td><td>13.9%</td><td><strong>11.1%</strong></td><td>5.2%</td><td>5.8%</td><td style="font-family:monospace;">11</td><td style="font-family:monospace;">12</td><td style="font-family:monospace;">0.63</td><td><span class="tag tag-yellow">中</span></td></tr><tr><td><span class="tag tag-blue">周三006</span></td><td>那不勒斯</td><td>佛罗伦萨</td><td>11.6%</td><td><strong>9.0%</strong></td><td>3.6%</td><td>5.4%</td><td style="font-family:monospace;">12</td><td style="font-family:monospace;">16</td><td style="font-family:monospace;">0.58</td><td><span class="tag tag-blue">低</span></td></tr><tr><td><span class="tag tag-blue">周三001</span></td><td>大阪钢巴</td><td>柏太阳神</td><td>10.3%</td><td><strong>7.9%</strong></td><td>2.9%</td><td>5.0%</td><td style="font-family:monospace;">13</td><td style="font-family:monospace;">19</td><td style="font-family:monospace;">0.55</td><td><span class="tag tag-blue">低</span></td></tr><tr><td><span class="tag tag-blue">周三005</span></td><td>利物浦</td><td>伯恩茅斯</td><td>9.5%</td><td><strong>7.1%</strong></td><td>2.5%</td><td>4.6%</td><td style="font-family:monospace;">14</td><td style="font-family:monospace;">21</td><td style="font-family:monospace;">0.54</td><td><span class="tag tag-blue">低</span></td></tr><tr><td><span class="tag tag-blue">周三002</span></td><td>鹿岛鹿角</td><td>町田泽维</td><td>7.4%</td><td><strong>5.3%</strong></td><td>1.9%</td><td>3.5%</td><td style="font-family:monospace;">18</td><td style="font-family:monospace;">27</td><td style="font-family:monospace;">0.50</td><td><span class="tag tag-blue">低</span></td></tr><tr><td><span class="tag tag-blue">周三004</span></td><td>水晶宫</td><td>桑德兰</td><td>6.7%</td><td><strong>4.8%</strong></td><td>1.7%</td><td>3.1%</td><td style="font-family:monospace;">20</td><td style="font-family:monospace;">29</td><td style="font-family:monospace;">0.49</td><td><span class="tag tag-blue">低</span></td></tr></tbody>
+</table></div></div>
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 大比分观察（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="table-wrap"><table>
+<thead><tr><th>编号 · 联赛</th><th>对阵</th><th>λ 总分</th><th>P(6+)</th><th>实际总进球</th><th>是否 6+</th></tr></thead>
+<tbody><tr><td><span class="tag tag-blue">周二001</span> 澳超</td><td>阿德莱德 vs 布里斯班</td><td style="font-family:monospace;color:var(--muted);">2.64</td><td><span class="pct pct-lo">5.2%</span></td><td style="font-family:monospace;">1 球</td><td><span class="tag tag-green">✅ 未出</span></td></tr></tbody></table></div>
+<p style="font-size:0.78rem;color:var(--muted);margin-top:0.45rem;">前日（2026-12-15）大比分：已出 1 场 · 实际 6+ 0 场 · 模型期望 0.05 场 · P(6+) 均值 5.2%。</p></div></details></div></details>
+
+<h2>五、当日赛事联赛与杯赛形势</h2>
+
+
+  
+<details class="fold fold-league" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>日职 <span class="h4-sub">· 小组积分榜</span></b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="league-src">数据更新：2026-12-16 11:33 ｜ 来源 中国体育彩票（sporttery.cn）</div>
+    <div class="lg-split">
+      <div class="lg-col">
+        <div class="col-h">积分榜</div>
+        <div class="std-grp">
+          <div class="std-grp-block">
+            <div class="gname">Group Stage East 组</div>
+            <table class="league-tbl standings std-main">
+              <tr><th>#</th><th class="cell-left">球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>分</th></tr>
+              <tr class="hi"><td>1</td><td class="cell-left">鹿岛鹿角</td><td>18</td><td>13</td><td>4</td><td>1</td><td>29</td><td>9</td><td>+20</td><td class="pts">45</td></tr>
+              <tr class=""><td>2</td><td class="cell-left">东京FC</td><td>18</td><td>9</td><td>6</td><td>3</td><td>28</td><td>16</td><td>+12</td><td class="pts">37</td></tr>
+              <tr class="hi"><td>3</td><td class="cell-left">町田泽维</td><td>18</td><td>8</td><td>8</td><td>2</td><td>23</td><td>19</td><td>+4</td><td class="pts">37</td></tr>
+              <tr class=""><td>4</td><td class="cell-left">川崎前锋</td><td>18</td><td>7</td><td>4</td><td>7</td><td>23</td><td>27</td><td>-4</td><td class="pts">28</td></tr>
+              <tr class=""><td>5</td><td class="cell-left">东京绿茵</td><td>18</td><td>7</td><td>4</td><td>7</td><td>19</td><td>25</td><td>-6</td><td class="pts">28</td></tr>
+              <tr class=""><td>6</td><td class="cell-left">浦和红钻</td><td>18</td><td>7</td><td>4</td><td>7</td><td>25</td><td>18</td><td>+7</td><td class="pts">25</td></tr>
+              <tr class=""><td>7</td><td class="cell-left">横滨水手</td><td>18</td><td>6</td><td>2</td><td>10</td><td>28</td><td>29</td><td>-1</td><td class="pts">20</td></tr>
+              <tr class="hi"><td>8</td><td class="cell-left">柏太阳神</td><td>18</td><td>6</td><td>1</td><td>11</td><td>21</td><td>24</td><td>-3</td><td class="pts">20</td></tr>
+              <tr class=""><td>9</td><td class="cell-left">水户蜀葵</td><td>18</td><td>2</td><td>8</td><td>8</td><td>19</td><td>35</td><td>-16</td><td class="pts">18</td></tr>
+              <tr class=""><td>10</td><td class="cell-left">千叶市原</td><td>18</td><td>3</td><td>3</td><td>12</td><td>18</td><td>31</td><td>-13</td><td class="pts">12</td></tr>
+            </table>
+          </div>
+          <div class="std-grp-block">
+            <div class="gname">Group Stage West 组</div>
+            <table class="league-tbl standings std-main">
+              <tr><th>#</th><th class="cell-left">球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>分</th></tr>
+              <tr class=""><td>1</td><td class="cell-left">神户胜利</td><td>18</td><td>9</td><td>6</td><td>3</td><td>27</td><td>21</td><td>+6</td><td class="pts">35</td></tr>
+              <tr class=""><td>2</td><td class="cell-left">大阪樱花</td><td>18</td><td>7</td><td>6</td><td>5</td><td>26</td><td>19</td><td>+7</td><td class="pts">31</td></tr>
+              <tr class=""><td>3</td><td class="cell-left">名古屋鲸</td><td>18</td><td>8</td><td>5</td><td>5</td><td>31</td><td>28</td><td>+3</td><td class="pts">31</td></tr>
+              <tr class=""><td>4</td><td class="cell-left">广岛三箭</td><td>18</td><td>8</td><td>4</td><td>6</td><td>29</td><td>21</td><td>+8</td><td class="pts">30</td></tr>
+              <tr class="hi"><td>5</td><td class="cell-left">大阪钢巴</td><td>18</td><td>5</td><td>8</td><td>5</td><td>26</td><td>22</td><td>+4</td><td class="pts">28</td></tr>
+              <tr class=""><td>6</td><td class="cell-left">冈山绿雉</td><td>18</td><td>6</td><td>6</td><td>6</td><td>24</td><td>25</td><td>-1</td><td class="pts">26</td></tr>
+              <tr class=""><td>7</td><td class="cell-left">清水鼓动</td><td>18</td><td>4</td><td>8</td><td>6</td><td>19</td><td>21</td><td>-2</td><td class="pts">24</td></tr>
+              <tr class=""><td>8</td><td class="cell-left">京都</td><td>18</td><td>5</td><td>5</td><td>8</td><td>19</td><td>26</td><td>-7</td><td class="pts">23</td></tr>
+              <tr class=""><td>9</td><td class="cell-left">长崎航海</td><td>18</td><td>6</td><td>2</td><td>10</td><td>20</td><td>28</td><td>-8</td><td class="pts">21</td></tr>
+              <tr class=""><td>10</td><td class="cell-left">福冈黄蜂</td><td>18</td><td>3</td><td>8</td><td>7</td><td>17</td><td>27</td><td>-10</td><td class="pts">21</td></tr>
+            </table>
+          </div>
+        </div>
+    <div class="std-legend">高亮＝本日参赛队</div>
+      </div>
+      <div class="lg-col">
+        <div class="col-h">形势分析</div>
+        <div class="league-impact">
+          <div class="impact-row"><span class="tag tag-blue">周三001</span> 大阪钢巴 vs 柏太阳神</div>
+<div class="sit-block">
+<div class="sit-row"><span class="sit-team">大阪钢巴</span><span class="sit-now">Group Stage West 组第 5 · 28 分（18 场 5胜8平5负）→ <b>小组出局</b></span></div>
+<div class="sit-row"><span class="sit-team">柏太阳神</span><span class="sit-now">Group Stage East 组第 8 · 20 分（18 场 6胜1平11负）→ <b>小组出局</b></span></div>
+<div class="sit-line">小组赛已收官（各组均踢满 6 轮），榜单为最终成绩，本场淘汰赛不再产生小组积分变动；淘汰赛阶段无积分榜，晋级只看两回合比分。</div>
+</div>
+          <div class="impact-row"><span class="tag tag-blue">周三002</span> 鹿岛鹿角 vs 町田泽维</div>
+<div class="sit-block">
+<div class="sit-row"><span class="sit-team">鹿岛鹿角</span><span class="sit-now">Group Stage East 组第 1 · 45 分（18 场 13胜4平1负）→ <b>出线</b></span></div>
+<div class="sit-row"><span class="sit-team">町田泽维</span><span class="sit-now">Group Stage East 组第 3 · 37 分（18 场 8胜8平2负）→ <b>转南美杯</b></span></div>
+<div class="sit-line">小组赛已收官（各组均踢满 6 轮），榜单为最终成绩，本场淘汰赛不再产生小组积分变动；淘汰赛阶段无积分榜，晋级只看两回合比分。</div>
+</div>
+        </div>
+      </div>
+    </div></div></details>
+
+  
+<details class="fold fold-league" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>杯赛</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><p class="league-note">体彩、7M、腾讯体育、Fox Sports、UEFA 官方五个来源都未收录该赛事积分榜，本节跳过排名与形势分析。</p></div></details>
+
+  
+<details class="fold fold-league" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>英联赛杯</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><p class="league-note">杯赛赛制无联赛积分榜。本节其余联赛展示真实积分榜。</p></div></details>
+
+  
+<details class="fold fold-league" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>意大利杯</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><p class="league-note">体彩、7M、腾讯体育、Fox Sports、UEFA 官方五个来源都未收录该赛事积分榜，本节跳过排名与形势分析。</p></div></details>
+
+  
+<details class="fold fold-league" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>荷兰杯</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><p class="league-note">体彩、7M、腾讯体育、Fox Sports、UEFA 官方五个来源都未收录该赛事积分榜，本节跳过排名与形势分析。</p></div></details>
+
+
+
+<h2>六、串关推荐</h2>
+<div class="parlay-section">
+  <h3>方向串关推荐</h3>
+  <table class="parlay-table">
+    <tr><th>类型</th><th>组合</th><th>组合赔率</th><th>综合概率</th><th>信心评级</th></tr>
+    <tr class="parlay-confident"><td class="cell-left"><strong>方向串关 A</strong><br><span style="font-size:0.72rem;color:var(--muted);">2串1：评级最高（4-5★优先）的2场，只取「倾向」不押比分；已剔除高冷门风险场次</span></td><td class="cell-left">[周三003]巴黎圣曼vs马姆洛迪 主胜 × [周三007]埃因霍温vs维迪斯 主胜</td><td style="font-family:monospace;font-weight:700;">1.36</td><td>77.7%</td><td><span style="color:var(--accent3);font-size:1.05rem;">★★★★☆</span></td></tr><tr class="parlay-confident"><td class="cell-left"><strong>方向串关 B</strong><br><span style="font-size:0.72rem;color:var(--muted);">2串1：评级最高（4-5★优先）的2场，只取「倾向」不押比分；已剔除高冷门风险场次</span></td><td class="cell-left">[周三006]那不勒斯vs佛罗伦萨 主胜 × [周三001]大阪钢巴vs柏太阳神 客胜</td><td style="font-family:monospace;font-weight:700;">2.56</td><td>37.9%</td><td><span style="color:var(--accent3);font-size:1.05rem;">★★★☆☆</span></td></tr>
+  </table>
+  <div class="parlay-note">注：以「倾向」（胜/平/负）为串关腿，不押具体比分。长期回测单腿方向命中约 54%、3 腿全中约 25%，是唯一接近盈亏平衡的串关口径（比分串关全中率不到 1%，仅供博高赔）。</div>
+</div>
+
+<div class="parlay-section">
+  <h3>比分串关推荐</h3>
+  <table class="parlay-table">
+    <tr><th>类型</th><th>组合</th><th>组合赔率</th><th>综合概率</th><th>信心评级</th></tr>
+    <tr class="parlay-confident"><td class="cell-left"><strong>信心串关 A</strong><br><span style="font-size:0.72rem;color:var(--muted);">2串1：取评级最高（4-5★优先）的2场，比分腿用模型首选比分；已剔除高冷门风险场次</span></td><td class="cell-left">[周三003]巴黎圣曼vs马姆洛迪 2-0 × [周三007]埃因霍温vs维迪斯 3-0</td><td style="font-family:monospace;font-weight:700;">38.06</td><td>2.21%</td><td><span style="color:var(--accent3);font-size:1.05rem;">★★★★☆</span></td></tr><tr class="parlay-confident"><td class="cell-left"><strong>信心串关 B</strong><br><span style="font-size:0.72rem;color:var(--muted);">2串1：取评级最高（4-5★优先）的2场，比分腿用模型首选比分；已剔除高冷门风险场次</span></td><td class="cell-left">[周三006]那不勒斯vs佛罗伦萨 2-1 × [周三001]大阪钢巴vs柏太阳神 1-2</td><td style="font-family:monospace;font-weight:700;">39.00</td><td>1.52%</td><td><span style="color:var(--accent3);font-size:1.05rem;">★★★☆☆</span></td></tr><tr class="parlay-upset"><td class="cell-left"><strong>冷门串关 A</strong><br><span style="font-size:0.72rem;color:var(--muted);">2串1：凯利异常/排名背离/德比双平等博平博冷方向，小注博高赔</span></td><td class="cell-left">[周三003]巴黎圣曼vs马姆洛迪 2-0 × [周三007]埃因霍温vs维迪斯 3-0</td><td style="font-family:monospace;font-weight:700;">38.06</td><td>2.21%</td><td><span style="color:var(--accent3);font-size:1.05rem;">★★★★☆</span></td></tr><tr class="parlay-upset"><td class="cell-left"><strong>冷门串关 B</strong><br><span style="font-size:0.72rem;color:var(--muted);">2串1：凯利异常/排名背离/德比双平等博平博冷方向，小注博高赔</span></td><td class="cell-left">[周三001]大阪钢巴vs柏太阳神 1-2 × [周三006]那不勒斯vs佛罗伦萨 2-1</td><td style="font-family:monospace;font-weight:700;">39.00</td><td>1.52%</td><td><span style="color:var(--accent3);font-size:1.05rem;">★★★☆☆</span></td></tr>
+  </table>
+  <div class="parlay-note">注：综合概率为各场比分腿概率连乘。<b>比分串关 3 腿全中率不到 1%</b>，组合概率常低至 0.1%~0.4%——请当买彩票而非投资建议，切勿重注。想提高命中率请看上表 <b>Top3 覆盖 / ±1球覆盖</b>，而非串关。信心串关绿色背景，冷门串关橙色背景（博平/博冷高赔方向）；组数与腿数随当日场次数量调整。</div>
+</div>
+
+<details class="fold fold-recap" data-fold><summary class="fold-sum"><span class="fold-ico">▸</span><b>📅 前日回顾 · 串关（2026-12-15）</b><span class="fold-hint"></span><span class="fold-cta"></span></summary><div class="fold-body"><div class="parlay-section">
+  
+  <div class="parlay-note">前一日（2026-12-15）报告无串关表格，无可回顾内容。</div>
+</div></div></details>
+
+
+<h2>📊 动态校准与历史命中率</h2>
+<div class="calibration-box">
+  <div class="cal-item">
+    <span>近5期预测总进球均值</span>
+    <span><strong>3.01球</strong> | 实际均值: <strong>2.60球</strong></span>
+  </div>
+  <div class="cal-item">
+    <span>系统偏差比</span>
+    <span><strong style="color:var(--accent3);">1.14</strong> → 模型系统性低估 → λ×<strong>0.92</strong> 已应用</span>
+  </div>
+  <div class="cal-item">
+    <span>H2H 方向性再分配</span>
+    <span><strong style="color:var(--accent2);">0</strong> 场应用总量守恒再分配，胜负记录直接参与λ分配</span>
+  </div>
+  <div class="cal-item">
+    <span>零封修正效果</span>
+    <span>零封频率≤15%→P(0)×0.6，16-25%→×0.8，26-40%→×1.0，&gt;40%→×1.2，逐场已应用</span>
+  </div>
+  <div class="cal-item"><span>2026-12-15（1场）</span><span>预测均值 <strong>2.64</strong> | 实际均值 <strong>1.00</strong> | 偏差比 <strong>0.38</strong></span></div><div class="cal-item"><span>2026-12-14（6场）</span><span>预测均值 <strong>3.04</strong> | 实际均值 <strong>2.67</strong> | 偏差比 <strong>0.88</strong></span></div><div class="cal-item"><span>2026-12-13（20场）</span><span>预测均值 <strong>3.01</strong> | 实际均值 <strong>3.95</strong> | 偏差比 <strong>1.31</strong></span></div><div class="cal-item"><span>2026-12-12（20场）</span><span>预测均值 <strong>2.86</strong> | 实际均值 <strong>2.85</strong> | 偏差比 <strong>1.00</strong></span></div><div class="cal-item"><span>2026-12-11（8场）</span><span>预测均值 <strong>2.99</strong> | 实际均值 <strong>2.00</strong> | 偏差比 <strong>0.67</strong></span></div><div class="cal-item"><span>2026-12-10（10场）</span><span>预测均值 <strong>3.05</strong> | 实际均值 <strong>3.30</strong> | 偏差比 <strong>1.08</strong></span></div><div class="cal-item"><span>2026-12-09（10场）</span><span>预测均值 <strong>3.47</strong> | 实际均值 <strong>2.40</strong> | 偏差比 <strong>0.69</strong></span></div>
+</div>
+
+
+</div>
+
+<div class="footer">
+  <div class="container">
+    <p><strong>数据来源：</strong>P0级（官方赔率数据，网易彩票） | P1级（联赛积分榜来源 中国体育彩票 sporttery.cn；H2H 与赛程来源 7m.com.cn / data.7m.com.cn） | P2级（伤停与赛前名单：Lineups Today / 香港赛马会赛前简报 / 德甲与荷甲官方）</p>
+    <p style="margin-top:0.5rem;">AI泊松模型V3.3 · 指数衰减加权 · 主客场分拆λ · xG融合 · H2H总量因子+方向性再分配 · 市场概率混合(80%,总量守恒) · Platt校准 · 比分矩阵对齐发布三率 · 让球盘联合校准 · 冷门风险分层 · 大比分(6+/7+)观察 · 动态校准 · 零封修正</p>
+    <p style="margin-top:0.5rem;">报告生成时间: 2026-12-16 | 仅供数据分析参考，不构成投注建议</p>
+  </div>
+</div>
+
+<style>
+  h2, h3 { scroll-margin-top: 1.2rem; }
+  .toc-nav {
+    /* 容器 1080px 居中 ⇒ 内容右缘距视口右 = (100vw-1080)/2。
+       定位须满足 right + width ≤ 该间距 - 16px，否则会压住正文。 */
+    --toc-w: 140px;
+    position: fixed; top: 50%;
+    right: clamp(8px, calc((100vw - 1080px) / 2 - var(--toc-w) - 16px), 32px);
+    transform: translateY(-50%); width: var(--toc-w); max-height: 76vh; overflow-y: auto;
+    background: rgba(255,255,255,0.96); border: 1px solid rgba(0,0,0,0.09);
+    border-radius: 10px; padding: 0.7rem 0.5rem; z-index: 60;
+    box-shadow: 0 4px 22px rgba(0,0,0,0.09); font-size: 0.78rem;
+    scrollbar-width: thin;
+  }
+  @media (min-width: 1600px) { .toc-nav { --toc-w: 168px; font-size: 0.8rem; } }
+  .toc-nav::-webkit-scrollbar { width: 4px; }
+  .toc-nav::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.16); border-radius: 2px; }
+  .toc-head {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--muted, #6c757d);
+    padding: 0 0.55rem 0.45rem; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.35rem;
+  }
+  .toc-list { list-style: none; margin: 0; padding: 0; }
+  .toc-nav a {
+    display: block; padding: 0.32rem 0.55rem; color: var(--muted, #6c757d); text-decoration: none;
+    border-left: 2px solid transparent; border-radius: 0 4px 4px 0; line-height: 1.42;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: none;
+  }
+  .toc-nav a:hover { color: var(--ink, #1a1a2e); background: rgba(0,0,0,0.045); }
+  .toc-nav a.lv3 { padding-left: 1.05rem; font-size: 0.72rem; opacity: 0.9; }
+  .toc-nav a.active {
+    color: var(--accent, #e63946); border-left-color: var(--accent, #e63946);
+    background: rgba(230,57,70,0.08); font-weight: 600;
+  }
+  .toc-toggle {
+    position: fixed; right: 14px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%;
+    border: none; background: var(--accent, #e63946); color: #fff; font-size: 1.15rem;
+    cursor: pointer; z-index: 61; box-shadow: 0 4px 14px rgba(230,57,70,0.36);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toc-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.28); z-index: 59; }
+  /* 返回顶部：与目录按钮同侧堆叠，避开已被 toc-toggle 占用的 bottom:22px */
+  .back-top {
+    position: fixed; right: 14px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid currentColor; background: #fff; color: var(--accent, #e63946);
+    cursor: pointer; z-index: 62; box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .back-top:hover { background: rgba(230,57,70,0.08); }
+  .bt-ico { font-size: 1.02rem; font-weight: 700; line-height: 1; }
+  .bt-txt { font-size: 0.56rem; line-height: 1; letter-spacing: 0.04em; }
+  @media (max-width: 1399px) { .back-top { bottom: 78px; } }
+  @media print { .back-top { display: none !important; } }
+  @media (min-width: 1400px) { .toc-toggle { display: none; } }
+  @media (max-width: 1399px) {
+    .toc-nav {
+      --toc-w: 210px; right: 12px;
+      transform: translateY(-50%) translateX(calc(100% + 26px));
+      transition: transform 0.24s ease; max-height: 70vh; font-size: 0.82rem;
+    }
+    .toc-nav.open { transform: translateY(-50%) translateX(0); }
+  }
+</style>
+<nav id="tocNav" class="toc-nav" aria-label="章节导航">
+  <div class="toc-head">目录</div>
+  <ul class="toc-list" id="tocList"></ul>
+</nav>
+<button id="tocToggle" class="toc-toggle" type="button" aria-label="打开章节目录" aria-expanded="false">&#9776;</button>
+<button id="backTop" class="back-top" type="button" aria-label="返回顶部" title="返回顶部"><span class="bt-ico">&#8593;</span><span class="bt-txt">顶部</span></button>
+<script>
+(function () {
+  var nav = document.getElementById('tocNav');
+  var list = document.getElementById('tocList');
+  var btn = document.getElementById('tocToggle');
+  if (!nav || !list) return;
+  var scope = document.querySelector('body > .container') || document.body;
+  // 目录只收主章节：前日回顾 · 明细折叠、动态校准 · 附录、串关表内两个子标题均不进目录
+  // （第六节只留「六、串关推荐」一项）；滚动高亮仍按全量标题计算，
+  // 命中被排除标题时回退到前一个已入目录标题。
+  var SKIP_TOC = /前日回顾|动态校准|^(方向|比分)串关推荐$/;
+  var heads = [].filter.call(scope.querySelectorAll('h2, h3'), function (h) {
+    return (h.textContent || '').trim().length > 0;
+  });
+  var tocHeads = heads.filter(function (h) {
+    return !SKIP_TOC.test((h.textContent || '').trim());
+  });
+  if (!tocHeads.length) { nav.style.display = 'none'; if (btn) btn.style.display = 'none'; return; }
+
+  var seq = 0;
+  tocHeads.forEach(function (h) {
+    var txt = (h.textContent || '').trim().replace(/\s+/g, ' ');
+    if (!h.id) h.id = 'sec-' + (++seq);
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = txt;
+    a.title = txt;
+    if (h.tagName.toLowerCase() === 'h3') a.className = 'lv3';
+    a.addEventListener('click', function () {
+      // 目标标题藏在折叠区里时先展开，否则目录跳转会落到不可见位置
+      var d = h.closest('details.fold');
+      if (d && !d.open) d.open = true;
+      closeNav();
+    });
+    var li = document.createElement('li');
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+
+  var links = [].slice.call(list.querySelectorAll('a'));
+  var mask = null;
+
+  function closeNav() {
+    nav.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (mask) { mask.remove(); mask = null; }
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      mask = document.createElement('div');
+      mask.className = 'toc-mask';
+      mask.addEventListener('click', closeNav);
+      document.body.appendChild(mask);
+    } else if (mask) { mask.remove(); mask = null; }
+  });
+
+  var current = tocHeads[0];
+  function spy() {
+    var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+    var pick = tocHeads[0];
+    if (atBottom) {
+      for (var k = heads.length - 1; k >= 0; k--) {
+        if (heads[k].offsetParent !== null) { pick = heads[k]; break; }
+      }
+    } else {
+      for (var i = 0; i < heads.length; i++) {
+        // 未展开的折叠区里标题不可见，跳过，避免目录高亮到隐藏项
+        if (heads[i].offsetParent === null) continue;
+        if (heads[i].getBoundingClientRect().top <= 140) pick = heads[i];
+      }
+    }
+    // 目录未收录的标题 → 高亮回退到它之前最近的一个已收录标题
+    if (SKIP_TOC.test((pick.textContent || '').trim())) {
+      for (var j = heads.indexOf(pick) - 1; j >= 0; j--) {
+        if (!SKIP_TOC.test((heads[j].textContent || '').trim())) { pick = heads[j]; break; }
+      }
+    }
+    if (pick === current) return;
+    current = pick;
+    var activeId = '#' + pick.id;
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === activeId); });
+    var act = list.querySelector('a.active');
+    if (act && nav.classList.contains('open') === false) {
+      var nr = nav.getBoundingClientRect(), ar = act.getBoundingClientRect();
+      if (ar.top < nr.top + 30 || ar.bottom > nr.bottom - 8) {
+        nav.scrollTop += (ar.top - nr.top) - (nav.clientHeight / 2) + (ar.height / 2);
+      }
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { spy(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', spy, { passive: true });
+  spy();
+})();
+</script>
+<script>
+(function () {
+  var ds = [].slice.call(document.querySelectorAll('details.fold[data-fold]'));
+  // 打印前展开所有折叠，避免纸面缺内容
+  window.addEventListener('beforeprint', function () {
+    ds.forEach(function (d) { d.open = true; });
+  });
+})();
+(function () {
+  var b = document.getElementById('backTop');
+  if (!b) return;
+  var queued = false;
+  function upd() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    b.classList.toggle('show', y > 400);
+    queued = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(upd);
+    else upd();
+  }, { passive: true });
+  b.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
