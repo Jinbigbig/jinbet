@@ -207,6 +207,8 @@ TEAM_CITY = {
     '比亚韦': 'Bialystok', '安德莱': 'Brussels', '圣图尔登': 'Sint-Truiden',
     # 2026-12-11 补充：德乙缺失映射（马格德堡=马格德堡）
     '马格德堡': 'Magdeburg',
+    # 2026-12-17 补充：欧协联缺失映射（贝红星=贝尔格莱德；北西兰=法鲁姆）
+    '贝红星': 'Belgrade', '北西兰': 'Farum',
 }
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
@@ -298,6 +300,8 @@ CITY_ZH = {
     'Beijing': '北京', 'Kiel': '基尔', 'Johor Bahru': '新山',
     # 2026-12-10 补充
     'Bialystok': '比亚韦斯托克', 'Sint-Truiden': '圣特雷登',
+    # 2026-12-17 补充
+    'Belgrade': '贝尔格莱德', 'Farum': '法鲁姆',
 }
 
 GRADE_TXT = {
