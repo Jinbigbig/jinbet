@@ -209,6 +209,9 @@ TEAM_CITY = {
     '马格德堡': 'Magdeburg',
     # 2026-12-17 补充：欧协联缺失映射（贝红星=贝尔格莱德；北西兰=法鲁姆）
     '贝红星': 'Belgrade', '北西兰': 'Farum',
+    # 2026-12-18 补充：澳超/德乙/荷乙/英冠/美职缺失映射
+    '纽伦堡': 'Nuremberg', '格拉夫': 'Doetinchem', '西布罗姆': 'West Bromwich',
+    '温哥华': 'Vancouver',
 }
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
@@ -239,6 +242,8 @@ CITY_ZH = {
     'Reggio Emilia': '雷焦艾米利亚', 'Pisa': '比萨', 'Verona': '维罗纳',
     'Parma': '帕尔马', 'Cremona': '克雷莫纳',
     'Munich': '慕尼黑', 'Dortmund': '多特蒙德', 'Leipzig': '莱比锡', 'Magdeburg': '马格德堡',
+    'Nuremberg': '纽伦堡', 'Doetinchem': '杜廷赫姆', 'West Bromwich': '西布罗姆维奇',
+    'Vancouver': '温哥华',
     'Leverkusen': '勒沃库森', 'Stuttgart': '斯图加特', 'Frankfurt': '法兰克福',
     'Bremen': '不来梅', 'Freiburg': '弗莱堡', 'Monchengladbach': '门兴格拉德巴赫',
     'Wolfsburg': '沃尔夫斯堡', 'Sinsheim': '辛斯海姆', 'Mainz': '美因茨',
