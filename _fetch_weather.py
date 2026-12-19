@@ -27,6 +27,8 @@ OUT = 'weather.json'
 
 # 球队中文简称（竞彩官方简称）→ 主场所在城市（英文，供 Geocoding 使用）
 TEAM_CITY = {
+    # 2026-12-19 补充：水户蜀葵=水户；墨尔本城=墨尔本
+    '水户蜀葵': 'Mito', '墨尔本城': 'Melbourne',
     # 2026-12-06 补充：海伦芬=Heerenveen（荷甲）；阿马多拉=Amadora（葡超）
     '海伦芬': 'Heerenveen', '阿马多拉': 'Amadora',
     # 2026-12-02 补充：亚冠精英全北现代=全州世界杯竞技场
@@ -216,6 +218,7 @@ TEAM_CITY = {
 
 # 英文城市 → 中文（缺失则保留英文，不影响出报告）
 CITY_ZH = {
+    'Mito': '水户',
     'Baku': '巴库', 'Stoke-on-Trent': '斯托克', 'Jeonju': '全州',
     'Heerenveen': '海伦芬', 'Amadora': '阿马多拉',
     'Gosford': '戈斯福德', 'Blackburn': '布莱克本', 'Leeuwarden': '吕伐登',
