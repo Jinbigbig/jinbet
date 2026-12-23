@@ -1,5 +1,13 @@
 # 自动化 b0bc3264 执行记忆（JinBet 每日流水线）
 
+## 2026-12-23（11:32 常规触发）— **今日无赛事（0 场）**，仅补 12-22 复盘 + 赛果数据
+- 步骤0：master `b6837109`，`[DEDUP-ALIGN]` 235/334 写盘（备份 `_hist_backup_2026-12-23`），ODDS 4176（回填更新 4105/新增 0），results_data 4285→4288（`[变更判定]` 新增赛果 3 条，解析 63 场）；无陈旧 batch。
+- 本地 gh-pages `b7f171f4` 落后云端 3 个 12-22 数据提交 → 备份未跟踪 `odds_history/2026-12-14.json`、`results_history/2026-12-15.json` 到 `/c/tmp/jinbet_untracked_bak_1223/` 后 ff 到 `26aea76d`。
+- **步骤1 提取 0 场** → 按规则提前结束（跳过 2/2.5/2.6/3/4/4.6）。核实：根 index.html SCHEDULE 日期键止于 `2026-12-22`（3 场）；步骤0 体彩赛果 API 12-14~12-24 区间 79 场均无 12-23；results_data 最新日 12-22。沙箱内 curl/urllib DNS 不通（getaddrinfo failed），未做外部站点二次核验。
+- 例外：仍跑 4.5 `gen_review.py --date 2026-12-22`（3 场全有赛果）→ `predictions/2026-12-23/review_2026-12-22.html`（红线 grep 0）。方向 2/3=67%、单点 0/3=0%、双档 0/3=0%、半全 1/3=33%（双档 33%）、总进球 1/3=33%、至少一项 2/3=67%、λ偏差 **-0.80**；失手：002 国际米兰vs拉齐奥 预测主胜实际客胜。前日 -1.59 → 连续两日同号且 |·|>0.2 → 提示离线重拟合 market_calib/Platt。
+- 0 场后 `git checkout -- scripts/matches_data.json` 还原（防 0 场状态入库）。
+- 提交 `da6317bb`（复盘 + 步骤0 数据刷新：index.html/odds_data/results_data/odds_history/results_history；**未用 git add -u**，避开 `_calc_engine.py` 与另一 automation 记忆）→ push gh-pages `26aea76d→da6317bb`，ls-remote 核验一致。未跑 4.6（无报告、参数无消费方）。根 index.html 无 `data-page-node-id`。
+
 ## 2026-12-22（11:32 常规触发）— 全链跑通，3 场
 - 3 场（葡超2/意超杯1），赔率 3/3，H2H<3 全 3 场 B✗；串关 2 组（方向 A 2串1 @1.59 66.6%；信心/冷门 A 2-0×2-0 @35.96）。
 - 步骤0：master `620c2fe3`，`[DEDUP-ALIGN]` 235/333；赛果 4285（新增 4，解析 62 场）；无陈旧 batch。gh-pages 本地落后 2 个数据提交 → 备份未跟踪 odds_history/2026-12-13.json、results_history/2026-12-14.json 到 /c/tmp/ 后 ff 到 `cb689ea9`。
