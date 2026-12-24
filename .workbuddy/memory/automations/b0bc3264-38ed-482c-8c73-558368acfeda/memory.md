@@ -1,5 +1,12 @@
 # 自动化 b0bc3264 执行记忆（JinBet 每日流水线）
 
+## 2026-12-24（11:32 常规触发）— **今日无赛事（0 场）**，无复盘可补，仅步骤0数据刷新
+- 步骤0：master 正本 SHA `b6837109`（`git show <SHA>:update_odds_net.py`，3410 行/`变更判定`=3），两轮顺序 `--no-push` → `--no-push --results-only`；`[DEDUP-ALIGN]` 235/335 写盘（备份 `_hist_backup_2026-12-24`），ODDS 4182（回填更新 4105/新增 0），`[变更判定]` 新增赛果 0/更新 0（解析 58 场，库内 4288 条）；无陈旧 `_data_batch*.json`。
+- 步骤1 提取 0 场 → 按规则提前结束（跳过 2/2.5/2.6/3/4/4.6）。核实：根 index.html SCHEDULE 有 `2026-12-26`（13 处）但无 12-24/25 键；体彩竞彩计算器 API（网络恢复可用）`matchInfoList` 仅 `2026-12-26` 6 场、无 12-24 → 双源证圣诞假期无在售赛事。
+- 4.5：`gen_review.py --date 2026-12-23` → 打印「无快照」跳过（12-23 无报告）；无复盘三指标。
+- 0 场后 `git checkout -- scripts/matches_data.json` 还原（防 0 场状态入库）。
+- 提交：仅步骤0数据刷新（index.html/odds_data.json/odds_history 12-13~12-15+index.json/results_history/index.json）+ 本记忆，**不用 `git add -u`**（避开 `_calc_engine.py` 与另一 automation 记忆）；push gh-pages，ls-remote 核验。根 index.html 无 `data-page-node-id`（未 checkout）。下一次有赛日为 12-26。
+
 ## 2026-12-23（11:32 常规触发）— **今日无赛事（0 场）**，仅补 12-22 复盘 + 赛果数据
 - 步骤0：master `b6837109`，`[DEDUP-ALIGN]` 235/334 写盘（备份 `_hist_backup_2026-12-23`），ODDS 4176（回填更新 4105/新增 0），results_data 4285→4288（`[变更判定]` 新增赛果 3 条，解析 63 场）；无陈旧 batch。
 - 本地 gh-pages `b7f171f4` 落后云端 3 个 12-22 数据提交 → 备份未跟踪 `odds_history/2026-12-14.json`、`results_history/2026-12-15.json` 到 `/c/tmp/jinbet_untracked_bak_1223/` 后 ff 到 `26aea76d`。
