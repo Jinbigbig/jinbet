@@ -13,23 +13,30 @@
   ],
   "pk_degen_down": 0.9,
   "bd_total_shift": -1,
-  "bd_min_total": 2,
+  "bd_min_total": 3,
   "bd_gap": 1,
   "bd_exclusive": 1,
   "bd_lean_src": "engine",
   "_meta": {
-    "tuned_at": "2026-12-29",
-    "days_used": 91,
+    "tuned_at": "2026-12-30",
+    "days_used": 92,
     "note": "grid search on rolling history",
     "pk": {
-      "base_obj": 57.57,
-      "tuned_obj": 58.34,
+      "base_obj": 56.95,
+      "tuned_obj": 57.71,
       "adopted": true
     },
     "bd": {
-      "base_obj": 20.55,
+      "base_obj": 20.33,
+      "tuned_obj": 23.97,
       "holdout_base": 15.67,
-      "adopted": false
+      "holdout_tuned": 17.0,
+      "params": {
+        "bd_total_shift": -1,
+        "bd_min_total": 3,
+        "bd_gap": 1
+      },
+      "adopted": true
     }
   }
 }
