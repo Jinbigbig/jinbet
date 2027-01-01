@@ -54,7 +54,7 @@
  "kalman": {
   "n_teams": 661,
   "applied": true,
-  "mods_non_neutral": 1
+  "mods_non_neutral": 9
  },
  "clv": null,
  "drift": {
@@ -99,18 +99,8 @@
    }
   }
  },
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "history": [
-  {
-   "date": "2026-10-29",
-   "applied": {
-    "BRIER_OPT": true,
-    "HEDGE_ENSEMBLE": false,
-    "KALMAN_STRENGTH": true,
-    "CLV_TRACK": true,
-    "DRIFT_MONITOR": true
-   }
-  },
   {
    "date": "2026-10-30",
    "applied": {
@@ -693,6 +683,16 @@
   },
   {
    "date": "2026-12-31",
+   "applied": {
+    "BRIER_OPT": true,
+    "HEDGE_ENSEMBLE": false,
+    "KALMAN_STRENGTH": true,
+    "CLV_TRACK": true,
+    "DRIFT_MONITOR": true
+   }
+  },
+  {
+   "date": "2027-01-01",
    "applied": {
     "BRIER_OPT": true,
     "HEDGE_ENSEMBLE": false,
